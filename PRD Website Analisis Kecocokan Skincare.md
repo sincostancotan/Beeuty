@@ -318,7 +318,7 @@ Verdict dihasilkan oleh **rule engine yang bisa dijelaskan**, diberi input oleh 
 | # | Komponen | Tugas | Pendekatan & alat | Data |
 | --- | --- | --- | --- | --- |
 | A | Deteksi wajah & quality check | Hitung wajah, crop zona (dahi, hidung, pipi, dagu), cek blur dan cahaya | MediaPipe Face Landmarker; OpenCV (variance of Laplacian untuk blur, histogram untuk cahaya) | — |
-| B | **Klasifikasi jenis kulit** | Oily / dry / normal + probabilitas | Fine-tune ViT dari `google/vit-base-patch16-224-in21k` (alternatif: `facebook/convnext-tiny-224`, `google/efficientnet-b0`) | Kaggle *Oily, Dry and Normal Skin Types Dataset* (Apache 2.0). File berasal dari ekspor Roboflow → **dedup dengan perceptual hash sebelum split** untuk mencegah leakage |
+| B | **Klasifikasi jenis kulit (eksperimen, tidak dipakai untuk verdict)** | Oily / dry / normal dari foto | Fine-tune ConvNeXt-tiny + crop wajah; juga dicoba ViT, resep dima806, linear probe DINOv2 | Kaggle *Oily, Dry and Normal Skin Types Dataset* (Apache 2.0): 2.756 file = hanya **1.112 gambar unik** (salinan augmentasi Roboflow); valid/test di-dedup terhadap train. Hasil: akurasi 0,487 (CI 95% F1 0,38–0,57) sehingga hampir tidak lebih baik dari tebakan acak. Jenis kulit **diambil dari kuis**, bukan model ini |
 | C | **Tingkat jerawat** | Severity 0–3 (Hayashi: ringan, sedang, berat, sangat berat) | Fine-tune image classifier pada crop wajah | ACNE04 (Wu dkk., ICCV 2019; hanya untuk akademik), dimuat dari mirror HF `ManuelHettich/acne04` |
 | D | Skor kemerahan | Indikasi iritasi per zona | Heuristik: rata-rata kanal a\* (ruang warna LAB) per zona, dibandingkan dengan **scan pertama user sendiri** agar tidak bias warna kulit | — |
 | E | OCR ingredients | Teks label → daftar ingredients | PaddleOCR atau EasyOCR; split koma, buang kata "Ingredients/Komposisi", fuzzy match ke kamus INCI (RapidFuzz, threshold ≥ 85) | Kamus INCI dari knowledge base |
@@ -332,15 +332,17 @@ Model B, C, dan F adalah bagian "training/fine-tuning nyata" untuk syarat AOL. R
 
 Model publik [dima806/skin\_types\_image\_detection](https://huggingface.co/dima806/skin_types_image_detection) (ViT, base `google/vit-base-patch16-224-in21k`, Apache-2.0) mencatat akurasi 65,3% (macro-F1 0,653) pada 1.529 gambar evaluasi, 3 kelas. Artinya klasifikasi jenis kulit dari foto **sulit dan noisy**.
 
-Catatan metodologi: [notebook dima806](https://www.kaggle.com/code/dima806/skin-types-image-detection-vit) memakai dataset Kaggle yang sama, tetapi **menggabungkan folder train/test/valid**, melakukan oversampling, lalu split acak 60/40. Angka 65,3% itu tidak diukur pada split `test/` resmi, jadi tidak bisa dibandingkan langsung. Maka:
+Catatan metodologi: [notebook dima806](https://www.kaggle.com/code/dima806/skin-types-image-detection-vit) memakai dataset Kaggle yang sama, tetapi **menggabungkan folder train/valid/test**, oversampling, split acak 60/40, dan memulai dari checkpoint-nya sendiri. Angka 65,3% itu bocor dan tidak bisa dibandingkan dengan test yang bersih: bobot publiknya hanya 53,8% di test kita (n=117), dan resep yang sama dilatih ulang dari awal hanya 27,0% macro-F1.
 
-- Dataset di-dedup, lalu dipakai split resmi `train/valid/test`.
-- Model dima806 **dijalankan ulang** di test set kita sebagai baseline. Target model B: akurasi dan macro-F1 lebih tinggi dari baseline itu pada test set yang sama.
-- Hasil foto tidak pernah dipakai sendirian; selalu digabung dengan self-report dan check-in.
+Hasil model B (test n=117, pemilihan model hanya di validasi, bootstrap 95%): ConvNeXt-tiny + crop wajah 0,487 akurasi / 0,478 macro-F1 (0,383–0,571); DINOv2-large probe 0,379 (0,287–0,472); tebak acak 0,333. Group 5-fold CV probe DINOv2: 0,521 ± 0,016. Penyebab dugaan (belum dibuktikan): foto web dengan filter dan cahaya studio, label subjektif, dan literatur menyebut tidak ada metode objektif standar untuk jenis kulit wajah. Karena itu:
+
+- **Jenis kulit berasal dari kuis singkat + self-report.** Foto tidak pernah menentukan jenis kulit.
+- Kondisi harian (berminyak, jerawat, iritasi) berasal dari check-in, indeks kilap per zona yang dibandingkan dengan scan pertama user sendiri (heuristik, seperti komponen D), dan model C.
+- Model B tetap dipublikasikan sebagai **hasil negatif yang terdokumentasi** (HF Hub + laporan).
 
 ### Fusi kondisi kulit
 
-Kondisi akhir = gabungan foto, check-in harian, dan profil. Jika confidence foto ≥ 0,6: bobot foto 0,6 dan check-in 0,4. Jika < 0,6: foto diabaikan, pakai check-in dan profil saja. Tag check-in "perih/panas" atau "gatal" selalu menang atas hasil foto untuk dimensi iritasi.
+Jenis kulit = kuis + self-report (bukan foto). Kondisi harian = check-in + indeks kilap + model C (jerawat). Jika confidence model C ≥ 0,6: bobot foto 0,6 dan check-in 0,4; jika < 0,6: foto diabaikan. Tag check-in "perih/panas" atau "gatal" selalu menang atas hasil foto untuk dimensi iritasi.
 
 ### Knowledge base ingredients
 
@@ -512,9 +514,10 @@ MVP dianggap berhasil jika analisis selesai ≤ 60 detik, model mengalahkan base
 
 | Komponen | Metrik | Target awal | Test set |
 | --- | --- | --- | --- |
-| B — jenis kulit | Accuracy, macro-F1 | Accuracy > 65,3% (baseline publik) | Test split Kaggle Skin Types |
-| C — tingkat jerawat | Macro-F1 | ≥ 0,70 | Test split ACNE04 |
-| F — kecocokan ingredients | Macro-F1 per jenis kulit | Lebih tinggi dari baseline TF-IDF + LogReg | 20% hold-out Kaggle Cosmetics |
+| B — jenis kulit (eksperimen) | Accuracy, macro-F1 + bootstrap CI | Dilaporkan apa adanya; hasil: 0,487 / 0,478 (0,38–0,57), baseline dima806 bocor | Test split Kaggle Skin Types setelah dedup (n=117) |
+| Kuis jenis kulit | Kesesuaian dengan penilaian ahli | ≥ 80% | 30 kasus berlabel (perlu penasihat) |
+| C — tingkat jerawat | Macro-F1 | ≥ 0,70. **Tercapai: 0,740** (acc 0,767) | Test fold-0 resmi ACNE04 (n=292) |
+| F — kecocokan ingredients | Macro ROC-AUC (label 76–97% positif, F1 menyesatkan) | > 0,5 secara signifikan. **Tercapai: 0,694 ± 0,038, p = 0,02** (permutasi); DistilBERT tidak lebih baik (0,628) | 5-fold CV × 3 pada 894 produk Kaggle Cosmetics |
 | E — OCR | F1 tingkat ingredient setelah normalisasi | ≥ 0,90 | 50 foto label produk lokal yang dipotret tim |
 | G — konflik (F2) | Recall konflik | 100% | 50 kombinasi rutinitas berlabel manual |
 | G — verdict (F1) | Kesepakatan dengan label ahli | ≥ 80% | 50 kasus kondisi + produk, dilabel oleh penasihat farmasi/dermatologi |

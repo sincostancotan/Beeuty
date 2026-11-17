@@ -1,6 +1,6 @@
 # Progress SkinMatch
 
-Target selesai: 30 Nov 2026. Update terakhir: 16 Nov 2026.
+Target selesai: 30 Nov 2026. Update terakhir: 18 Nov 2026.
 
 ## Training (Kaggle, akun `triplethree`) - selesai 17 Nov 2026
 
@@ -17,8 +17,17 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 - Mirror HF `ManuelHettich/acne04` hanya ±400 gambar, bukan ACNE04 penuh.
 - dima806 baseline tidak memakai split test resmi (lihat PRD bagian 8).
 
-## Langkah berikutnya
-1. Push model C (dan F) ke HF Hub; perbaiki B dulu (`Sincostancotan/skinmatch-*`) + model card.
-2. Knowledge base: parse Lampiran V BPOM (`data/regulasi/peraturan-bpom-25-2025.pdf`) → tabel bahan terlarang; daftar alergen EU 2023/1545; 300 ingredient umum.
-3. Backend FastAPI: `/ingredients/parse`, `/analyses/compatibility`, `/analyses/conflict`, `/analyses/starter`, `/scans`.
+## Update 18 Nov 2026
+
+- **B v2** (`skinmatch-model-b2`): ConvNeXt-tiny + crop wajah acc 0,487 / F1 0,478 (CI 0,38-0,57); resep dima806 dilatih ulang 0,27; DINOv2 probe 0,34-0,38. Baseline publik dima806 bocor. **Keputusan: jenis kulit dari kuis; B = hasil negatif terdokumentasi.**
+- **F v2** (`training/train_f_v2.py`): TF-IDF + LogReg, AUC 0,694 +- 0,038, p = 0,02 (permutasi). Label "semua nol" = data kosong, bukan "tidak cocok".
+- Dataset pengganti B dicari (Kaggle, HF, literatur): tidak ada yang lebih baik (60% tumpang-tindih dengan dataset lama, atau tertutup, atau tanpa lisensi).
+- Model dipublikasikan **private** di HF: `Sincostancotan/skinmatch-acne`, `-skintype`, `-ingredients` (dengan model card jujur).
+- PRD bagian 8 dan 11 diperbarui. Skill terpasang: bahasa-bayi, find-skills, firecrawl-website-design-clone, agent-browser.
+
+## Langkah berikutnya (target 30 Nov)
+1. Knowledge base: parse Lampiran I dan V BPOM (`data/regulasi/peraturan-bpom-25-2025.pdf`), alergen EU 2023/1545, 300 ingredient.
+2. Backend FastAPI + rule engine + unit test.
+3. Sumber resmi kuis jenis kulit + indeks kilap.
 4. Frontend Next.js: onboarding/profil, F1, F2 Rak, F3, F4 jadwal.
+5. 50 kasus uji, deploy, laporan PKM, video demo, form kontribusi, deklarasi AI.

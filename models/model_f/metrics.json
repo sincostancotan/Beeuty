@@ -1,0 +1,62 @@
+{
+  "data": {
+    "raw": 1472,
+    "used": 894,
+    "positive_rate": {
+      "Combination": 0.968,
+      "Dry": 0.9,
+      "Normal": 0.957,
+      "Oily": 0.896,
+      "Sensitive": 0.756
+    },
+    "rows_all_labels_positive": 589
+  },
+  "metric": "macro ROC-AUC, 5-fold x 3 repeats",
+  "grid": {
+    "positional=False,C=0.1": [
+      0.6924688980548155,
+      0.037801488853424305
+    ],
+    "positional=False,C=0.3": [
+      0.6943936923703123,
+      0.038649625198532635
+    ],
+    "positional=False,C=1.0": [
+      0.694475469356204,
+      0.0383592684903404
+    ],
+    "positional=False,C=3.0": [
+      0.6929147239120197,
+      0.03761975105485821
+    ],
+    "positional=True,C=0.1": [
+      0.6140504546539935,
+      0.035137546939028624
+    ],
+    "positional=True,C=0.3": [
+      0.6150436356371709,
+      0.03588125017173308
+    ],
+    "positional=True,C=1.0": [
+      0.6151808758466902,
+      0.03628084669287736
+    ],
+    "positional=True,C=3.0": [
+      0.6123506158558126,
+      0.03616355144574291
+    ]
+  },
+  "selected": "positional=False,C=1.0",
+  "cv_auc_mean": 0.694475469356204,
+  "cv_auc_std": 0.0383592684903404,
+  "permutation": {
+    "n": 49,
+    "mean_auc": 0.49133203906111667,
+    "p_value": 0.02
+  },
+  "v1_reference": {
+    "tfidf_test_auc": 0.7097,
+    "distilbert_test_auc": 0.6278,
+    "note": "single 134-row test split"
+  }
+}

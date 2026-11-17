@@ -13,3 +13,4 @@ training/tmp_*/
 data/raw/
 AoL Assessment Form*
 .claude/settings.local.json
+hf_stage/
