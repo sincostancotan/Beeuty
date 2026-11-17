@@ -31,3 +31,8 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 3. Sumber resmi kuis jenis kulit + indeks kilap.
 4. Frontend Next.js: onboarding/profil, F1, F2 Rak, F3, F4 jadwal.
 5. 50 kasus uji, deploy, laporan PKM, video demo, form kontribusi, deklarasi AI.
+
+## Update 18 Nov 2026 (2): knowledge base
+- `knowledge/bpom_banned.csv`: 1.701 bahan dilarang, Lampiran V Peraturan BPOM 25/2025 (`training/parse_bpom.py`, ada self-check). 402 dan 437 adalah entri "dipindah pada nomor ...", bukan bahan. Tretinoin no. 1307, hydroquinone dilarang kecuali no. 59 Lampiran I, mercury, glukokortikoid.
+- `knowledge/allergens_eu.csv`: 132 baris dari Annex Regulation (EU) 2023/1545 (`training/parse_allergens.py`). **Hanya entri baru/diganti**; alergen lama yang tidak berubah (mis. linalool, geraniol) belum ada. Perlu ditambah dari Annex III Reg. (EC) 1223/2009 / CosIng (belum diverifikasi).
+- Belum: Lampiran I (bahan dibatasi), 300 ingredient, backend, frontend.
