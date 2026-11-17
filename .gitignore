@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+data/raw/
+*.onnx
+.env
+kaggle.json
+access_token
+~$*
+training/out_*/
+training/tmp_*/
+*.safetensors
+*.joblib
+data/raw/
+AoL Assessment Form*
+.claude/settings.local.json
