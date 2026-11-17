@@ -1,0 +1,64 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from skinmatch import kb
+from skinmatch.engine import Profile, analyze
+
+SAFE = ["Water", "Glycerin", "Niacinamide", "Sodium Hyaluronate", "Panthenol"]
+
+
+def test_banned_tretinoin_is_avoid_even_if_score_would_be_high():
+    r = analyze(["Water", "Glycerin", "Tretinoin"], Profile())
+    assert r["verdict"] == "Hindari" and "Lampiran V" in r["hard_rules"][0]
+
+
+def test_user_allergen_always_avoid():
+    r = analyze(SAFE + ["Linalool"], Profile(allergies=["linalool"]))
+    assert r["verdict"] == "Hindari"
+
+
+def test_fragrance_allergy_catches_eu_allergens_and_parfum():
+    assert analyze(SAFE + ["Parfum"], Profile(allergies=["fragrance"]))["verdict"] == "Hindari"
+    assert analyze(SAFE + ["Limonene"], Profile(allergies=["fragrance"]))["verdict"] == "Hindari"
+
+
+def test_pregnancy_retinoid_avoid_but_never_inferred():
+    assert analyze(SAFE + ["Retinol"], Profile(pregnancy="yes"))["verdict"] == "Hindari"
+    assert analyze(SAFE + ["Retinol"], Profile(pregnancy=None))["verdict"] != "Hindari"
+
+
+def test_red_flag_gives_no_verdict():
+    r = analyze(SAFE, Profile(red_flag=True))
+    assert r["verdict"] == "Tidak ada verdict" and r["score"] is None
+
+
+def test_safe_product_is_cocok_and_always_has_disclaimer():
+    r = analyze(SAFE, Profile())
+    assert r["verdict"] == "Cocok" and "bukan diagnosis medis" in r["disclaimer"]
+
+
+def test_irritated_skin_lowers_score_for_acids():
+    calm = analyze(SAFE + ["Salicylic Acid"], Profile())
+    sore = analyze(SAFE + ["Salicylic Acid"], Profile(irritated=True))
+    assert sore["score"] < calm["score"] and calm["verdict"] == "Cocok dengan catatan"
+
+
+def test_derm_treatment_flags_actives_only():
+    assert analyze(SAFE + ["Retinol"], Profile(derm_treatment=True))["verdict"] == "Hindari"
+    assert analyze(SAFE, Profile(derm_treatment=True))["verdict"] == "Cocok"
+
+
+def test_normalisation_aliases_and_typos():
+    assert kb.normalise("Vit C")[0] == "ascorbic acid"
+    assert kb.normalise("Niacinamlde")[1] == "fuzzy"  # OCR typo
+    assert kb.normalise("zzzqqq xyz")[1] == "unknown"
+
+
+def test_unknown_over_30_percent_marked():
+    r = analyze(["Glycerin", "zzzqqq", "xxyyzz", "qqwwee"], Profile())
+    assert r.get("data_kurang") is True
+
+
+def test_hydroquinone_banned_by_bpom_table():
+    assert analyze(SAFE + ["Hydroquinone"], Profile())["verdict"] == "Hindari"
