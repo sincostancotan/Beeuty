@@ -1,133 +1,82 @@
-inci,chemical_name,cas,source
-Benzyl Alcohol,,100-51-6,Regulation (EU) 2023/1545 Annex III
-6-Methyl Coumarin,6-Methylcoumarin,92-48-8,Regulation (EU) 2023/1545 Annex III
-Citral,"3,7-Dimethyl-2,6-octadienal",5392-40-5,Regulation (EU) 2023/1545 Annex III
-Geranial,"(E)-3,7-dimethylocta-2,6-dienal",141-27-5,Regulation (EU) 2023/1545 Annex III
-Neral,"(Z)-3,7-dimethylocta-2,6-dienal",106-26-3,Regulation (EU) 2023/1545 Annex III
-Isoeugenol,"Phenol, 2-methoxy-4-(1-propenyl)",97-54-1,Regulation (EU) 2023/1545 Annex III
-(trans-Isoeugenol),(E)-2-methoxy-4-(prop-1-enyl)phenol,5932-68-3,Regulation (EU) 2023/1545 Annex III
-(cis-Isoeugenol),(Z)-2-methoxy-4-(prop-1-enyl)phenol,5912-86-7,Regulation (EU) 2023/1545 Annex III
-Citronellol,"3,7-Dimethyl-6-octen-1-ol",106-22-9;26489-01-0,Regulation (EU) 2023/1545 Annex III
-106-22-9/,Citronellol,26489-01-0,Regulation (EU) 2023/1545 Annex III
-"(3R)-3,7-dimethyloct-6-en-1-ol","0,01 % in rinse-off products.",1117-61-9,Regulation (EU) 2023/1545 Annex III
-"(3S)-3,7-dimethyloct-6-en-1-ol",214-250-5,7540-51-4,Regulation (EU) 2023/1545 Annex III
-Limonene,1-methyl-4-prop-1-en-2-yl-cyclohexene; dl-limonene (racemic); Dipentene,138-86-3;7705-14-8,Regulation (EU) 2023/1545 Annex III
-138-86-3/,Limonene,7705-14-8,Regulation (EU) 2023/1545 Annex III
-"(R)-p-mentha-1,8-diene; (d-limonene)",The peroxide value for each substance shall be less than 20 mmoles/L,5989-27-5,Regulation (EU) 2023/1545 Annex III
-"(S)-p-mentha-1,8-diene; (l-limonene)",227-813-5,5989-54-8,Regulation (EU) 2023/1545 Annex III
-Pinus Mugo Leaf Oil; Pinus Mugo Twig Leaf Extract; Pinus Mugo Twig Oil,Pinus mugo leaf and twig oil and extract,90082-72-7,Regulation (EU) 2023/1545 Annex III
-Pinus Pumila Twig Leaf Oil,Pinus Pumila Twig Leaf Extract,97676-05-6,Regulation (EU) 2023/1545 Annex III
-Cedrus Atlantica Wood Oil,Cedrus Atlantica Wood Extract,92201-55-3;8023-85-6,Regulation (EU) 2023/1545 Annex III
-92201-55-3/,Cedrus Atlantica Wood Oil,8023-85-6,Regulation (EU) 2023/1545 Annex III
-8006-64-2,9005-90-7,8052-14-0,Regulation (EU) 2023/1545 Annex III
-Alpha-Terpinene,"p-Mentha-1,3-diene",99-86-5,Regulation (EU) 2023/1545 Annex III
-Terpinolene,"p-Mentha-1,4-diene",586-62-9,Regulation (EU) 2023/1545 Annex III
-Myroxylon Pereirae Resin,Myroxylon Pereirae Resin Extract,8007-00-9,Regulation (EU) 2023/1545 Annex III
-cis-Rose ketone 1,Alpha-Damascone,43052-87-5;23726-94-5,Regulation (EU) 2023/1545 Annex III
-43052-87-5/,cis-Rose ketone 1,23726-94-5,Regulation (EU) 2023/1545 Annex III
-trans-Rose ketone 1,"0,01 % in rinse-off products.",24720-09-0,Regulation (EU) 2023/1545 Annex III
-Rose ketone 4 (Damascone),,23696-85-7,Regulation (EU) 2023/1545 Annex III
-Rose ketone 3 (delta-Damascone),,57378-68-4,Regulation (EU) 2023/1545 Annex III
-trans-Rose ketone 3,260-709-8,71048-82-3,Regulation (EU) 2023/1545 Annex III
-(cis-beta-Damascone),cis-Rose ketone 2,23726-92-3,Regulation (EU) 2023/1545 Annex III
-(trans-beta-Damascone),trans-Rose ketone 2,23726-91-2,Regulation (EU) 2023/1545 Annex III
-3-Propylidenephthalide,3-Propylidenephthalide,17369-59-4,Regulation (EU) 2023/1545 Annex III
-Lippia citriodora absolute,,8024-12-2;85116-63-8,Regulation (EU) 2023/1545 Annex III
-8024-12-2/,Lippia citriodora absolute,85116-63-8,Regulation (EU) 2023/1545 Annex III
-Methyl Salicylate,Methyl 2-hydroxybenzoate,119-36-8,Regulation (EU) 2023/1545 Annex III
-Acetyl Cedrene,"[3R-(3α,3aβ,7β,8aα)]-1-(2,3,4,7,8,8a-hexahydro-3,6,8,8-tetramethyl-1H-3a,7-methanoazulen-5-yl)ethan-1-one",32388-55-9,Regulation (EU) 2023/1545 Annex III
-Amyl Salicylate,Pentyl-2-hydroxy-benzoate,2050-08-0,Regulation (EU) 2023/1545 Annex III
-Anethole,1-Methoxy-4-(1E)-1-propen-1-yl-benzene (trans-Anethole),104-46-1/4180-23-8,Regulation (EU) 2023/1545 Annex III
-Benzaldehyde,Benzaldehyde,100-52-7,Regulation (EU) 2023/1545 Annex III
-Camphor,"Bornan-2-one; 1,7,7-Trimethylbi-cyclo[2.2.1]-2-heptanone",76-22-2/21368-68-3/464-49-3/464-48-2,Regulation (EU) 2023/1545 Annex III
-Beta-Caryophyllene,"(1R,4E,9S)-4,11,11-Trimethyl-8-methylenebicyclo[7.2.0]undec-4-ene",87-44-5,Regulation (EU) 2023/1545 Annex III
-Carvone,2-methyl-5-(prop-1-en-2-yl)cyclohex-2-en-1-one;(5R)-2-Methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one;(5S)-2-Methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one,99-49-0/6485-40-1/2244-16-8,Regulation (EU) 2023/1545 Annex III
-Dimethyl Phenethyl Acetate,2-Methyl-1-phenyl-2-propyl acetate; Dimethylbenzyl Carbinyl Acetate,151-05-3,Regulation (EU) 2023/1545 Annex III
-Hexadecanolactone,Oxacyclohepta-decan-2-one,109-29-5,Regulation (EU) 2023/1545 Annex III
-Hexamethylindanopyran,"1,3,4,6,7,8-Hexahydro-4,6,6,7,8,8-hexamethylcyclopenta-γ-2-benzopyran",1222-05-5,Regulation (EU) 2023/1545 Annex III
-Linalyl Acetate,"3,7-Dimethyl octa-1,6-diene-3-yl acetate",115-95-7,Regulation (EU) 2023/1545 Annex III
-Menthol,d-menthol,89-78-1/1490-04-6/2216-51-5/15356-60-2,Regulation (EU) 2023/1545 Annex III
-Trimethylcyclopentenyl Methylisopentenol,"3-Methyl-5-(2,2,3-Trimethyl-3-Cyclopentenyl)pent-4-en-2-ol",67801-20-1,Regulation (EU) 2023/1545 Annex III
-Salicylaldehyde,o-Hydroxy-benzaldehyde,90-02-8,Regulation (EU) 2023/1545 Annex III
-Santalol,(beta-Santalol),11031-45-1;115-71-9/;77-42-9,Regulation (EU) 2023/1545 Annex III
-11031-45-1/,Santalol,115-71-9;77-42-9,Regulation (EU) 2023/1545 Annex III
-115-71-9/,11031-45-1/,77-42-9,Regulation (EU) 2023/1545 Annex III
-Sclareol,"[1R-(1alpha)]-alpha-Ethenyldecahydro-2-hydroxy-a,2,5,5,8a-pentamethyl-1-naphthalenepropanol",515-03-7,Regulation (EU) 2023/1545 Annex III
-Terpineol,2-(4-methylcyclohex-3-en-1-yl)propan-2-ol; p-Menth-1-en-8-ol (alpha-Terpineol); 1-methyl-4-(1-methylvinyl)cyclohexan-1-ol (beta-Terpineol); 1-methyl-4-(1-methylethylidene)cyclohexan-1-ol (gamma-Terpineol),8000-41-7;98-55-5/;138-87-4/;586-81-2,Regulation (EU) 2023/1545 Annex III
-8000-41-7/,Terpineol,98-55-5;138-87-4/;586-81-2,Regulation (EU) 2023/1545 Annex III
-98-55-5/,8000-41-7/,138-87-4;586-81-2,Regulation (EU) 2023/1545 Annex III
-138-87-4/,98-55-5/,586-81-2,Regulation (EU) 2023/1545 Annex III
-Tetramethyl acetyloctahydronaphthalenes,"1-(1,2,3,4,5,6,7,8-octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one; 1-(1,2,3,4,5,6,7,8-octahydro-2,3,5,5-tetramethyl-2-naphthyl)ethan-1-one; 1-(1,2,3,5,6,7,8,8a-octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one; 1-(1,2,3,4,6,7,8,8a-octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one",54464-57-2;54464-59-4/;68155-66-8/;68155-67-9/,Regulation (EU) 2023/1545 Annex III
-54464-57-2/,Tetramethyl acetyloctahydronaphthalenes,54464-59-4;68155-66-8/;68155-67-9/,Regulation (EU) 2023/1545 Annex III
-54464-59-4/,54464-57-2/,68155-66-8;68155-67-9/,Regulation (EU) 2023/1545 Annex III
-68155-66-8/,54464-59-4/,68155-67-9,Regulation (EU) 2023/1545 Annex III
-Trimethylbenzenepropanol,"3-(2,2-Dimethyl-3-hydroxypropyl)toluene",103694-68-4,Regulation (EU) 2023/1545 Annex III
-Vanillin,4-Hydroxy-3-methoxybenz-aldehyde,121-33-5,Regulation (EU) 2023/1545 Annex III
-Cananga Odorata Flower Extract; Cananga Odorata Flower Oil,Cananga odorata flower oil and extract; Ylang Ylang flower oil and extract,83863-30-3;8006-81-3/68606-83-7/;93686-30-7,Regulation (EU) 2023/1545 Annex III
-83863-30-3/,Cananga Odorata Flower Extract; Cananga Odorata Flower Oil,8006-81-3/68606-83-7;93686-30-7,Regulation (EU) 2023/1545 Annex III
-8006-81-3/ 68606-83-7/,83863-30-3/,93686-30-7,Regulation (EU) 2023/1545 Annex III
-Cinnamomum Cassia Leaf Oil,Cinnamomum cassia leaf Oil,8007-80-5;84961-46-6,Regulation (EU) 2023/1545 Annex III
-8007-80-5/,Cinnamomum Cassia Leaf Oil,84961-46-6,Regulation (EU) 2023/1545 Annex III
-Cinnamomum Zeylanicum Bark Oil,Cinnamomum zeylanicum bark oil,8015-91-6;84649-98-9,Regulation (EU) 2023/1545 Annex III
-8015-91-6/,Cinnamomum Zeylanicum Bark Oil,84649-98-9,Regulation (EU) 2023/1545 Annex III
-Citrus Aurantium Amara Flower Oil,Citrus aurantium amara and dulcis flower oil,72968-50-4,Regulation (EU) 2023/1545 Annex III
-Citrus Aurantium Dulcis Flower Oil,"0,01 % in rinse-off products.",8028-48-6/8016-38-4,Regulation (EU) 2023/1545 Annex III
-Citrus Aurantium Amara Peel Oil,Citrus aurantium amara and dulcis peel oil,68916-04-1/72968-50-4,Regulation (EU) 2023/1545 Annex III
-Citrus Sinensis Peel Oil,Citrus Aurantium Dulcis Peel Oil,97766-30-8/8028-48-6;8008-57-9,Regulation (EU) 2023/1545 Annex III
-97766-30-8/ 8028-48-6/,Citrus Sinensis Peel Oil,8008-57-9,Regulation (EU) 2023/1545 Annex III
-Citrus Aurantium Bergamia Peel Oil,Citrus aurantium bergamia oil (Bergamot oil),8007-75-8,Regulation (EU) 2023/1545 Annex III
-8007-75-8,Citrus Aurantium Bergamia Peel Oil,89957-91-5,Regulation (EU) 2023/1545 Annex III
-89957-91-5,8007-75-8,68648-33-9;8007-75-8/;85049-52-1,Regulation (EU) 2023/1545 Annex III
-68648-33-9/,89957-91-5,8007-75-8;85049-52-1,Regulation (EU) 2023/1545 Annex III
-8007-75-8/,68648-33-9/,85049-52-1,Regulation (EU) 2023/1545 Annex III
-Citrus Limon Peel Oil,Citrus limon oil,84929-31-7;8008-56-8,Regulation (EU) 2023/1545 Annex III
-84929-31-7/,Citrus Limon Peel Oil,8008-56-8,Regulation (EU) 2023/1545 Annex III
-Cymbopogon Schoenanthus Oil,Cymbopogon citratus / schoenanthus/flexuosus oils,8007-02-1/89998-16-3,Regulation (EU) 2023/1545 Annex III
-Cymbopogon Flexuosus Oil,"0,01 % in rinse-off products.",91844-92-7,Regulation (EU) 2023/1545 Annex III
-Cymbopogon Citratus Leaf Oil,295-161-9,8007-02-1;91844-92-7,Regulation (EU) 2023/1545 Annex III
-Eucalyptus Globulus Leaf Oil,Eucalyptus globulus oil,97926-40-4/8000-48-4,Regulation (EU) 2023/1545 Annex III
-Eucalyptus Globulus Leaf/Twig Oil,"0,01 % in rinse-off products.",8000-48-4,Regulation (EU) 2023/1545 Annex III
-Eugenia Caryophyllus Leaf Oil,Eugenia caryophyllus oil,8000-34-8/8015-97-2/84961-50-2,Regulation (EU) 2023/1545 Annex III
-Eugenia Caryophyllus Flower Oil,"0,01 % in rinse-off products.",84961-50-2,Regulation (EU) 2023/1545 Annex III
-Jasminum Officinale Flower Extract,Jasminum Officinale Oil,84776-64-7;90045-94-6/8022-96-6/8024-43-9,Regulation (EU) 2023/1545 Annex III
-84776-64-7/,Jasminum Officinale Flower Extract,90045-94-6/8022-96-6/8024-43-9,Regulation (EU) 2023/1545 Annex III
-90045-94-6/ 8022-96-6/ 8024-43-9,84776-64-7/,90045-94-6,Regulation (EU) 2023/1545 Annex III
-Juniperus Virginiana Oil; Juniperus Virginiana Wood Oil,Juniperus virginiana oil,8000-27-9/85085-41-2,Regulation (EU) 2023/1545 Annex III
-Laurus Nobilis Leaf Oil,,8002-41-3;8007-48-5/;84603-73-6,Regulation (EU) 2023/1545 Annex III
-8002-41-3/,Laurus Nobilis Leaf Oil,8007-48-5;84603-73-6,Regulation (EU) 2023/1545 Annex III
-8007-48-5/,8002-41-3/,84603-73-6,Regulation (EU) 2023/1545 Annex III
-Lavandula Hybrida Flower Extract,Lavandula Hybrida Extract,91722-69-9;8022-15-9/;93455-96-0/;93455-97-1/;92623-76-2,Regulation (EU) 2023/1545 Annex III
-91722-69-9/,Lavandula Hybrida Flower Extract,8022-15-9;93455-96-0/;93455-97-1/;92623-76-2,Regulation (EU) 2023/1545 Annex III
-8022-15-9/,91722-69-9/,93455-96-0;93455-97-1/;92623-76-2,Regulation (EU) 2023/1545 Annex III
-93455-96-0/,8022-15-9/,93455-97-1;92623-76-2,Regulation (EU) 2023/1545 Annex III
-93455-97-1/,93455-96-0/,92623-76-2,Regulation (EU) 2023/1545 Annex III
-Lavandula Intermedia Flower/Leaf/Stem Extract; Lavandula Intermedia Flower/Leaf/Stem Oil; Lavandula Intermedia Oil,Lavandula intermedia oil/extract,84776-65-8;8000-28-0/;90063-37-9,Regulation (EU) 2023/1545 Annex III
-84776-65-8/,Lavandula Intermedia Flower/Leaf/Stem Extract; Lavandula Intermedia Flower/Leaf/Stem Oil; Lavandula Intermedia Oil,8000-28-0;90063-37-9,Regulation (EU) 2023/1545 Annex III
-8000-28-0/,84776-65-8/,90063-37-9,Regulation (EU) 2023/1545 Annex III
-Mentha Piperita Oil,Mentha piperita oil,8006-90-4;84082-70-2,Regulation (EU) 2023/1545 Annex III
-8006-90-4/,Mentha Piperita Oil,84082-70-2,Regulation (EU) 2023/1545 Annex III
-Mentha Viridis Leaf Oil,Mentha spicata oil (spearmint oil),8008-79-5;84696-51-5,Regulation (EU) 2023/1545 Annex III
-8008-79-5/,Mentha Viridis Leaf Oil,84696-51-5,Regulation (EU) 2023/1545 Annex III
-Narcissus Poeticus Extract,Narcissus poeticus/pseudonarcissus/jonquilla/tazetta extract,90064-26-9;68917-12-4,Regulation (EU) 2023/1545 Annex III
-90064-26-9/,Narcissus Poeticus Extract,68917-12-4,Regulation (EU) 2023/1545 Annex III
-Narcissus Pseudonarcissus Flower Extract,"0,01 % in rinse-off products.",90064-27-0,Regulation (EU) 2023/1545 Annex III
-Narcissus Tazetta Extract,Narcissus Jonquilla Extract,90064-25-8,Regulation (EU) 2023/1545 Annex III
-Pelargonium Graveolens Flower Oil,Pelargonium graveolens oil,90082-51-2;8000-46-2,Regulation (EU) 2023/1545 Annex III
-90082-51-2/,Pelargonium Graveolens Flower Oil,8000-46-2,Regulation (EU) 2023/1545 Annex III
-Pogostemon Cablin Oil,Pogostemon cablin oil,8014-09-3/84238-39-1,Regulation (EU) 2023/1545 Annex III
-Rosa Damascena Flower Oil; Rosa Damascena Flower Extract,Rosa damascena flower oil/extract,8007-01-0;90106-38-0/,Regulation (EU) 2023/1545 Annex III
-8007-01-0/,Rosa Damascena Flower Oil; Rosa Damascena Flower Extract,90106-38-0,Regulation (EU) 2023/1545 Annex III
-Rosa Alba Flower Oil; Rosa Alba Flower Extract,Rosa alba flower oil/extract,93334-48-6,Regulation (EU) 2023/1545 Annex III
-Rosa Canina Flower Oil,Rosa canina flower oil,84696-47-9,Regulation (EU) 2023/1545 Annex III
-Rosa Centifolia Flower Oil; Rosa Centifolia Flower Extract,Rosa centifolia oil/extract,84604-12-6,Regulation (EU) 2023/1545 Annex III
-Rosa Gallica Flower Oil,Rosa gallica flower oil,84604-13-7,Regulation (EU) 2023/1545 Annex III
-Rosa Rugosa Flower Oil,Rosa rugosa flower oil,92347-25-6,Regulation (EU) 2023/1545 Annex III
-Santalum Album Oil,Santalum album oil,8006-87-9;84787-70-2,Regulation (EU) 2023/1545 Annex III
-8006-87-9/,Santalum Album Oil,84787-70-2,Regulation (EU) 2023/1545 Annex III
-Eugenyl Acetate,"Phenol, 2-methoxy-4-(2-propenyl)-, acetate",93-28-7,Regulation (EU) 2023/1545 Annex III
-Geranyl Acetate,"2,6-Octadien-1-ol, 3,7-dimethyl-,1-acetate, (2E)-",105-87-3,Regulation (EU) 2023/1545 Annex III
-Isoeugenyl Acetate,2-Methoxy-4-prop-1-enylphenyl acetate,93-29-8,Regulation (EU) 2023/1545 Annex III
-Pinene,,80-56-8;7785-70-8/;127-91-3/;18172-67-3,Regulation (EU) 2023/1545 Annex III
-80-56-8/,Pinene,7785-70-8;127-91-3/;18172-67-3,Regulation (EU) 2023/1545 Annex III
-7785-70-8/,80-56-8/,127-91-3;18172-67-3,Regulation (EU) 2023/1545 Annex III
-127-91-3/,7785-70-8/,18172-67-3,Regulation (EU) 2023/1545 Annex III
+annex_iii_entry,inci,chemical_name,cas,source
+45,Benzyl Alcohol,Benzyl alcohol ( 38 ),100-51-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+46,6-Methyl Coumarin,6-Methylcoumarin ( 38 ),92-48-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+67,Amyl cinnamal,2-Benzylideneheptanal,122-40-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+69,Cinnamyl alcohol,Cinnamyl alcohol,104-54-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+70,Citral,"3,7-Dimethyl-2,6-octadienal",5392-40-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+71,Eugenol,"Phenol, 2-methoxy-4-(2-propenyl)",97-53-0,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+72,Hydroxycitronellal,7-Hydroxycitronellal,107-75-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+73,Isoeugenol,"Phenol, 2-methoxy-4-(1-propenyl)",97-54-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+74,Amylcinnamyl alcohol,2-Pentyl-3-phenylprop-2-en-1-ol,101-85-9,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+75,Benzyl salicylate,Benzyl salicylate,118-58-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+76,Cinnamal,"2-Propenal, 3-phenyl-",104-55-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+77,Coumarin,2H-1-Benzopyran-2-one,91-64-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+78,Geraniol,"2,6-Octadien-1-ol, 3,7-dimethyl-, (2E)-",106-24-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+80,Anise alcohol,4-Methoxybenzyl alcohol,105-13-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+81,Benzyl cinnamate,"2-Propenoic acid, 3-phenyl-, phenylmethyl ester",103-41-3,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+82,Farnesol,"2,6,10-Dodecatrien-1-ol, 3,7,11-trimethyl-",4602-84-0,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+84,Linalool,"1,6-Octadien-3-ol, 3,7-dimethyl-",78-70-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+85,Benzyl benzoate,Benzyl benzoate,120-51-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+86,Citronellol,"Citronellol/ (±) 3,7-Dimethyl-6-octen-1-ol",106-22-9/ 26489-01-0,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+87,Hexyl cinnamal,2-Benzylideneoctanal,101-86-0,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+88,Limonene,1-methyl-4-prop-1-en-2-yl-cyclohexene; dl-limonene (racemic); Dipentene ( 37 ),138-86-3/ 7705-14-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+89,Methyl 2-Octynoate,Methyl Oct-2-ynoate; Methyl heptine carbonate,111-12-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+90,alpha-Isomethyl ionone,"3-Methyl-4-(2,6,6-trimethyl-2-cyclohexen-1-yl)-3-buten-2-one",127-51-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+91,Evernia prunastri extract,Oak moss extract,90028-68-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+92,Evernia furfuracea extract,Treemoss extract,90028-67-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+109,Pinus Mugo Leaf Oil; Pinus Mugo Twig Leaf Extract; Pinus Mugo Twig Oil,Pinus mugo leaf and twig oil and extract ( 38 ),90082-72-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+114,Pinus Pumila Needle Extract; Pinus Pumila Twig Leaf Extract; Pinus Pumila Twig Leaf Oil,Pinus pumila leaf and twig oil and extract ( 38 ),97676-05-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+122,Cedrus Atlantica Bark Extract; Cedrus Atlantica Bark Oil; Cedrus Atlantica Bark Water; Cedrus Atlantica Leaf Extract; Cedrus Atlantica Wood Extract; Cedrus Atlantica Wood Oil,Cedrus atlantica oil and extract ( 38 ),92201-55-3/ 8023-85-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+124,Turpentine,"Turpentine gum ( Pinus spp.); Turpentine oil and rectified oil; Turpentine, steam distilled ( Pinus spp.) ( 38 )",9005-90-7; 8006-64-2; 8052-14-0,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+131,Alpha-Terpinene,"p-Mentha-1,3-diene ( 38 )",99-86-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+133,Terpinolene,"p-Mentha-1,4-diene ( 38 )",586-62-9,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+154,Myroxylon Balsamum Pereirae Balsam Extract; Myroxylon Balsamum Pereirae Balsam Oil; Myroxylon Pereirae Oil; Myroxylon Pereirae Resin Extract; Myroxylon Pereirae Resin,"Myroxylon balsamum var. pereirae ; extracts and distillates; Balsam Peru oil, absolute and anhydrol (Balsam Oil Peru) ( 38 )",8007-00-9,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+157,Alpha-Damascone; cis-Rose ketone 1,"1-(2,6,6-trimethyl-2-cyclohexen-1-yl)-2-buten-1-one ( 38 )",43052-87-5/ 23726-94-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+175,3-Propylidenephthalide,3-Propylidene-1(3H)-isobenzofuranone; 3-Propylidenephthalide ( 38 ),17369-59-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+196,Lippia citriodora absolute,Verbena absolute ( 38 ) ( 39 ),8024-12-2/ 85116-63-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+324,Methyl Salicylate,Methyl 2-hydroxybenzoate ( 38 ),119-36-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+327,Acetyl Cedrene,"[3R-(3α,3aβ,7β,8aα)]-1-(2,3,4,7,8,8a-hexahydro-3,6,8,8-tetramethyl-1H-3a,7-methanoazulen-5-yl)ethan-1-one ( 40 )",32388-55-9,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+328,Amyl Salicylate,Pentyl-2-hydroxy-benzoate ( 40 ),2050-08-0,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+329,Anethole,1-Methoxy-4-(1E)-1-propen-1-yl-benzene (trans-Anethole) ( 40 ),104-46-1/ 4180-23-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+330,Benzaldehyde,Benzaldehyde ( 40 ),100-52-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+331,Camphor,"Bornan-2-one; 1,7,7-Trimethylbi-cyclo[2.2.1]-2-heptanone ( 40 )",76-22-2/ 21368-68-3/ 464-49-3/ 464-48-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+332,Beta-Caryophyllene,"(1R,4E,9S)-4,11,11-Trimethyl-8-methylenebicyclo[7.2.0]undec-4-ene ( 40 )",87-44-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+333,Carvone,2-methyl-5-(prop-1-en-2-yl)cyclohex-2-en-1-one;(5R)-2-Methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one;(5S)-2-Methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one ( 40 ),99-49-0 / 6485-40-1/ 2244-16-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+334,Dimethyl Phenethyl Acetate,2-Methyl-1-phenyl-2-propyl acetate; Dimethylbenzyl Carbinyl Acetate ( 40 ),151-05-3,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+335,Hexadecanolactone,Oxacyclohepta-decan-2-one ( 40 ),109-29-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+336,Hexamethylindanopyran,"1,3,4,6,7,8-Hexahydro-4,6,6,7,8,8-hexamethylcyclopenta-γ-2-benzopyran ( 40 )",1222-05-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+337,Linalyl Acetate,"3,7-Dimethyl octa-1,6-diene-3-yl acetate ( 40 )",115-95-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+338,Menthol,Menthol; dl-menthol; l-menthol; d-menthol ( 40 ),89-78-1 / 1490-04-6 / 2216-51-5 / 15356-60-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+339,Trimethylcyclopentenyl Methylisopentenol,"3-Methyl-5-(2,2,3-Trimethyl-3-Cyclopentenyl)pent-4-en-2-ol ( 40 )",67801-20-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+340,Salicylaldehyde,o-Hydroxy-benzaldehyde ( 40 ),90-02-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+341,Santalol,"5-(2,3-Dimethyl-tricyclo[2.2.1.02,6]-hept-3-yl)-2-methylpent-2-en-1-ol (alpha-Santalol); (1S-(1a,2a(Z),4a))-2-Methyl-5-(2-methyl-3-methylenebicyclo[2.2.1]hept-2-yl)-2-penten-1-ol (beta-Santalol) ( 40 )",11031-45-1/ 115-71-9/ 77-42-9,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+342,Sclareol,"[1R-(1alpha)]-alpha-Ethenyldecahydro-2-hydroxy-a,2,5,5,8a-pentamethyl-1-naphthalenepropanol ( 40 )",515-03-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+343,Terpineol,2-(4-methylcyclohex-3-en-1-yl)propan-2-ol; p-Menth-1-en-8-ol (alpha-Terpineol); 1-methyl-4-(1-methylvinyl)cyclohexan-1-ol (beta-Terpineol); 1-methyl-4-(1-methylethylidene)cyclohexan-1-ol (gamma-Terpineol) ( 40 ),8000-41-7/ 98-55-5/ 138-87-4/ 586-81-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+344,Tetramethyl acetyloctahydronaphthalenes,"1-(1,2,3,4,5,6,7,8-octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one; 1-(1,2,3,4,5,6,7,8-octahydro-2,3,5,5-tetramethyl-2-naphthyl)ethan-1-one; 1-(1,2,3,5,6,7,8,8a-octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one; 1-(1,2,3,4,6,7,8,8a-octahydro-2,3,8,8-tetramethyl-2-naphthyl)ethan-1-one ( 40 )",54464-57-2/ 54464-59-4/ 68155-66-8/ 68155-67-9/,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+345,Trimethylbenzenepropanol,"3-(2,2-Dimethyl-3-hydroxypropyl)toluene ( 40 )",103694-68-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+346,Vanillin,4-Hydroxy-3-methoxybenz-aldehyde ( 40 ),121-33-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+347,Cananga Odorata Flower Extract; Cananga Odorata Flower Oil,Cananga odorata flower oil and extract; Ylang Ylang flower oil and extract ( 40 ),83863-30-3/ 8006-81-3/ 68606-83-7/ 93686-30-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+348,Cinnamomum Cassia Leaf Oil,Cinnamomum cassia leaf Oil ( 40 ),8007-80-5/ 84961-46-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+349,Cinnamomum Zeylanicum Bark Oil,Cinnamomum zeylanicum bark oil ( 40 ),8015-91-6/ 84649-98-9,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+350,Citrus Aurantium Amara Flower Oil,Citrus aurantium amara and dulcis flower oil ( 40 ),72968-50-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+351,Citrus Aurantium Amara Peel Oil,Citrus aurantium amara and dulcis peel oil ( 40 ),68916-04-1/ 72968-50-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+352,Citrus Aurantium Bergamia Peel Oil,Citrus aurantium bergamia oil (Bergamot oil) ( 40 ),8007-75-8 89957-91-5 68648-33-9/ 8007-75-8/ 85049-52-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+353,Citrus Limon Peel Oil,Citrus limon oil ( 40 ),84929-31-7/ 8008-56-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+354,Cymbopogon Schoenanthus Oil,Cymbopogon citratus / schoenanthus/flexuosus oils ( 40 ),8007-02-1/ 89998-16-3,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+355,Eucalyptus Globulus Leaf Oil,Eucalyptus globulus oil ( 40 ),97926-40-4/ 8000-48-4/,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+356,Eugenia Caryophyllus Leaf Oil,Eugenia caryophyllus oil ( 40 ),8000-34-8 / 8015-97-2/ 84961-50-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+357,Jasminum Grandiflorum Flower Extract; Jasminum Officinale Oil; Jasminum Officinale Flower Extract,Jasminum grandiflorum / officinale oil and extract ( 40 ),84776-64-7/ 90045-94-6/ 8022-96-6/ 8024-43-9 90045-94-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+358,Juniperus Virginiana Oil; Juniperus Virginiana Wood Oil,Juniperus virginiana oil ( 40 ),8000-27-9 / 85085-41-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+359,Laurus Nobilis Leaf Oil,Laurus nobilis oil ( 40 ) ( 42 ),8002-41-3/ 8007-48-5/ 84603-73-6,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+360,Lavandula Hybrida Oil; Lavandula Hybrida Extract; Lavandula Hybrida Flower Extract,Lavandula hybrida oil/extract,91722-69-9/ 8022-15-9/ 93455-96-0/ 93455-97-1/ 92623-76-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+361,Mentha Piperita Oil,Mentha piperita oil ( 40 ),8006-90-4/ 84082-70-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+362,Mentha Viridis Leaf Oil,Mentha spicata oil (spearmint oil) ( 40 ),8008-79-5/ 84696-51-5,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+363,Narcissus Poeticus Extract,Narcissus poeticus/pseudonarcissus/jonquilla/tazetta extract ( 40 ),90064-26-9/ 68917-12-4,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+364,Pelargonium Graveolens Flower Oil,Pelargonium graveolens oil ( 40 ),90082-51-2/ 8000-46-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+365,Pogostemon Cablin Oil,Pogostemon cablin oil ( 40 ),8014-09-3/ 84238-39-1,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+366,Rosa Damascena Flower Oil; Rosa Damascena Flower Extract,Rosa damascena flower oil/extract,8007-01-0/ 90106-38-0/,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+367,Santalum Album Oil,Santalum album oil ( 40 ),8006-87-9/ 84787-70-2,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+368,Eugenyl Acetate,"Phenol, 2-methoxy-4-(2-propenyl)-, acetate ( 40 )",93-28-7,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+369,Geranyl Acetate,"2,6-Octadien-1-ol, 3,7-dimethyl-,1-acetate, (2E)- ( 40 )",105-87-3,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+370,Isoeugenyl Acetate,2-Methoxy-4-prop-1-enylphenyl acetate ( 40 ),93-29-8,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
+371,Pinene,"2,6,6-Trimethylbi-cyclo[3.1.1]hept-2-ene (alpha-Pinene); 6,6-Dimethyl- 2-methylenebicyclo[3.1.1]heptane (beta-Pinene) ( 40 ) ( 41 )",80-56-8/ 7785-70-8/ 127-91-3/ 18172-67-3,"Reg. (EC) 1223/2009 Annex III, consol. 2023-08-16"
