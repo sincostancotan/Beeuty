@@ -1,0 +1,12 @@
+class_a,class_b,severity,same_slot_only,problem,solution,source,status
+retinoid,benzoyl_peroxide,high,true,"Iritasi; benzoyl peroxide dapat mengoksidasi sebagian retinoid (mis. tretinoin)","Benzoyl peroxide pagi, retinoid malam","Martin et al., Br J Dermatol 1998 (PMID 9990414)",sourced
+retinoid,aha,high,true,"Iritasi berlebih, skin barrier melemah","Pakai di malam berbeda (selang-seling)","PRD awal; belum ada sumber primer terverifikasi",needs_review
+retinoid,bha,high,true,"Iritasi berlebih, skin barrier melemah","Pakai di malam berbeda (selang-seling)","PRD awal; belum ada sumber primer terverifikasi",needs_review
+retinoid,vitamin_c,medium,true,"Sama-sama berpotensi iritasi, pH berbeda","Vitamin C pagi, retinoid malam","PRD awal; belum ada sumber primer terverifikasi",needs_review
+vitamin_c,aha,medium,true,"Tumpukan pH rendah, perih","Pisah AM/PM atau hari berbeda","PRD awal; belum ada sumber primer terverifikasi",needs_review
+vitamin_c,bha,medium,true,"Tumpukan pH rendah, perih","Pisah AM/PM atau hari berbeda","PRD awal; belum ada sumber primer terverifikasi",needs_review
+benzoyl_peroxide,aha,medium,true,"Kering dan iritasi","Pisah waktu, mulai dari frekuensi rendah","PRD awal; belum ada sumber primer terverifikasi",needs_review
+benzoyl_peroxide,bha,medium,true,"Kering dan iritasi","Pisah waktu, mulai dari frekuensi rendah","PRD awal; belum ada sumber primer terverifikasi",needs_review
+benzoyl_peroxide,vitamin_c,low,true,"Benzoyl peroxide mengoksidasi vitamin C, efektivitas turun","Pisah AM/PM","PRD awal; belum ada sumber primer terverifikasi",needs_review
+copper_peptide,vitamin_c,low,true,"Efektivitas bisa berkurang","Pisah AM/PM","PRD awal; belum ada sumber primer terverifikasi",needs_review
+copper_peptide,aha,low,true,"Efektivitas bisa berkurang","Pisah AM/PM","PRD awal; belum ada sumber primer terverifikasi",needs_review

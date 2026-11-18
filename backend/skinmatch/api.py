@@ -1,0 +1,69 @@
+"""FastAPI app (PRD section 9, v1 subset). Stateless for now: shelf is sent by the client until Supabase is wired."""
+from typing import Dict, List, Optional
+
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+from . import interactions, kb
+from .engine import RULES_VERSION, Profile, analyze
+
+app = FastAPI(title="SkinMatch API", version="0.1")
+
+
+class ProfileIn(BaseModel):
+    allergies: List[str] = []
+    pregnancy: Optional[str] = Field(None, pattern="^(yes|no)$")  # explicit answer only; never from HPHT
+    derm_treatment: bool = False
+    irritated: bool = False
+    acne_level: Optional[int] = Field(None, ge=0, le=3)
+    red_flag: bool = False
+
+
+class ParseIn(BaseModel):
+    text: str = Field(..., max_length=5000)
+
+
+class CompatIn(BaseModel):
+    ingredients: List[str] = Field(..., min_length=1, max_length=200)
+    profile: ProfileIn = ProfileIn()
+    concentrations: Optional[Dict[str, float]] = None
+
+
+class ProductIn(BaseModel):
+    name: str
+    ingredients: List[str] = Field(..., min_length=1, max_length=200)
+    slot: str = Field("both", pattern="^(AM|PM|both)$")
+    has_sunscreen: bool = False
+
+
+class ConflictIn(BaseModel):
+    shelf: List[ProductIn] = Field(..., max_length=30)
+    candidate: ProductIn
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "rules_version": RULES_VERSION}
+
+
+@app.post("/ingredients/parse")
+def parse(body: ParseIn):
+    """Text -> normalised INCI list. OCR output must go through here and be confirmed by the user."""
+    import re
+    raw = [t.strip() for t in re.sub(r"^\s*(ingredients?|komposisi)\s*:?", "", body.text, flags=re.I).replace("\n", " ").split(",") if t.strip()]
+    items = []
+    for r in raw:
+        inci, how = kb.normalise(r)
+        items.append({"raw": r, "inci": inci, "match": how})
+    return {"items": items, "unknown": sum(i["match"] == "unknown" for i in items)}
+
+
+@app.post("/analyses/compatibility")
+def compatibility(body: CompatIn):
+    return analyze(body.ingredients, Profile(**body.profile.model_dump()), body.concentrations)
+
+
+@app.post("/analyses/conflict")
+def conflict(body: ConflictIn):
+    return {**interactions.check_conflicts([p.model_dump() for p in body.shelf], body.candidate.model_dump()),
+            "rules_version": RULES_VERSION}

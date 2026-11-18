@@ -36,3 +36,9 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 - `knowledge/bpom_banned.csv`: 1.701 bahan dilarang, Lampiran V Peraturan BPOM 25/2025 (`training/parse_bpom.py`, ada self-check). 402 dan 437 adalah entri "dipindah pada nomor ...", bukan bahan. Tretinoin no. 1307, hydroquinone dilarang kecuali no. 59 Lampiran I, mercury, glukokortikoid.
 - `knowledge/allergens_eu.csv`: 132 baris dari Annex Regulation (EU) 2023/1545 (`training/parse_allergens.py`). **Hanya entri baru/diganti**; alergen lama yang tidak berubah (mis. linalool, geraniol) belum ada. Perlu ditambah dari Annex III Reg. (EC) 1223/2009 / CosIng (belum diverifikasi).
 - Belum: Lampiran I (bahan dibatasi), 300 ingredient, backend, frontend.
+
+## Update 19 Nov 2026
+- Subset BPOM Lampiran I (`knowledge/bpom_restricted_curated.csv`: salicylic 2%, AHA 10% total, benzoyl peroxide = obat) tersambung ke engine; batas kadar hanya dicek jika user mengisi persen dari label.
+- Matriks interaksi F2 (`knowledge/interaction_rules.csv`): hanya retinoid + benzoyl peroxide yang `sourced` (Martin 1998, PMID 9990414); sisanya `needs_review` dan hanya jadi info. `backend/skinmatch/interactions.py`.
+- API FastAPI `backend/skinmatch/api.py`: `/health`, `/ingredients/parse`, `/analyses/compatibility`, `/analyses/conflict` (stateless). 20 tes lulus. Jalankan: `uvicorn skinmatch.api:app` dari folder `backend`.
+- Belum: frontend, DB Supabase, kuis jenis kulit, F3 pemula, F4 jadwal, OCR, integrasi model C.
