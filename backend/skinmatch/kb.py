@@ -50,6 +50,13 @@ def allergens():
 
 
 @lru_cache(maxsize=1)
+def restricted():
+    """Curated BPOM 25/2025 Lampiran I entries for facial actives (inci -> row). Hydroquinone is handled by Lampiran V."""
+    with open(KB / "bpom_restricted_curated.csv", encoding="utf-8") as f:
+        return {norm(r["inci"]): r for r in csv.DictReader(f)}
+
+
+@lru_cache(maxsize=1)
 def active_class():
     with open(KB / "active_classes.csv", encoding="utf-8") as f:
         return {norm(r["inci"]): r["active_class"] for r in csv.DictReader(f)}

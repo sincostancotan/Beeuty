@@ -29,7 +29,9 @@ class Profile:
     red_flag: bool = False  # nodular/cystic acne, open wounds, ...
 
 
-def analyze(raw_ingredients, profile: Profile):
+def analyze(raw_ingredients, profile: Profile, concentrations=None):
+    """concentrations: optional {raw or INCI name: percent} that the user copied from the label.
+    INCI lists carry no percentages, so BPOM maximum levels are only enforced when the user supplies them."""
     items, unknown = [], 0
     for i, raw in enumerate(raw_ingredients):
         inci, how = kb.normalise(raw)
@@ -42,8 +44,23 @@ def analyze(raw_ingredients, profile: Profile):
         return {**out, "verdict": "Tidak ada verdict", "score": None,
                 "reasons": ["Terdeteksi tanda kondisi berat. Temui dokter spesialis kulit (SpKK/SpDVE); sistem tidak memberi verdict produk."]}
 
-    hard = []
-    ban, allg = kb.banned(), kb.allergens()
+    hard, drug_note = [], []
+    ban, allg, lim = kb.banned(), kb.allergens(), kb.restricted()
+    conc = {kb.normalise(k)[0]: float(v) for k, v in (concentrations or {}).items()}
+    aha_total = sum(v for k, v in conc.items() if k in lim and lim[k]["bpom_no"] == "52")  # entry 52 limits AHA as a total
+    for it in items:
+        row = lim.get(it["inci"])
+        if not row:
+            continue
+        ref = f"BPOM 25/2025 Lampiran I no. {row['bpom_no']}, hlm. {row['page']}"
+        if row["rule"] == "nails_only":
+            drug_note.append(f"{it['raw']}: {row['note']} ({ref}). Tanyakan apoteker/dokter sebelum memakai.")
+            continue
+        level = aha_total if row["bpom_no"] == "52" else conc.get(it["inci"])
+        if level is not None and level > float(row["max_pct"]):
+            hard.append(f"{it['raw']}: kadar {level}% melebihi batas {row['max_pct']}% ({ref}).")
+        else:
+            out["info"].append(f"{it['raw']}: {row['note']} ({ref}). Kadar tidak tertulis di daftar INCI; cek label.")
     user_allergies = {kb.ALIASES.get(kb.norm(a), kb.norm(a)) for a in profile.allergies}
     wants_fragrance = bool(user_allergies & {"parfum", "fragrance"})
     for it in items:
@@ -61,6 +78,8 @@ def analyze(raw_ingredients, profile: Profile):
             hard.append(f"{it['raw']}: bahan aktif; kamu sedang dalam perawatan dokter kulit, tanyakan ke dokter yang meresepkan.")
     if hard:
         return {**out, "verdict": "Hindari", "score": None, "reasons": hard[:3], "hard_rules": hard}
+    if drug_note:  # a drug in a cosmetic-style product: not "Hindari", but never "Cocok" without a pharmacist
+        out["info"] = drug_note + out["info"]
 
     score, notes = 100.0, []
     for it in items:
@@ -82,7 +101,7 @@ def analyze(raw_ingredients, profile: Profile):
     if any(i["cls"] in {"retinoid", "aha", "bha"} for i in items):
         out["info"].append("Bahan ini membuat kulit lebih sensitif terhadap matahari: wajib sunscreen pagi (FDA AHA; Kaidbey 2003, PMID 12713551).")
     verdict = "Cocok" if score >= 75 else "Cocok dengan catatan" if score >= 50 else "Kurang disarankan saat ini"
-    if verdict == "Cocok" and any(i["cls"] in IRRITANT_CLASSES for i in items):
+    if verdict == "Cocok" and (drug_note or any(i["cls"] in IRRITANT_CLASSES for i in items)):
         verdict = "Cocok dengan catatan"  # PRD: active ingredients need gradual introduction
     if items and unknown / len(items) > 0.30:
         out["info"].append("Lebih dari 30% bahan tidak dikenal: verdict diberi label 'data kurang'.")

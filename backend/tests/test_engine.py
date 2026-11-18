@@ -60,5 +60,22 @@ def test_unknown_over_30_percent_marked():
     assert r.get("data_kurang") is True
 
 
+def test_bpom_salicylic_limit_only_enforced_with_user_percent():
+    assert analyze(SAFE + ["Salicylic Acid"], Profile(), {"Salicylic Acid": 2.5})["verdict"] == "Hindari"
+    r = analyze(SAFE + ["Salicylic Acid"], Profile(), {"Salicylic Acid": 2})
+    assert r["verdict"] != "Hindari" and any("Lampiran I no. 124" in i for i in r["info"])
+    assert any("cek label" in i for i in analyze(SAFE + ["Salicylic Acid"], Profile())["info"])
+
+
+def test_bpom_aha_limit_is_total_of_glycolic_and_lactic():
+    r = analyze(SAFE + ["Glycolic Acid", "Lactic Acid"], Profile(), {"Glycolic Acid": 6, "Lactic Acid": 5})
+    assert r["verdict"] == "Hindari"
+
+
+def test_benzoyl_peroxide_is_drug_note_not_avoid():
+    r = analyze(SAFE + ["Benzoyl Peroxide"], Profile())
+    assert r["verdict"] != "Hindari" and "obat" in r["info"][0] and r["verdict"] != "Cocok"
+
+
 def test_hydroquinone_banned_by_bpom_table():
     assert analyze(SAFE + ["Hydroquinone"], Profile())["verdict"] == "Hindari"
