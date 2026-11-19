@@ -48,3 +48,5 @@ Opsi 2 lebih kuat secara metodologi (tanpa leakage).
 | Syarat Open-Meteo | [Open-Meteo Pricing](https://open-meteo.com/en/pricing) | ✅ | Free tier hanya non-komersial; 10.000 call/hari, 5.000/jam; data CC BY 4.0 → **wajib atribusi di UI** |
 | Rating comedogenic, potensi iritasi, interaksi bahan aktif | — | ❓ | Belum ada sumber. Butuh literatur dermatologi yang dipilih tim/penasihat (jangan dari blog) |
 | UU PDP | [UU No. 27/2022 — pasal.id](https://pasal.id/akn/id/act/uu/2022/27) | — | Dari PRD, belum dicek ulang |
+
+- Cleveland Clinic, "Understanding Skin Types" (https://health.clevelandclinic.org/understanding-skin-types): kriteria kuis jenis kulit (dibaca 19 Nov 2026). Sumber sekunder institusi medis, bukan AAD/peer-reviewed.

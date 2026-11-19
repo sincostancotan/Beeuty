@@ -1,22 +1,31 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { compatibility, parseIngredients, type Compat, type ParseResult } from "@/lib/api";
-import { loadProfile } from "@/lib/storage";
+import { IRRITATION_TAGS, loadCheckin, loadProfile, saveCheckin } from "@/lib/storage";
 
-const COLOR: Record<string, string> = {
-  Cocok: "bg-green-100 border-green-600",
-  "Cocok dengan catatan": "bg-yellow-100 border-yellow-600",
-  "Kurang disarankan saat ini": "bg-orange-100 border-orange-600",
-  Hindari: "bg-red-100 border-red-600",
-  "Tidak ada verdict": "bg-neutral-100 border-neutral-500",
+const CLASS: Record<string, string> = {
+  Cocok: "v-ok",
+  "Cocok dengan catatan": "v-warn",
+  "Kurang disarankan saat ini": "v-orange",
+  Hindari: "v-bad",
 };
 
 export default function Cek() {
   const [text, setText] = useState("");
+  const [tags, setTags] = useState<string[]>([]);
   const [parsed, setParsed] = useState<ParseResult | null>(null);
   const [res, setRes] = useState<Compat | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only readable after mount
+  useEffect(() => setTags(loadCheckin()), []);
+
+  const toggle = (t: string) => {
+    const next = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t];
+    setTags(next);
+    saveCheckin(next);
+  };
 
   async function run() {
     setBusy(true);
@@ -25,65 +34,86 @@ export default function Cek() {
     try {
       const pr = await parseIngredients(text);
       setParsed(pr);
-      setRes(await compatibility(pr.items.map((i) => i.raw), loadProfile()));
+      setRes(await compatibility(pr.items.map((i) => i.raw), { ...loadProfile(), irritated: tags.length > 0 }));
     } catch {
-      setErr("Gagal menghubungi API. Pastikan backend jalan di port 8000.");
+      setErr("Gagal menghubungi API. Pastikan backend berjalan di port 8000.");
     }
     setBusy(false);
   }
 
   return (
-    <main className="mx-auto max-w-xl space-y-4 p-4">
-      <h1 className="text-2xl font-bold">Cek produk</h1>
-      <textarea
-        className="h-36 w-full rounded border p-2"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Tempel daftar bahan, mis. Aqua, Glycerin, Niacinamide, Parfum"
-      />
-      <button disabled={!text.trim() || busy} onClick={run} className="rounded bg-black px-4 py-2 text-white disabled:opacity-40">
-        {busy ? "Menghitung..." : "Analisis"}
-      </button>
-      {err && <p className="text-red-700">{err}</p>}
+    <main className="page">
+      <h1>Cek produk</h1>
+
+      <section className="card">
+        <h2>Kulitmu hari ini</h2>
+        <div className="chips" role="group" aria-label="Keluhan hari ini">
+          {IRRITATION_TAGS.map((t) => (
+            <button key={t} className="chip" aria-pressed={tags.includes(t)} onClick={() => toggle(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <p className="muted">Kosongkan bila kulit terasa baik. Pilihan ini berlaku hari ini saja.</p>
+      </section>
+
+      <section className="card">
+        <label className="field">
+          <span>Daftar bahan (INCI)</span>
+          <textarea
+            className="input"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Aqua, Glycerin, Niacinamide, Parfum"
+          />
+        </label>
+        <button className="btn btn-primary" disabled={!text.trim() || busy} onClick={run}>
+          {busy ? "Menghitung..." : "Analisis"}
+        </button>
+        {err && <p role="alert" style={{ color: "var(--bad-bd)" }}>{err}</p>}
+      </section>
+
       {res && (
-        <section className="space-y-3">
-          <div className={`rounded border-l-4 p-3 ${COLOR[res.verdict] ?? ""}`}>
-            <div className="text-xl font-bold">{res.verdict}</div>
-            {res.score !== null && <div className="text-sm">Skor {res.score}/100</div>}
-            {res.data_kurang && <div className="text-sm">Data kurang: banyak bahan tidak dikenal.</div>}
+        <>
+          <div className={`verdict ${CLASS[res.verdict] ?? ""}`} role="status">
+            <div className="title">{res.verdict}</div>
+            {res.score !== null && <div className="muted">Skor {res.score}/100</div>}
+            {res.data_kurang && <div className="muted">Data kurang: banyak bahan tidak dikenal.</div>}
           </div>
           {res.reasons.length > 0 && (
-            <div>
-              <h2 className="font-semibold">Alasan</h2>
-              <ul className="list-disc pl-5">{res.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
-            </div>
+            <section className="card">
+              <h2>Alasan</h2>
+              <ul className="list">{res.reasons.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            </section>
           )}
           {res.info.length > 0 && (
-            <div>
-              <h2 className="font-semibold">Catatan</h2>
-              <ul className="list-disc pl-5 text-sm">{res.info.map((r, i) => <li key={i}>{r}</li>)}</ul>
-            </div>
+            <section className="card">
+              <h2>Catatan</h2>
+              <ul className="list muted">{res.info.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            </section>
           )}
           {parsed && (
-            <details>
-              <summary className="cursor-pointer font-semibold">
+            <details className="card">
+              <summary style={{ cursor: "pointer", fontWeight: 600 }}>
                 Bahan terbaca ({parsed.items.length}, tidak dikenal {parsed.unknown})
               </summary>
-              <table className="mt-2 w-full text-sm">
-                <tbody>
-                  {parsed.items.map((i, k) => (
-                    <tr key={k} className="border-t">
-                      <td className="py-1">{i.raw}</td>
-                      <td>{i.inci}</td>
-                      <td className="text-neutral-500">{i.match}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="table-wrap">
+                <table>
+                  <tbody>
+                    {parsed.items.map((i, k) => (
+                      <tr key={k}>
+                        <td>{i.raw}</td>
+                        <td>{i.inci}</td>
+                        <td className="muted">{i.match}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </details>
           )}
-          <p className="text-xs text-neutral-600">{res.disclaimer}</p>
-        </section>
+          <p className="muted">{res.disclaimer}</p>
+        </>
       )}
     </main>
   );

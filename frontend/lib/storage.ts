@@ -28,5 +28,18 @@ export const loadProfile = () => ({ ...emptyProfile, ...read<Partial<Profile>>("
 export const saveProfile = (p: Profile) => write("sm.profile", p);
 export const hasConsent = () => read<boolean>("sm.consent", false);
 export const saveConsent = (v: boolean) => write("sm.consent", v);
+export type Skin = { type: "normal" | "dry" | "oily" | "combination"; sensitive: boolean };
+export const loadSkin = () => read<Skin | null>("sm.skin", null);
+export const saveSkin = (s: Skin) => write("sm.skin", s);
+
+// Daily check-in: tags are only valid on the day they were saved.
+export const IRRITATION_TAGS = ["perih", "panas", "gatal", "kemerahan"] as const;
+const today = () => new Date().toISOString().slice(0, 10);
+export const loadCheckin = (): string[] => {
+  const c = read<{ date: string; tags: string[] }>("sm.checkin", { date: "", tags: [] });
+  return c.date === today() ? c.tags : [];
+};
+export const saveCheckin = (tags: string[]) => write("sm.checkin", { date: today(), tags });
+
 export const loadShelf = () => read<Product[]>("sm.shelf", []);
 export const saveShelf = (s: Product[]) => write("sm.shelf", s);

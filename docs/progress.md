@@ -42,3 +42,9 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 - Matriks interaksi F2 (`knowledge/interaction_rules.csv`): hanya retinoid + benzoyl peroxide yang `sourced` (Martin 1998, PMID 9990414); sisanya `needs_review` dan hanya jadi info. `backend/skinmatch/interactions.py`.
 - API FastAPI `backend/skinmatch/api.py`: `/health`, `/ingredients/parse`, `/analyses/compatibility`, `/analyses/conflict` (stateless). 20 tes lulus. Jalankan: `uvicorn skinmatch.api:app` dari folder `backend`.
 - Belum: frontend, DB Supabase, kuis jenis kulit, F3 pemula, F4 jadwal, OCR, integrasi model C.
+
+## Update 19 Nov 2026 (2): frontend v0
+- `frontend/` (Next.js 16, TypeScript, Tailwind 4): `/` consent + profil, `/kuis` kuis jenis kulit, `/cek` F1 + check-in harian, `/rak` F2. Responsif (tab bar bawah di HP, bar atas di desktop), mode gelap/terang otomatis, target sentuh >= 44 px. Desain placeholder; token warna di `app/globals.css`.
+- Kuis jenis kulit memakai kriteria Cleveland Clinic "Understanding Skin Types" (pengamatan 30 menit setelah cuci muka; kering/berminyak/kombinasi/normal + sensitif). Halaman AAD tidak ditemukan (404), jadi sumber ini **bukan** AAD dan bukan instrumen peer-reviewed; UI menyebutnya penilaian mandiri.
+- Jenis kulit baru disimpan di browser; rule engine belum memakainya.
+- Data di localStorage hanya untuk demo (ganti Supabase).
