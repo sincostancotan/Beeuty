@@ -2,12 +2,15 @@
 from typing import Dict, List, Optional
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from . import interactions, kb
 from .engine import RULES_VERSION, Profile, analyze
 
 app = FastAPI(title="SkinMatch API", version="0.1")
+# Demo: only the local frontend. Replace with the deployed origin before release.
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["POST", "GET"], allow_headers=["content-type"])
 
 
 class ProfileIn(BaseModel):
