@@ -15,8 +15,8 @@ BY_TYPE = {
 GENTLE = ("krim ringan, fragrance-free", ["centella asiatica", "panthenol", "ceramide"], ["semua exfoliant", "fragrance", "essential oil"])
 EDU = [
     "Patch test: oles sedikit produk baru di lipatan siku atau belakang telinga, tunggu 24 jam sebelum ke wajah.",
-    "Sunscreen untuk wajah dan leher: sekitar dua ruas jari (panduan umum dari PRD; ikuti petunjuk label produk).",
-    "Pakai ulang sunscreen bila berkeringat, berenang, atau lama di luar ruangan.",
+    "Sunscreen untuk wajah: pakai sedikitnya 1 sendok teh (sepanjang jari telunjuk dan jari tengah), dan jangan lupa leher serta telinga (AAD, \"How to apply sunscreen\").",
+    "Pakai ulang sunscreen setiap dua jam, dan segera setelah berenang atau berkeringat (AAD).",
 ]
 
 

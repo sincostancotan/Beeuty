@@ -70,3 +70,20 @@ def test_endpoints():
     assert c.post("/analyses/starter", json={"skin_type": "oily", "concerns": ["breakout"]}).json()["status"] == "ok"
     assert c.post("/analyses/starter", json={"skin_type": "alien"}).status_code == 422
     assert len(c.post("/schedule", json={"shelf": [RET]}).json()["days"]) == 7
+
+
+def test_examples_respect_allergy_and_never_contain_strong_actives():
+    from skinmatch import products
+
+    if not products.available():  # DB is built locally by training/build_products_db.py
+        return
+    r = c.post("/analyses/starter", json={"skin_type": "oily", "concerns": ["breakout"], "allergies": ["fragrance"]}).json()
+    seen = 0
+    for step in r["steps"]["AM"] + r["steps"]["PM"]:
+        for ex in step.get("examples", []):
+            seen += 1
+            text = " ".join(ex["ingredients"]).lower()
+            assert "parfum" not in text and "fragrance" not in text and "retinol" not in text and "benzoyl" not in text and "glycolic" not in text
+            if step["type"] != "treatment":
+                assert "salicylic" not in text
+    assert seen > 0

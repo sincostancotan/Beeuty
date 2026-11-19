@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { starter, type Starter, type Step } from "@/lib/api";
-import { loadProfile, loadSkin, type Skin } from "@/lib/storage";
+import { starter, type Example, type Starter, type Step } from "@/lib/api";
+import { loadProfile, loadShelf, loadSkin, saveShelf, type Skin } from "@/lib/storage";
 
 const CONCERNS = [
   ["breakout", "Jerawat ringan"],
@@ -10,7 +10,17 @@ const CONCERNS = [
   ["dull", "Kusam / noda bekas jerawat"],
 ] as const;
 
+const SLOT = { cleanser: "both", moisturizer: "both", sunscreen: "AM", treatment: "PM" } as const;
+
+function addToShelf(step: Step, ex: Example) {
+  const shelf = loadShelf();
+  const name = `${ex.brand} ${ex.name}`;
+  if (shelf.some((p) => p.name === name)) return;
+  saveShelf([...shelf, { name, ingredients: ex.ingredients, slot: SLOT[step.type as keyof typeof SLOT] ?? "both", has_sunscreen: step.type === "sunscreen" }]);
+}
+
 function Steps({ title, steps }: { title: string; steps: Step[] }) {
+  const [added, setAdded] = useState<string[]>([]);
   return (
     <section className="card">
       <h2>{title}</h2>
@@ -20,6 +30,22 @@ function Steps({ title, steps }: { title: string; steps: Step[] }) {
             <b>{s.name}</b> <span className="muted">({s.texture})</span>
             {s.look_for.length > 0 && <div>Cari: {s.look_for.join(", ")}</div>}
             {s.avoid.length > 0 && <div className="muted">Hindari dulu: {s.avoid.join(", ")}</div>}
+            {s.examples && s.examples.length > 0 && (
+              <div className="muted" style={{ marginTop: "0.25rem" }}>
+                Contoh dari data seed:
+                {s.examples.map((ex) => {
+                  const id = `${ex.brand} ${ex.name}`;
+                  return (
+                    <div key={id} style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center" }}>
+                      <span>{ex.brand} {ex.name} (US${ex.price_usd})</span>
+                      <button className="btn" disabled={added.includes(id)} onClick={() => { addToShelf(s, ex); setAdded([...added, id]); }}>
+                        {added.includes(id) ? "Di rak" : "Ke rak"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </li>
         ))}
       </ol>
@@ -30,6 +56,7 @@ function Steps({ title, steps }: { title: string; steps: Step[] }) {
 export default function Pemula() {
   const [skin, setSkin] = useState<Skin | null>(null);
   const [concerns, setConcerns] = useState<string[]>([]);
+  const [budget, setBudget] = useState("bebas");
   const [res, setRes] = useState<Starter | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,7 +70,7 @@ export default function Pemula() {
     setErr("");
     try {
       const p = loadProfile();
-      setRes(await starter({ skin_type: skin.type, concerns, sensitive: skin.sensitive, allergies: p.allergies, pregnancy: p.pregnancy, derm_treatment: p.derm_treatment, red_flag: p.red_flag }));
+      setRes(await starter({ skin_type: skin.type, concerns, sensitive: skin.sensitive, allergies: p.allergies, pregnancy: p.pregnancy, derm_treatment: p.derm_treatment, red_flag: p.red_flag, budget }));
     } catch {
       setErr("Gagal menghubungi API. Pastikan backend berjalan di port 8000.");
     }
@@ -68,6 +95,15 @@ export default function Pemula() {
               </button>
             ))}
           </div>
+          <label className="field">
+            <span>Anggaran</span>
+            <select className="input" value={budget} onChange={(e) => setBudget(e.target.value)}>
+              <option value="bebas">Bebas</option>
+              <option value="sedang">Sedang</option>
+              <option value="hemat">Hemat</option>
+            </select>
+            <small className="muted">Relatif terhadap harga produk di data seed, bukan nilai rupiah.</small>
+          </label>
           <p className="muted">Boleh kosong. Rutinitas inti selalu sama: cleanser lembut, pelembap, sunscreen.</p>
           <button className="btn btn-primary" disabled={busy} onClick={run}>{busy ? "Menyusun..." : "Susun rutinitas"}</button>
           {err && <p role="alert" style={{ color: "var(--bad-bd)" }}>{err}</p>}
@@ -94,7 +130,7 @@ export default function Pemula() {
             <h2>Tips</h2>
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
-          <p className="muted">Panduan bahan, bukan rekomendasi merek. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
+          <p className="muted">Contoh produk berasal dari data seed Sephora (AS, harga USD, tanpa data halal) hanya untuk demo, bukan rekomendasi merek. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
         </>
       )}
     </main>

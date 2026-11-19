@@ -50,3 +50,5 @@ Opsi 2 lebih kuat secara metodologi (tanpa leakage).
 | UU PDP | [UU No. 27/2022 — pasal.id](https://pasal.id/akn/id/act/uu/2022/27) | — | Dari PRD, belum dicek ulang |
 
 - Cleveland Clinic, "Understanding Skin Types" (https://health.clevelandclinic.org/understanding-skin-types): kriteria kuis jenis kulit (dibaca 19 Nov 2026). Sumber sekunder institusi medis, bukan AAD/peer-reviewed.
+
+- AAD, "How to apply sunscreen" (https://www.aad.org/dermatology-a-to-z/health-and-beauty/general-skin-care/sun-protection/how-to-apply-sunscreen): minimal 1 sendok teh untuk wajah, leher termasuk, ulangi tiap 2 jam dan setelah berenang/berkeringat (dibaca 20 Nov 2026).

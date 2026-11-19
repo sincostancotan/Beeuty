@@ -14,3 +14,4 @@ data/raw/
 AoL Assessment Form*
 .claude/settings.local.json
 hf_stage/
+data/products.sqlite

@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import interactions, kb, schedule, starter
+from . import interactions, kb, products, schedule, starter
 from .engine import RULES_VERSION, Profile, analyze
 
 app = FastAPI(title="SkinMatch API", version="0.1")
@@ -53,6 +53,7 @@ class StarterIn(BaseModel):
     derm_treatment: bool = False
     acne_level: Optional[int] = Field(None, ge=0, le=3)
     red_flag: bool = False
+    budget: str = Field("bebas", pattern="^(hemat|sedang|bebas)$")
 
 
 class ScheduleIn(BaseModel):
@@ -61,7 +62,18 @@ class ScheduleIn(BaseModel):
 
 @app.post("/analyses/starter")
 def starter_routine(body: StarterIn):
-    return starter.starter(**body.model_dump())
+    args = body.model_dump()
+    budget = args.pop("budget")
+    out = starter.starter(**args)
+    if out["status"] == "ok" and products.available():
+        prof = Profile(allergies=args["allergies"], pregnancy=args["pregnancy"], derm_treatment=args["derm_treatment"], acne_level=args["acne_level"])
+        cache = {}
+        for step in out["steps"]["AM"] + out["steps"]["PM"]:
+            must = "salicylic acid" if step["type"] == "treatment" else None
+            if step["type"] not in cache:
+                cache[step["type"]] = products.find(step["type"], prof, budget, 3, must)
+            step["examples"] = cache[step["type"]]
+    return out
 
 
 @app.post("/schedule")

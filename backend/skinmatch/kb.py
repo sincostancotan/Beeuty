@@ -82,6 +82,18 @@ ALIASES = {"vitamin c": "ascorbic acid", "l-ascorbic acid": "ascorbic acid", "vi
 def normalise(raw: str):
     """Return (inci, how) where how in {'exact','alias','fuzzy','unknown'}.
     Banned substances are matched exactly (hard rule); they count as known so they are never 'unknown'."""
+    if "(" in raw and not raw.strip().startswith("("):
+        # INCI often lists synonyms: "Parfum (Fragrance)". Try the whole text, then each part; whole-text hit wins.
+        whole = _normalise(raw)
+        if whole[1] != "unknown":
+            return whole
+        parts = [_normalise(p) for p in re.split(r"[()]", raw) if norm(p)]
+        known = [h for h in parts if h[1] != "unknown"]
+        return known[0] if known else whole
+    return _normalise(raw)
+
+
+def _normalise(raw: str):
     n = ALIASES.get(norm(raw), norm(raw))
     if n in banned():
         return n, "exact"

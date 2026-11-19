@@ -47,7 +47,8 @@ export type Conflict = {
 export const conflict = (shelf: Product[], candidate: Product) =>
   post<Conflict>("/analyses/conflict", { shelf, candidate });
 
-export type Step = { type: string; name: string; texture: string; look_for: string[]; avoid: string[] };
+export type Example = { brand: string; name: string; price_usd: number; ingredients: string[] };
+export type Step = { type: string; name: string; texture: string; look_for: string[]; avoid: string[]; examples?: Example[] };
 export type Starter = {
   status: "ok" | "dokter";
   steps: { AM: Step[]; PM: Step[] };
@@ -63,6 +64,7 @@ export const starter = (body: {
   pregnancy: string | null;
   derm_treatment: boolean;
   red_flag: boolean;
+  budget: string;
 }) => post<Starter>("/analyses/starter", body);
 
 export type Slot = { name: string; classes: string[]; sunscreen: boolean };

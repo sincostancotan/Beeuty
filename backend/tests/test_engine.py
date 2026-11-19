@@ -79,3 +79,11 @@ def test_benzoyl_peroxide_is_drug_note_not_avoid():
 
 def test_hydroquinone_banned_by_bpom_table():
     assert analyze(SAFE + ["Hydroquinone"], Profile())["verdict"] == "Hindari"
+
+
+def test_parenthesised_inci_synonym_is_normalised_and_hits_fragrance_allergy():
+    from skinmatch import kb
+
+    assert kb.normalise("Parfum (Fragrance)")[1] != "unknown"
+    r = analyze(["Water", "Parfum (Fragrance)"], Profile(allergies=["fragrance"]))
+    assert r["verdict"] == "Hindari"

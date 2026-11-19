@@ -53,3 +53,8 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 - `docs/keputusan.md`: catatan keputusan dan alasan (A model/data, B engine, C arsitektur, D proses, E F3/F4).
 - F3 `/analyses/starter` (`backend/skinmatch/starter.py`) dan F4 `/schedule` (`schedule.py`) + halaman `/pemula` dan `/jadwal` (checklist dan streak). 28 tes backend lulus.
 - Belum: contoh produk F3 (butuh database), pengingat sunscreen, foto/model C, OCR, Supabase, deploy, 50 kasus uji, dokumen.
+
+## Update 20 Nov 2026 (2): database produk seed
+- `training/build_products_db.py` membangun `data/products.sqlite` (620 produk Sephora, GPL-2, tidak di-commit). `backend/skinmatch/products.py` memilih contoh untuk F3 lewat rule engine; `/analyses/starter` menerima `budget` (hemat/sedang/bebas); halaman Pemula punya tombol "Ke rak".
+- Sumber panduan sunscreen diverifikasi ke AAD dan teks diperbarui.
+- Bug engine ditemukan dan diperbaiki: "Parfum (Fragrance)" tidak dikenali. 30 tes lulus.

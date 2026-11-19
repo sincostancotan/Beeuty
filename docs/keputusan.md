@@ -106,10 +106,11 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 
 ## E. Fitur 3 dan 4 (20 Nov 2026)
 
-### E1. F3 hanya memberi panduan bahan, tanpa contoh merek (sementara)
-- **Alternatif:** membuat daftar produk contoh seperti di PRD (2 sampai 3 per langkah).
-- **Alasan:** belum ada database produk bersumber (seed 300 bahan pun belum). Menulis merek dari ingatan berisiko salah dan tidak bisa diverifikasi.
-- **Konsekuensi:** acceptance "tersimpan satu klik ke Rak" belum bisa karena belum ada produk. Tambahkan setelah database produk ada.
+### E1. Contoh produk F3 dari database seed lokal SQLite (sementara, 20 Nov 2026)
+- **Alternatif:** tanpa contoh merek; Supabase/Postgres langsung; dataset Skincare Products Clean (UK, lisensi "Unknown"); scraping toko Indonesia.
+- **Alasan:** PRD meminta 2 sampai 3 contoh per langkah. Dataset Kaggle "Cosmetics datasets" (1.472 produk Sephora, lisensi GPL-2) punya INCI, harga, dan label jenis produk. SQLite (modul bawaan Python) tidak butuh server, skemanya mudah dipindah ke Postgres/Supabase, dan dibangun ulang oleh `training/build_products_db.py`. Scraping toko Indonesia berisiko hukum dan tidak bersumber resmi.
+- **Pembersihan:** label Kaggle berisik (toner di Cleanser, body spray di Sun protect), jadi nama berisi toner/body/eye/spray/mask/tint/dll dibuang; 620 produk tersisa (cleanser 163, pelembap 165, sunscreen 99, treatment 193). Seleksi memakai rule engine yang sama dengan F1 (alergi, larangan BPOM, kehamilan), langkah inti tidak boleh mengandung aktif kuat, treatment hanya salicylic (+ niacinamide), lalu diurutkan skor dan harga.
+- **Konsekuensi:** pasar AS, harga USD, tanpa data halal. "Anggaran" memakai tingkat harga relatif (hemat = sepertiga termurah per jenis), bukan rupiah. Berkas DB tidak di-commit (GPL-2, mudah dibangun ulang); saat deploy perlu langkah build. Label jenis produk bisa salah, hasilnya contoh demo, bukan rekomendasi. Ganti dengan database produk Indonesia bersumber (mis. data BPOM) untuk rilis.
 
 ### E2. Treatment jerawat di F3 hanya salicylic acid, dan diblokir pada kondisi tertentu (final)
 - **Alternatif:** salicylic atau benzoyl peroxide seperti di PRD; retinoid/AHA.
@@ -119,8 +120,8 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 ### E3. Tipe kulit "normal" di F3 adalah asumsi (sementara)
 - Tabel PRD tidak punya baris untuk kulit normal. Dipakai lotion ringan dengan glycerin dan hyaluronic acid, tanpa treatment kecuali dipilih. Perlu konfirmasi.
 
-### E4. Panduan sunscreen "dua ruas jari" berasal dari PRD, belum diverifikasi sumbernya (sementara)
-- Ditampilkan sebagai "panduan umum" dengan anjuran mengikuti label. Cari sumber (mis. AAD/FDA) sebelum laporan.
+### E4. Panduan sunscreen mengikuti AAD (final, 20 Nov 2026)
+- Diverifikasi di halaman AAD "How to apply sunscreen" (https://www.aad.org/dermatology-a-to-z/health-and-beauty/general-skin-care/sun-protection/how-to-apply-sunscreen): minimal 1 sendok teh (sepanjang jari telunjuk dan jari tengah) untuk wajah, leher dan telinga ikut dilindungi, ulangi setiap dua jam dan segera setelah berenang atau berkeringat. Teks "dua ruas jari" dari PRD diganti karena tidak sama dengan sumber.
 
 ### E5. Jadwal F4 dibentuk dari aturan penempatan sederhana, bukan optimasi (final untuk MVP)
 - **Alternatif:** solver batasan atau memakai konflik penuh sebagai pembatas.
@@ -132,3 +133,7 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 
 ### E7. Pengingat sunscreen, UV/AQI, dan catatan fase luteal ditunda (diusulkan)
 - Pengingat butuh Web Push dan layanan UV/AQI (P1 di PRD). Catatan fase luteal butuh HPHT, yang sengaja tidak kita kumpulkan (B8). Ditunda tanpa memengaruhi demo.
+
+### E8. Perbaikan normalisasi INCI bersinonim dalam kurung (final, 20 Nov 2026)
+- **Temuan:** contoh produk dengan "Parfum (Fragrance)" lolos filter alergi pewangi karena teks itu tidak dikenali sebagai parfum. Ini bug nyata di F1 juga, karena format INCI dengan sinonim dalam kurung sangat umum.
+- **Perbaikan:** `kb.normalise` mencoba teks utuh, lalu tiap bagian di dalam dan di luar kurung. Ada tes regresi. Catatan: bagian yang tidak dikenal tidak menurunkan kepercayaan, hanya yang dikenal yang dipakai.
