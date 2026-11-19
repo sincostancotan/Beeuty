@@ -1,0 +1,72 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fastapi.testclient import TestClient
+
+from skinmatch.api import app
+from skinmatch.schedule import build_week
+from skinmatch.starter import starter
+
+c = TestClient(app)
+
+
+def names(r):
+    return [s["name"] for s in r["steps"]["PM"]]
+
+
+def test_breakout_gets_salicylic_never_benzoyl_peroxide_or_retinoid():
+    r = starter("oily", ["breakout"])
+    text = str(r).lower()
+    assert "salicylic" in text and "benzoyl" not in text and "retinol" not in text and "aha" not in text
+
+
+def test_never_more_than_four_products():
+    for t in ("oily", "dry", "combination", "normal"):
+        r = starter(t, ["breakout", "dull"])
+        assert len({s["type"] for s in r["steps"]["AM"] + r["steps"]["PM"]}) <= 4
+
+
+def test_sensitive_pregnant_or_derm_gets_no_treatment():
+    for kw in ({"sensitive": True}, {"pregnancy": "yes"}, {"derm_treatment": True}, {"acne_level": 2}):
+        r = starter("oily", ["breakout"], **kw)
+        assert all(s["type"] != "treatment" for s in r["steps"]["PM"]) and r["notes"]
+
+
+def test_red_flag_gives_no_routine_and_allergy_filters_support():
+    assert starter("dry", red_flag=True)["status"] == "dokter"
+    r = starter("dry", [], allergies=["glycerin", "fragrance"])
+    moist = [s for s in r["steps"]["AM"] if s["type"] == "moisturizer"][0]
+    assert "glycerin" not in moist["look_for"] and "fragrance" in moist["avoid"]
+
+
+RET = {"name": "Retinol", "ingredients": ["Water", "Retinol"], "slot": "PM"}
+AHA = {"name": "AHA toner", "ingredients": ["Water", "Glycolic Acid"], "slot": "PM"}
+BP = {"name": "BP gel", "ingredients": ["Water", "Benzoyl Peroxide"], "slot": "both"}
+SUN = {"name": "Sunscreen", "ingredients": ["Water", "Zinc Oxide"], "slot": "AM", "has_sunscreen": True}
+CLN = {"name": "Cleanser", "ingredients": ["Water", "Glycerin"], "slot": "both"}
+
+
+def test_schedule_separates_retinoid_and_exfoliant_nights():
+    w = build_week([RET, AHA, SUN, CLN])
+    ret = {d["day"] for d in w["days"] if any(x["name"] == "Retinol" for x in d["PM"])}
+    aha = {d["day"] for d in w["days"] if any(x["name"] == "AHA toner" for x in d["PM"])}
+    assert ret == {"Senin", "Rabu", "Jumat"} and aha == {"Sabtu"} and not w["warnings"]
+    assert w["days"][0]["AM"][-1]["name"] == "Sunscreen"
+
+
+def test_schedule_moves_bp_to_morning_and_warns_without_sunscreen():
+    w = build_week([RET, BP])
+    assert all(x["name"] != "BP gel" for d in w["days"] for x in d["PM"])
+    assert any("sunscreen" in x["problem"] for x in w["warnings"])
+
+
+def test_schedule_flags_two_retinoids_same_night():
+    w = build_week([RET, {**RET, "name": "Retinal 2"}, SUN])
+    assert any("retinoid" in x["problem"] and x["day"] == "Senin" for x in w["warnings"])
+
+
+def test_endpoints():
+    assert c.post("/analyses/starter", json={"skin_type": "oily", "concerns": ["breakout"]}).json()["status"] == "ok"
+    assert c.post("/analyses/starter", json={"skin_type": "alien"}).status_code == 422
+    assert len(c.post("/schedule", json={"shelf": [RET]}).json()["days"]) == 7

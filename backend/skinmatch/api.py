@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import interactions, kb
+from . import interactions, kb, schedule, starter
 from .engine import RULES_VERSION, Profile, analyze
 
 app = FastAPI(title="SkinMatch API", version="0.1")
@@ -42,6 +42,31 @@ class ProductIn(BaseModel):
 class ConflictIn(BaseModel):
     shelf: List[ProductIn] = Field(..., max_length=30)
     candidate: ProductIn
+
+
+class StarterIn(BaseModel):
+    skin_type: str = Field(..., pattern="^(normal|dry|oily|combination)$")
+    concerns: List[str] = Field([], max_length=5)
+    sensitive: bool = False
+    allergies: List[str] = Field([], max_length=30)
+    pregnancy: Optional[str] = Field(None, pattern="^(yes|no)$")
+    derm_treatment: bool = False
+    acne_level: Optional[int] = Field(None, ge=0, le=3)
+    red_flag: bool = False
+
+
+class ScheduleIn(BaseModel):
+    shelf: List[ProductIn] = Field(..., max_length=30)
+
+
+@app.post("/analyses/starter")
+def starter_routine(body: StarterIn):
+    return starter.starter(**body.model_dump())
+
+
+@app.post("/schedule")
+def schedule_week(body: ScheduleIn):
+    return schedule.build_week([p.model_dump() for p in body.shelf])
 
 
 @app.get("/health")

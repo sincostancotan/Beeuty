@@ -48,3 +48,8 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 - Kuis jenis kulit memakai kriteria Cleveland Clinic "Understanding Skin Types" (pengamatan 30 menit setelah cuci muka; kering/berminyak/kombinasi/normal + sensitif). Halaman AAD tidak ditemukan (404), jadi sumber ini **bukan** AAD dan bukan instrumen peer-reviewed; UI menyebutnya penilaian mandiri.
 - Jenis kulit baru disimpan di browser; rule engine belum memakainya.
 - Data di localStorage hanya untuk demo (ganti Supabase).
+
+## Update 20 Nov 2026
+- `docs/keputusan.md`: catatan keputusan dan alasan (A model/data, B engine, C arsitektur, D proses, E F3/F4).
+- F3 `/analyses/starter` (`backend/skinmatch/starter.py`) dan F4 `/schedule` (`schedule.py`) + halaman `/pemula` dan `/jadwal` (checklist dan streak). 28 tes backend lulus.
+- Belum: contoh produk F3 (butuh database), pengingat sunscreen, foto/model C, OCR, Supabase, deploy, 50 kasus uji, dokumen.

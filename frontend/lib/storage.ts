@@ -41,5 +41,9 @@ export const loadCheckin = (): string[] => {
 };
 export const saveCheckin = (tags: string[]) => write("sm.checkin", { date: today(), tags });
 
+// Checklist: ticked items per date, key "AM|Product name".
+export const loadChecks = () => read<Record<string, string[]>>("sm.checks", {});
+export const saveChecks = (c: Record<string, string[]>) => write("sm.checks", c);
+
 export const loadShelf = () => read<Product[]>("sm.shelf", []);
 export const saveShelf = (s: Product[]) => write("sm.shelf", s);

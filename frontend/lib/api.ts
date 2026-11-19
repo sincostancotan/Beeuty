@@ -46,3 +46,28 @@ export type Conflict = {
 };
 export const conflict = (shelf: Product[], candidate: Product) =>
   post<Conflict>("/analyses/conflict", { shelf, candidate });
+
+export type Step = { type: string; name: string; texture: string; look_for: string[]; avoid: string[] };
+export type Starter = {
+  status: "ok" | "dokter";
+  steps: { AM: Step[]; PM: Step[] };
+  timeline: { week: string; add: string[] }[];
+  education: string[];
+  notes: string[];
+};
+export const starter = (body: {
+  skin_type: string;
+  concerns: string[];
+  sensitive: boolean;
+  allergies: string[];
+  pregnancy: string | null;
+  derm_treatment: boolean;
+  red_flag: boolean;
+}) => post<Starter>("/analyses/starter", body);
+
+export type Slot = { name: string; classes: string[]; sunscreen: boolean };
+export type Week = {
+  days: { day: string; AM: Slot[]; PM: Slot[] }[];
+  warnings: { day: string | null; slot: string; products: string[]; problem: string; status: string; source: string }[];
+};
+export const schedule = (shelf: Product[]) => post<Week>("/schedule", { shelf });
