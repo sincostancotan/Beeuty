@@ -91,7 +91,7 @@ export default function Rak() {
             </div>
           )}
           <p className="text-sm">
-            Usulan: pakai <b>{res.schedule.candidate_slot}</b> ({res.schedule.candidate_days.join(", ")}). {res.schedule.note}
+            Usulan: pakai <b>{res.schedule.candidate_slot}</b> ({res.schedule.candidate_days.map((d) => ({ Mon: "Senin", Wed: "Rabu", Fri: "Jumat", daily: "setiap hari" }[d] ?? d)).join(", ")}). {res.schedule.note}
           </p>
         </section>
       )}
