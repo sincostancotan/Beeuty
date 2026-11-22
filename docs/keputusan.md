@@ -7,6 +7,7 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 ### A1. Jenis kulit dari kuis, bukan dari foto (final, 18 Nov 2026)
 - **Alternatif:** terus memperbaiki model B (klasifikasi jenis kulit dari foto).
 - **Alasan:** B v1 (ConvNeXt-tiny acc 0,444) dan v2 (crop wajah, acc 0,487, CI 0,38 sampai 0,57) tidak mengalahkan baseline publik dima806 (0,538). Baseline itu sendiri bocor: dilatih ulang dengan resep yang sama hasilnya 0,27, dan sebagian data tumpang-tindih. Dataset pengganti dicari di Kaggle, HF, dan literatur: 60% tumpang-tindih, tertutup, atau tanpa lisensi.
+- **Cara menyajikannya di laporan:** sebagai hasil negatif terdokumentasi (kita mengukur, menemukan kebocoran pada baseline publik, lalu memilih kuis). Ini lebih kuat daripada memasang model yang skornya terlihat bagus tetapi tidak bisa dipertanggungjawabkan: penilai bisa menelusuri alasan keputusan, dan angka kita jujur.
 - **Konsekuensi:** model B dicatat sebagai hasil negatif di laporan. Foto hanya dipakai untuk kondisi harian (model C, indeks kilap). Tinjau ulang jika ada dataset jenis kulit berlisensi jelas dan tanpa duplikasi.
 
 ### A2. Model C memakai split resmi ACNE04 dan backbone yang dipilih lewat validasi (final)
