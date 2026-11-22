@@ -149,7 +149,8 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 ### F2. Foto: satu foto Pexels, selebihnya gradien dan blob blur (sementara)
 - **Alasan:** pencarian foto skincare bebas lisensi hanya menghasilkan dua kandidat. Satu memperlihatkan merek pihak ketiga pada botol, jadi dibuang. Bagian yang butuh foto lain memakai gradien dan blob blur yang selaras dengan tema. Tambah foto bersumber jelas nanti.
 
-### F3. Hosting: frontend statis di Firebase Hosting (Spark, gratis), backend di Hugging Face Space Docker (diusulkan)
-- **Alternatif:** Cloud Run atau Functions di Firebase (wajib paket Blaze dan kartu); Pyodide atau tulis ulang ke TypeScript agar semuanya statis.
-- **Alasan:** pengguna hanya mau hosting gratis dan memilih backend di host terpisah. Next.js diekspor statis (`output: "export"`; PPR dimatikan karena tidak kompatibel dengan ekspor). Backend dikemas dengan `deploy/Dockerfile` dan CORS diatur lewat `ALLOWED_ORIGINS`.
-- **Risiko:** dukungan Docker pada Space gratis dilaporkan berubah-ubah (belum diverifikasi); Space tidur setelah tidak dipakai (start dingin); Space harus publik agar bisa dipanggil browser, jadi kode backend dan database produk (GPL-2) ikut terlihat.
+### F3. Hosting: frontend statis di Firebase Hosting (Spark, gratis); backend belum diputuskan (23 Nov 2026)
+- **Percobaan gagal:** membuat Space Docker di Hugging Face dengan akun gratis ditolak dengan HTTP 402: "hosting Gradio and Docker Spaces on free cpu-basic requires a PRO subscription". Tidak ada Space yang terbentuk dan tidak ada yang terunggah. Opsi C versi Hugging Face tidak bisa dipakai tanpa berbayar.
+- **Yang tetap berlaku:** Next.js diekspor statis (`output: "export"`; PPR dimatikan karena tidak kompatibel) dan di-hosting di Firebase Spark. Cloud Run/Functions ditolak karena wajib Blaze (kartu).
+- **Kandidat backend gratis:** (a) Render free web service (Docker/Python; tidur setelah 15 menit tanpa trafik, bangun sampai sekitar 1 menit, RAM sekitar 512 MB; syarat kartu belum diverifikasi; repo harus memuat `data/products.sqlite` yang sekarang di-gitignore); (b) Pyodide: mesin Python berjalan di browser, semuanya statis di Firebase, tanpa akun lain, tanpa server tidur, tetapi unduhan awal besar dan kompatibilitas rapidfuzz belum dibuktikan.
+- **Berkas persiapan** `deploy/Dockerfile` dan `deploy/make_space.sh` tetap bisa dipakai untuk host Docker mana pun (Dockerfile mengasumsikan konteks build di akar repo).
