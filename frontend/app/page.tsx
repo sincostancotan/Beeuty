@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import RuleTabs from "@/components/RuleTabs";
 
 const WORDS = ["Bahan", "Konflik", "Alergi", "Jadwal", "Sunscreen", "Pemula", "Sumber", "Aman"];
 
@@ -30,6 +31,13 @@ export default function Home() {
               <Link href="/profil" className="btn btn-accent">Mulai dari profil</Link>
               <Link href="/cek" className="btn" style={{ color: "#f3f0ea", borderColor: "#f3f0ea66" }}>Cek produk</Link>
             </div>
+          </div>
+          <div className="float-card" aria-label="Contoh tampilan hasil">
+            <p className="eyebrow">Contoh tampilan</p>
+            <p style={{ fontWeight: 600, marginTop: "0.25rem" }}>Serum retinol</p>
+            <p className="badge" style={{ background: "#fbf0d3", color: "#5c3d0a" }}>Cocok dengan catatan</p>
+            <p style={{ fontSize: "1.8rem", fontWeight: 600, letterSpacing: "-0.04em", marginTop: "0.4rem" }}>88<span className="muted">/100</span></p>
+            <p className="muted">Bahan aktif: kenalkan bertahap, wajib sunscreen pagi.</p>
           </div>
           <div className="glass">
             <p className="eyebrow" style={{ color: "#f3f0eacc" }}>Dasar hasil</p>
@@ -127,9 +135,7 @@ export default function Home() {
       <Reveal>
         <section className="tile sage blobs" style={{ minHeight: "22rem", justifyContent: "flex-end" }}>
           <h2 style={{ maxWidth: "14ch" }}>Hasil yang bisa <span className="serif">ditelusuri.</span></h2>
-          <div className="tags">
-            {["BPOM 25/2025", "EU 1223/2009", "AAD", "Cleveland Clinic", "Martin 1998"].map((t) => <span key={t}>{t}</span>)}
-          </div>
+          <RuleTabs />
         </section>
       </Reveal>
 
