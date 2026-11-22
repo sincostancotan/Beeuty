@@ -55,3 +55,7 @@ Opsi 2 lebih kuat secara metodologi (tanpa leakage).
 
 - Pexels, foto hero `932577` (https://www.pexels.com/photo/932577/): dipakai di landing page, lisensi Pexels (bebas pakai, tanpa atribusi wajib). Foto `2566853` diuji lalu dibuang karena memuat merek.
 - Muzli, Calmora landing page concept (https://me.muz.li/mohamoodulla/calmora-botanical-wellness-landing-page-2): referensi gaya desain saja, lihat docs/DESIGN.md.
+
+- Pyodide 314.0.8 (https://pyodide.org, MPL-2.0): Python di WebAssembly untuk mesin aturan di browser.
+- Tesseract.js 7.0.0 (https://github.com/naptha/tesseract.js, Apache-2.0): OCR label di browser.
+- ONNX Runtime Web 1.31.1 (https://onnxruntime.ai, MIT): inferensi model jerawat di browser.

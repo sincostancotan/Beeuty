@@ -30,7 +30,7 @@ class Profile:
     pregnancy: str = None  # "yes" | "no" | None (prefer not to say). Never inferred from HPHT.
     derm_treatment: bool = False
     irritated: bool = False  # from check-in tags: perih/panas/gatal/kemerahan
-    acne_level: int = None  # model C, 0-3; None when unavailable
+    acne_level: int = None  # model C class (Hayashi): 0 mild, 1 moderate, 2 severe, 3 very severe; None = no acne or unknown
     red_flag: bool = False  # nodular/cystic acne, open wounds, ...
 
 
@@ -99,7 +99,7 @@ def analyze(raw_ingredients, profile: Profile, concentrations=None):
             notes.append(f"{it['raw']}: pewangi/alergen umum, wajib tercantum di label (EU 1223/2009 Annex III).")
         if it["cls"] == "niacinamide":
             score += 3 * w
-    if profile.acne_level is not None and profile.acne_level >= 2 and any(i["cls"] in IRRITANT_CLASSES for i in items):
+    if profile.acne_level is not None and profile.acne_level >= 1 and any(i["cls"] in IRRITANT_CLASSES for i in items):
         score -= 10
         notes.append("Jerawat tingkat sedang-berat terdeteksi: hindari menambah bahan aktif kuat tanpa saran dokter.")
     score = max(0.0, min(100.0, score))

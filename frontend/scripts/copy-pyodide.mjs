@@ -6,3 +6,10 @@ for (const f of ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_s
   copyFileSync(`node_modules/pyodide/${f}`, `public/pyodide/${f}`);
 }
 console.log("pyodide runtime copied to public/pyodide");
+
+// ONNX Runtime Web (CPU/wasm) for the in-browser acne model, also self-hosted.
+mkdirSync("public/ort", { recursive: true });
+for (const f of ["ort-wasm-simd-threaded.wasm", "ort-wasm-simd-threaded.mjs"]) {
+  copyFileSync(`node_modules/onnxruntime-web/dist/${f}`, `public/ort/${f}`);
+}
+console.log("onnxruntime-web wasm copied to public/ort");

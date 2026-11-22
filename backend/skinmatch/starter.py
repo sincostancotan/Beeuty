@@ -40,7 +40,7 @@ def starter(skin_type, concerns=(), sensitive=False, allergies=(), pregnancy=Non
         avoid.append("fragrance")
 
     notes, treatment = [], None
-    blocked = (gentle or pregnancy == "yes" or derm_treatment or (acne_level or 0) >= 2)
+    blocked = (gentle or pregnancy == "yes" or derm_treatment or (acne_level or 0) >= 1)
     if blocked and concerns & {"breakout", "dull"}:
         notes.append("Treatment tidak disarankan sekarang (kulit sensitif/kemerahan, hamil, perawatan dokter, atau jerawat sedang-berat). Mulai dari rutinitas inti dan tanyakan dokter.")
     elif "breakout" in concerns:  # salicylic only: benzoyl peroxide is a drug per BPOM Lampiran I no. 26 (docs/keputusan.md B4)
@@ -48,7 +48,7 @@ def starter(skin_type, concerns=(), sensitive=False, allergies=(), pregnancy=Non
                      "look_for": ["salicylic acid, kadar tidak lebih dari 2% (BPOM Lampiran I no. 124)"], "avoid": ["scrub fisik", "produk berminyak"]}
     elif "dull" in concerns and _allowed(["niacinamide"], allergies):
         treatment = {"type": "treatment", "name": "niacinamide", "texture": "serum ringan", "look_for": ["niacinamide"], "avoid": ["menumpuk banyak bahan aktif"]}
-    if (acne_level or 0) >= 2:
+    if (acne_level or 0) >= 1:
         notes.append("Jerawat sedang-berat terdeteksi: temui dokter kulit, tidak ada treatment di rutinitas ini.")
 
     cleanser = {"type": "cleanser", "name": "cleanser lembut", "texture": "gel/krim, tanpa sabun keras", "look_for": [], "avoid": avoid}

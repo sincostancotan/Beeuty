@@ -47,3 +47,10 @@ export const saveChecks = (c: Record<string, string[]>) => write("sm.checks", c)
 
 export const loadShelf = () => read<Product[]>("sm.shelf", []);
 export const saveShelf = (s: Product[]) => write("sm.shelf", s);
+
+// Face scan: last result and the user's own first shine reading (baseline for "more shiny than usual").
+export type Scan = { date: string; level: number | null; confidence: number | null; shine: number };
+export const loadScan = () => read<Scan | null>("sm.scan", null);
+export const saveScan = (s: Scan) => write("sm.scan", s);
+export const loadShineBase = () => read<number | null>("sm.shineBase", null);
+export const saveShineBase = (v: number) => write("sm.shineBase", v);

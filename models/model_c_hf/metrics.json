@@ -1,0 +1,171 @@
+{
+  "task": "C",
+  "seed": 42,
+  "data": {
+    "split": "official NNEW fold 0",
+    "n_images": 1457,
+    "class_counts": {
+      "train": [
+        348,
+        430,
+        124,
+        88
+      ],
+      "valid": [
+        62,
+        76,
+        22,
+        15
+      ],
+      "test": [
+        103,
+        127,
+        36,
+        26
+      ]
+    }
+  },
+  "backbones": {
+    "google/vit-base-patch16-224-in21k": {
+      "accuracy": 0.7671232876712328,
+      "macro_f1": 0.7397148992118587,
+      "confusion_matrix": [
+        [
+          92,
+          10,
+          0,
+          1
+        ],
+        [
+          24,
+          88,
+          15,
+          0
+        ],
+        [
+          0,
+          7,
+          23,
+          6
+        ],
+        [
+          0,
+          0,
+          5,
+          21
+        ]
+      ],
+      "report": {
+        "level0_mild": {
+          "precision": 0.7931034482758621,
+          "recall": 0.8932038834951457,
+          "f1-score": 0.8401826484018264,
+          "support": 103.0
+        },
+        "level1_moderate": {
+          "precision": 0.8380952380952381,
+          "recall": 0.6929133858267716,
+          "f1-score": 0.7586206896551724,
+          "support": 127.0
+        },
+        "level2_severe": {
+          "precision": 0.5348837209302325,
+          "recall": 0.6388888888888888,
+          "f1-score": 0.5822784810126582,
+          "support": 36.0
+        },
+        "level3_very_severe": {
+          "precision": 0.75,
+          "recall": 0.8076923076923077,
+          "f1-score": 0.7777777777777778,
+          "support": 26.0
+        },
+        "accuracy": 0.7671232876712328,
+        "macro avg": {
+          "precision": 0.7290206018253332,
+          "recall": 0.7581746164757786,
+          "f1-score": 0.7397148992118587,
+          "support": 292.0
+        },
+        "weighted avg": {
+          "precision": 0.7769985080958816,
+          "recall": 0.7671232876712328,
+          "f1-score": 0.7673557805146333,
+          "support": 292.0
+        }
+      },
+      "val_macro_f1": 0.8480506266885757
+    },
+    "facebook/convnext-tiny-224": {
+      "accuracy": 0.7773972602739726,
+      "macro_f1": 0.7652867991720711,
+      "confusion_matrix": [
+        [
+          83,
+          20,
+          0,
+          0
+        ],
+        [
+          17,
+          96,
+          14,
+          0
+        ],
+        [
+          0,
+          4,
+          29,
+          3
+        ],
+        [
+          0,
+          0,
+          7,
+          19
+        ]
+      ],
+      "report": {
+        "level0_mild": {
+          "precision": 0.83,
+          "recall": 0.8058252427184466,
+          "f1-score": 0.8177339901477833,
+          "support": 103.0
+        },
+        "level1_moderate": {
+          "precision": 0.8,
+          "recall": 0.7559055118110236,
+          "f1-score": 0.7773279352226721,
+          "support": 127.0
+        },
+        "level2_severe": {
+          "precision": 0.58,
+          "recall": 0.8055555555555556,
+          "f1-score": 0.6744186046511628,
+          "support": 36.0
+        },
+        "level3_very_severe": {
+          "precision": 0.8636363636363636,
+          "recall": 0.7307692307692307,
+          "f1-score": 0.7916666666666666,
+          "support": 26.0
+        },
+        "accuracy": 0.7773972602739726,
+        "macro avg": {
+          "precision": 0.7684090909090909,
+          "recall": 0.7745138852135642,
+          "f1-score": 0.7652867991720711,
+          "support": 292.0
+        },
+        "weighted avg": {
+          "precision": 0.7891251556662516,
+          "recall": 0.7773972602739726,
+          "f1-score": 0.7801700406139597,
+          "support": 292.0
+        }
+      },
+      "val_macro_f1": 0.8391867031744674
+    }
+  },
+  "selected_backbone": "google/vit-base-patch16-224-in21k"
+}

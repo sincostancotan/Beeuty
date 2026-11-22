@@ -87,3 +87,8 @@ def test_examples_respect_allergy_and_never_contain_strong_actives():
             if step["type"] != "treatment":
                 assert "salicylic" not in text
     assert seen > 0
+
+
+def test_mild_acne_keeps_treatment_but_moderate_blocks_it():
+    assert any(s["type"] == "treatment" for s in starter("oily", ["breakout"], acne_level=0)["steps"]["PM"])
+    assert all(s["type"] != "treatment" for s in starter("oily", ["breakout"], acne_level=1)["steps"]["PM"])

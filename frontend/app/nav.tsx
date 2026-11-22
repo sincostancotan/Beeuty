@@ -8,13 +8,14 @@ const FULL = [
   ["/", "Beranda"],
   ["/profil", "Profil"],
   ["/kuis", "Kuis"],
+  ["/foto", "Foto"],
   ["/cek", "Cek"],
   ["/pemula", "Pemula"],
   ["/rak", "Rak"],
   ["/jadwal", "Jadwal"],
 ] as const;
 const TABS = [
-  ["/", "Beranda"],
+  ["/foto", "Foto"],
   ["/cek", "Cek"],
   ["/pemula", "Pemula"],
   ["/rak", "Rak"],
