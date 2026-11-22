@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { engineReady, onEngineReady, warmup } from "@/lib/engine";
 
 const FULL = [
   ["/", "Beranda"],
@@ -25,11 +27,16 @@ const SHORT = [
 
 export default function Nav() {
   const path = (usePathname() ?? "/").replace(/\/$/, "") || "/";
+  const [ready, setReady] = useState(engineReady);
+  useEffect(() => {
+    warmup();
+    return onEngineReady(() => setReady(true));
+  }, []);
   const cur = (h: string) => (path === h ? "page" : undefined);
   return (
     <>
       <header className="topnav">
-        <Link href="/" className="brand">SkinMatch</Link>
+        <Link href="/" className="brand">SkinMatch{!ready && <span className="muted" style={{ fontWeight: 400, marginLeft: "0.5rem" }}>menyiapkan mesin...</span>}</Link>
         <nav className="full" aria-label="Menu utama">
           {FULL.map(([h, l]) => <Link key={h} href={h} className="l" aria-current={cur(h)}>{l}</Link>)}
         </nav>

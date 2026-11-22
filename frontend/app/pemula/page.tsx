@@ -72,7 +72,7 @@ export default function Pemula() {
       const p = loadProfile();
       setRes(await starter({ skin_type: skin.type, concerns, sensitive: skin.sensitive, allergies: p.allergies, pregnancy: p.pregnancy, derm_treatment: p.derm_treatment, red_flag: p.red_flag, budget }));
     } catch {
-      setErr("Gagal menghubungi API. Pastikan backend berjalan di port 8000.");
+      setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi.");
     }
     setBusy(false);
   }

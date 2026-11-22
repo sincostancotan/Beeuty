@@ -1,4 +1,4 @@
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+import { callEngine } from "./engine";
 
 export type Profile = {
   allergies: string[];
@@ -11,15 +11,7 @@ export type Profile = {
 
 export type Product = { name: string; ingredients: string[]; slot: "AM" | "PM" | "both"; has_sunscreen: boolean };
 
-async function post<T>(path: string, body: unknown): Promise<T> {
-  const r = await fetch(BASE + path, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!r.ok) throw new Error(`API ${r.status}`);
-  return r.json();
-}
+const post = <T>(path: string, body: unknown) => callEngine<T>(path, body);
 
 export type ParseResult = { items: { raw: string; inci: string; match: string }[]; unknown: number };
 export const parseIngredients = (text: string) => post<ParseResult>("/ingredients/parse", { text });

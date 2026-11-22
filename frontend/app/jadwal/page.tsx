@@ -21,7 +21,7 @@ export default function Jadwal() {
     setChecks(loadChecks());
     const shelf = loadShelf();
     if (shelf.length === 0) return setEmpty(true);
-    schedule(shelf).then(setWeek).catch(() => setErr("Gagal menghubungi API. Pastikan backend berjalan di port 8000."));
+    schedule(shelf).then(setWeek).catch(() => setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi."));
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 

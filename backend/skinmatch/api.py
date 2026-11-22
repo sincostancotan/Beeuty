@@ -6,8 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import interactions, kb, products, schedule, starter
-from .engine import RULES_VERSION, Profile, analyze
+from . import services
 
 app = FastAPI(title="SkinMatch API", version="0.1")
 # Comma-separated origins allowed to call the API. Default: local dev only; set to the Firebase Hosting origin when deployed.
@@ -64,48 +63,29 @@ class ScheduleIn(BaseModel):
 
 @app.post("/analyses/starter")
 def starter_routine(body: StarterIn):
-    args = body.model_dump()
-    budget = args.pop("budget")
-    out = starter.starter(**args)
-    if out["status"] == "ok" and products.available():
-        prof = Profile(allergies=args["allergies"], pregnancy=args["pregnancy"], derm_treatment=args["derm_treatment"], acne_level=args["acne_level"])
-        cache = {}
-        for step in out["steps"]["AM"] + out["steps"]["PM"]:
-            must = "salicylic acid" if step["type"] == "treatment" else None
-            if step["type"] not in cache:
-                cache[step["type"]] = products.find(step["type"], prof, budget, 3, must)
-            step["examples"] = cache[step["type"]]
-    return out
+    return services.starter_routine(body.model_dump())
 
 
 @app.post("/schedule")
 def schedule_week(body: ScheduleIn):
-    return schedule.build_week([p.model_dump() for p in body.shelf])
+    return services.schedule_week(body.model_dump())
 
 
 @app.get("/health")
 def health():
-    return {"ok": True, "rules_version": RULES_VERSION}
+    return services.health()
 
 
 @app.post("/ingredients/parse")
 def parse(body: ParseIn):
-    """Text -> normalised INCI list. OCR output must go through here and be confirmed by the user."""
-    import re
-    raw = [t.strip() for t in re.sub(r"^\s*(ingredients?|komposisi)\s*:?", "", body.text, flags=re.I).replace("\n", " ").split(",") if t.strip()]
-    items = []
-    for r in raw:
-        inci, how = kb.normalise(r)
-        items.append({"raw": r, "inci": inci, "match": how})
-    return {"items": items, "unknown": sum(i["match"] == "unknown" for i in items)}
+    return services.parse(body.model_dump())
 
 
 @app.post("/analyses/compatibility")
 def compatibility(body: CompatIn):
-    return analyze(body.ingredients, Profile(**body.profile.model_dump()), body.concentrations)
+    return services.compatibility(body.model_dump())
 
 
 @app.post("/analyses/conflict")
 def conflict(body: ConflictIn):
-    return {**interactions.check_conflicts([p.model_dump() for p in body.shelf], body.candidate.model_dump()),
-            "rules_version": RULES_VERSION}
+    return services.conflict(body.model_dump())

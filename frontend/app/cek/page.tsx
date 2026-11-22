@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { compatibility, parseIngredients, type Compat, type ParseResult } from "@/lib/api";
+import LabelScanner from "@/components/LabelScanner";
 import { IRRITATION_TAGS, loadCheckin, loadProfile, saveCheckin } from "@/lib/storage";
 
 const CLASS: Record<string, string> = {
@@ -36,7 +37,7 @@ export default function Cek() {
       setParsed(pr);
       setRes(await compatibility(pr.items.map((i) => i.raw), { ...loadProfile(), irritated: tags.length > 0 }));
     } catch {
-      setErr("Gagal menghubungi API. Pastikan backend berjalan di port 8000.");
+      setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi.");
     }
     setBusy(false);
   }
@@ -67,6 +68,7 @@ export default function Cek() {
             placeholder="Aqua, Glycerin, Niacinamide, Parfum"
           />
         </label>
+        <LabelScanner onText={setText} />
         <button className="btn btn-primary" disabled={!text.trim() || busy} onClick={run}>
           {busy ? "Menghitung..." : "Analisis"}
         </button>

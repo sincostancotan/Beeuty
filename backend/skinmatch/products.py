@@ -1,16 +1,16 @@
-"""Product examples for F3 from the local SQLite seed (training/build_products_db.py).
+"""Product examples for F3 from the local JSON seed (training/build_products_db.py).
 
 Selection = the same rule engine as F1 (so allergies, BPOM bans and pregnancy filters apply), then price.
 Core steps never include retinoid/exfoliant/BP (PRD F3 acceptance). Budget is relative: price tercile within the step type,
 because the seed has USD prices from the US market, not Rupiah. No halal data exists in the seed.
 """
-import sqlite3
+import json
 from functools import lru_cache
 
 from . import kb
 from .engine import IRRITANT_CLASSES, Profile, analyze
 
-DB = kb.ROOT / "data" / "products.sqlite"
+DB = kb.ROOT / "data" / "products.json"
 BUDGET = {"hemat": (0, 1 / 3), "sedang": (1 / 3, 2 / 3), "bebas": (0, 1)}
 
 
@@ -18,11 +18,9 @@ BUDGET = {"hemat": (0, 1 / 3), "sedang": (1 / 3, 2 / 3), "bebas": (0, 1)}
 def _all():
     if not DB.exists():
         return {}
-    con = sqlite3.connect(DB)
-    rows = con.execute("SELECT id, type, brand, name, price_usd, ingredients FROM products").fetchall()
     out = {}
-    for id_, t, brand, name, price, ing in rows:
-        out.setdefault(t, []).append({"id": id_, "brand": brand, "name": name, "price_usd": price, "ingredients": [i.strip() for i in ing.split(",") if i.strip()]})
+    for i, r in enumerate(json.loads(DB.read_text(encoding="utf-8"))):
+        out.setdefault(r["type"], []).append({"id": i, **{k: r[k] for k in ("brand", "name", "price_usd", "ingredients")}})
     return out
 
 

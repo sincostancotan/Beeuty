@@ -14,6 +14,11 @@ PREGNANCY_CLASSES = {"retinoid", "hydroquinone"}  # Rau 2024 (PMID 38453786); Al
 DISCLAIMER = "Hasil ini informasi edukatif, bukan diagnosis medis. Konsultasikan ke dokter spesialis kulit untuk kondisi yang mengganggu."
 
 
+def _is_fragrance(n):
+    """Label variants: parfum, fragrance, fragrance/parfum, natural fragrance, parfum of vanilla."""
+    return "parfum" in n or "fragrance" in n
+
+
 def position_weight(i):
     """PRD: INCI order as a concentration proxy (positions 1-5: 1.0, 6-10: 0.7, rest: 0.4)."""
     return 1.0 if i < 5 else 0.7 if i < 10 else 0.4
@@ -69,7 +74,7 @@ def analyze(raw_ingredients, profile: Profile, concentrations=None):
             hard.append(f"{it['raw']}: bahan dilarang untuk kosmetik di Indonesia (Peraturan BPOM 25/2025, Lampiran V no. {ban[n]}).")
         if n in user_allergies:
             hard.append(f"{it['raw']}: ada di daftar alergi kamu.")
-        elif wants_fragrance and (n == "parfum" or n in allg):
+        elif wants_fragrance and (_is_fragrance(n) or n in allg):
             hard.append(f"{it['raw']}: bagian dari fragrance/pewangi, yang kamu catat sebagai alergi.")
         if profile.pregnancy == "yes" and it["cls"] in PREGNANCY_CLASSES:
             hard.append(f"{it['raw']}: {it['cls']} tidak direkomendasikan saat hamil/menyusui. Konsultasikan ke dokter.")
@@ -89,7 +94,7 @@ def analyze(raw_ingredients, profile: Profile, concentrations=None):
         if it["cls"] in IRRITANT_CLASSES:
             score -= (25 if profile.irritated else 8) * w
             notes.append(f"{it['raw']} ({it['cls']}): bisa mengiritasi{', kulitmu sedang iritasi' if profile.irritated else ''}; kenalkan bertahap.")
-        if it["inci"] in allg or it["inci"] == "parfum":
+        if it["inci"] in allg or _is_fragrance(it["inci"]):
             score -= (10 if profile.irritated else 4) * w
             notes.append(f"{it['raw']}: pewangi/alergen umum, wajib tercantum di label (EU 1223/2009 Annex III).")
         if it["cls"] == "niacinamide":

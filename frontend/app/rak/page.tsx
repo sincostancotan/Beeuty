@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { conflict, parseIngredients, type Conflict, type Product } from "@/lib/api";
+import LabelScanner from "@/components/LabelScanner";
 import { loadShelf, saveShelf } from "@/lib/storage";
 
 const blank = { name: "", text: "", slot: "both" as Product["slot"], sun: false };
@@ -29,7 +30,7 @@ export default function Rak() {
     try {
       await fn(await build());
     } catch {
-      setErr("Gagal menghubungi API. Pastikan backend berjalan di port 8000.");
+      setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi.");
     }
   }
 
@@ -63,6 +64,7 @@ export default function Rak() {
           <span>Daftar bahan (INCI)</span>
           <textarea className="input" value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} />
         </label>
+        <LabelScanner onText={(t) => setF((x) => ({ ...x, text: t }))} />
         <label className="field">
           <span>Dipakai</span>
           <select className="input" value={f.slot} onChange={(e) => setF({ ...f, slot: e.target.value as Product["slot"] })}>

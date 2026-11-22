@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated (see deploy/make_pybundle.py, scripts/copy-pyodide.mjs)
+/public/pyodide/

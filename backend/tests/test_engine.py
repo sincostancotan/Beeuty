@@ -87,3 +87,8 @@ def test_parenthesised_inci_synonym_is_normalised_and_hits_fragrance_allergy():
     assert kb.normalise("Parfum (Fragrance)")[1] != "unknown"
     r = analyze(["Water", "Parfum (Fragrance)"], Profile(allergies=["fragrance"]))
     assert r["verdict"] == "Hindari"
+
+
+def test_fragrance_label_variants_all_count_as_fragrance():
+    for name in ["Fragrance/Parfum", "Natural Fragrance", "Parfum of Vanilla"]:
+        assert analyze(["Water", name], Profile(allergies=["fragrance"]))["verdict"] == "Hindari", name

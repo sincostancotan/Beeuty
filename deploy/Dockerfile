@@ -5,7 +5,7 @@ RUN pip install --no-cache-dir fastapi uvicorn rapidfuzz "pydantic>=2"
 # Layout must match the repo: skinmatch/kb.py resolves ROOT = /app, so knowledge/ and data/ sit beside backend/.
 COPY backend /app/backend
 COPY knowledge /app/knowledge
-COPY data/products.sqlite /app/data/products.sqlite
+COPY data/products.json /app/data/products.sqlite
 USER app
 WORKDIR /app/backend
 ENV PORT=7860
