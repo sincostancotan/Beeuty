@@ -138,3 +138,18 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 ### E8. Perbaikan normalisasi INCI bersinonim dalam kurung (final, 20 Nov 2026)
 - **Temuan:** contoh produk dengan "Parfum (Fragrance)" lolos filter alergi pewangi karena teks itu tidak dikenali sebagai parfum. Ini bug nyata di F1 juga, karena format INCI dengan sinonim dalam kurung sangat umum.
 - **Perbaikan:** `kb.normalise` mencoba teks utuh, lalu tiap bagian di dalam dan di luar kurung. Ada tes regresi. Catatan: bagian yang tidak dikenal tidak menurunkan kepercayaan, hanya yang dikenal yang dipakai.
+
+## F. Desain dan hosting (22 Nov 2026)
+
+### F1. Desain mengikuti referensi Calmora: landing page, kaca buram, gerak halus (sementara)
+- **Alternatif:** tetap desain polos sebelumnya; tunggu preferensi desain pengguna.
+- **Alasan:** pengguna meminta desain ini. Referensinya hanya galeri gambar, jadi yang ditiru gaya (palet, tipografi, komposisi, nuansa gerak), bukan teks atau gambar pembuatnya. Semua nilai ada di satu berkas token, sehingga mudah diganti bila pengguna mengirim preferensi lain. Detail dan batasannya di `docs/DESIGN.md`.
+- **Konsekuensi:** beranda berpindah ke `/`, profil ke `/profil`. Navigasi: pil kaca di atas, tab bar kaca di bawah untuk HP. Gerak dimatikan oleh `prefers-reduced-motion`.
+
+### F2. Foto: satu foto Pexels, selebihnya gradien dan blob blur (sementara)
+- **Alasan:** pencarian foto skincare bebas lisensi hanya menghasilkan dua kandidat. Satu memperlihatkan merek pihak ketiga pada botol, jadi dibuang. Bagian yang butuh foto lain memakai gradien dan blob blur yang selaras dengan tema. Tambah foto bersumber jelas nanti.
+
+### F3. Hosting: frontend statis di Firebase Hosting (Spark, gratis), backend di Hugging Face Space Docker (diusulkan)
+- **Alternatif:** Cloud Run atau Functions di Firebase (wajib paket Blaze dan kartu); Pyodide atau tulis ulang ke TypeScript agar semuanya statis.
+- **Alasan:** pengguna hanya mau hosting gratis dan memilih backend di host terpisah. Next.js diekspor statis (`output: "export"`; PPR dimatikan karena tidak kompatibel dengan ekspor). Backend dikemas dengan `deploy/Dockerfile` dan CORS diatur lewat `ALLOWED_ORIGINS`.
+- **Risiko:** dukungan Docker pada Space gratis dilaporkan berubah-ubah (belum diverifikasi); Space tidur setelah tidak dipakai (start dingin); Space harus publik agar bisa dipanggil browser, jadi kode backend dan database produk (GPL-2) ikut terlihat.

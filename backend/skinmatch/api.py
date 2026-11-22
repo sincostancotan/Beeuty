@@ -1,4 +1,5 @@
 """FastAPI app (PRD section 9, v1 subset). Stateless for now: shelf is sent by the client until Supabase is wired."""
+import os
 from typing import Dict, List, Optional
 
 from fastapi import FastAPI
@@ -9,8 +10,9 @@ from . import interactions, kb, products, schedule, starter
 from .engine import RULES_VERSION, Profile, analyze
 
 app = FastAPI(title="SkinMatch API", version="0.1")
-# Demo: only the local frontend. Replace with the deployed origin before release.
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"], allow_methods=["POST", "GET"], allow_headers=["content-type"])
+# Comma-separated origins allowed to call the API. Default: local dev only; set to the Firebase Hosting origin when deployed.
+ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["POST", "GET"], allow_headers=["content-type"])
 
 
 class ProfileIn(BaseModel):

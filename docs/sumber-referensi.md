@@ -52,3 +52,6 @@ Opsi 2 lebih kuat secara metodologi (tanpa leakage).
 - Cleveland Clinic, "Understanding Skin Types" (https://health.clevelandclinic.org/understanding-skin-types): kriteria kuis jenis kulit (dibaca 19 Nov 2026). Sumber sekunder institusi medis, bukan AAD/peer-reviewed.
 
 - AAD, "How to apply sunscreen" (https://www.aad.org/dermatology-a-to-z/health-and-beauty/general-skin-care/sun-protection/how-to-apply-sunscreen): minimal 1 sendok teh untuk wajah, leher termasuk, ulangi tiap 2 jam dan setelah berenang/berkeringat (dibaca 20 Nov 2026).
+
+- Pexels, foto hero `932577` (https://www.pexels.com/photo/932577/): dipakai di landing page, lisensi Pexels (bebas pakai, tanpa atribusi wajib). Foto `2566853` diuji lalu dibuang karena memuat merek.
+- Muzli, Calmora landing page concept (https://me.muz.li/mohamoodulla/calmora-botanical-wellness-landing-page-2): referensi gaya desain saja, lihat docs/DESIGN.md.

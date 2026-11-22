@@ -1,137 +1,152 @@
-"use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { Profile } from "@/lib/api";
-import { emptyProfile, hasConsent, loadProfile, loadSkin, saveConsent, saveProfile, type Skin } from "@/lib/storage";
+import Reveal from "@/components/Reveal";
 
-const TYPE_ID = { normal: "Normal", dry: "Kering", oily: "Berminyak", combination: "Kombinasi" };
+const WORDS = ["Bahan", "Konflik", "Alergi", "Jadwal", "Sunscreen", "Pemula", "Sumber", "Aman"];
 
-export default function ProfilePage() {
-  const [ready, setReady] = useState(false);
-  const [consent, setConsent] = useState(false);
-  const [adult, setAdult] = useState(false);
-  const [agree, setAgree] = useState(false);
-  const [p, setP] = useState<Profile>(emptyProfile);
-  const [allergyText, setAllergyText] = useState("");
-  const [skin, setSkin] = useState<Skin | null>(null);
-  const [saved, setSaved] = useState(false);
-
-  /* eslint-disable react-hooks/set-state-in-effect -- localStorage only readable after mount */
-  useEffect(() => {
-    setConsent(hasConsent());
-    const prof = loadProfile();
-    setP(prof);
-    setAllergyText(prof.allergies.join(", "));
-    setSkin(loadSkin());
-    setReady(true);
-  }, []);
-  /* eslint-enable react-hooks/set-state-in-effect */
-
-  if (!ready) return null;
-
-  if (!consent)
-    return (
-      <main className="page">
-        <h1>Analisis Kecocokan Skincare</h1>
-        <div className="card">
-          <p>
-            SkinMatch membantu membaca daftar bahan (INCI) produk skincare terhadap profil kulitmu. Hasilnya{" "}
-            <b>informasi edukatif, bukan diagnosis medis</b>.
-          </p>
-          <p className="muted">
-            Versi demo: data yang kamu isi disimpan hanya di browser ini dan dikirim ke API lokal hanya untuk dihitung.
-          </p>
-          <label className="check">
-            <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-            <span>Saya berusia 18 tahun atau lebih.</span>
-          </label>
-          <label className="check">
-            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-            <span>Saya setuju data kesehatan yang saya isi (alergi, kehamilan, perawatan dokter) dipakai untuk analisis.</span>
-          </label>
-          <button
-            className="btn btn-primary"
-            disabled={!adult || !agree}
-            onClick={() => {
-              saveConsent(true);
-              setConsent(true);
-            }}
-          >
-            Lanjut
-          </button>
-        </div>
-      </main>
-    );
-
-  const set = <K extends keyof Profile>(k: K, v: Profile[K]) => {
-    setP({ ...p, [k]: v });
-    setSaved(false);
-  };
-
+function Arrow() {
   return (
-    <main className="page">
-      <h1>Profil kamu</h1>
+    <span className="arrow" aria-hidden>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+    </span>
+  );
+}
 
-      <section className="card">
-        <h2>Jenis kulit</h2>
-        {skin ? (
-          <p>
-            <span className="badge">{TYPE_ID[skin.type]}</span> {skin.sensitive && <span className="badge">Sensitif</span>}
-          </p>
-        ) : (
-          <p className="muted">Belum diketahui.</p>
-        )}
-        <Link href="/kuis" className="btn">{skin ? "Ulangi kuis" : "Ikuti kuis jenis kulit"}</Link>
-      </section>
-
-      <section className="card">
-        <h2>Kesehatan &amp; alergi</h2>
-        <label className="field">
-          <span>Alergi / bahan yang dihindari</span>
-          <input
-            className="input"
-            value={allergyText}
-            onChange={(e) => {
-              setAllergyText(e.target.value);
-              setSaved(false);
-            }}
-            placeholder="fragrance, linalool"
-          />
-          <small className="muted">Pisahkan dengan koma. Tulis &quot;fragrance&quot; bila alergi pewangi.</small>
-        </label>
-        <label className="field">
-          <span>Sedang hamil/menyusui?</span>
-          <select
-            className="input"
-            value={p.pregnancy ?? ""}
-            onChange={(e) => set("pregnancy", (e.target.value || null) as Profile["pregnancy"])}
-          >
-            <option value="">Tidak ingin menjawab</option>
-            <option value="no">Tidak</option>
-            <option value="yes">Ya</option>
-          </select>
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={p.derm_treatment} onChange={(e) => set("derm_treatment", e.target.checked)} />
-          <span>Sedang dalam perawatan dokter kulit</span>
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={p.red_flag} onChange={(e) => set("red_flag", e.target.checked)} />
-          <span>Ada jerawat bernanah dalam/nodul besar atau luka terbuka</span>
-        </label>
-        <div className="btn-row">
-          <button
-            className="btn btn-primary"
-            onClick={() => {
-              saveProfile({ ...p, allergies: allergyText.split(",").map((s) => s.trim()).filter(Boolean) });
-              setSaved(true);
-            }}
-          >
-            Simpan
-          </button>
+export default function Home() {
+  return (
+    <main className="wrap">
+      <section className="hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="bg" src="/img/hero.jpg" alt="" />
+        <div className="hero-inner">
+          <div>
+            <p className="eyebrow" style={{ color: "#f3f0ebcc" }}>Analisis kecocokan skincare</p>
+            <h1 style={{ marginTop: "0.75rem" }}>
+              Kenali bahan, rawat dengan <span className="serif">yakin.</span>
+            </h1>
+            <p style={{ marginTop: "1rem", maxWidth: "34rem", color: "#f3f0eacc" }}>
+              Tempel daftar bahan produkmu. SkinMatch memeriksanya terhadap larangan BPOM, alergimu, dan bahan aktif yang saling bentrok, lengkap dengan alasan dan sumbernya.
+            </p>
+            <div className="btn-row" style={{ marginTop: "1.5rem", maxWidth: "26rem" }}>
+              <Link href="/profil" className="btn btn-accent">Mulai dari profil</Link>
+              <Link href="/cek" className="btn" style={{ color: "#f3f0ea", borderColor: "#f3f0ea66" }}>Cek produk</Link>
+            </div>
+          </div>
+          <div className="glass">
+            <p className="eyebrow" style={{ color: "#f3f0eacc" }}>Dasar hasil</p>
+            <p style={{ fontSize: "2.2rem", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1.1, marginTop: "0.3rem" }}>1.701</p>
+            <p className="muted">bahan dilarang pada Lampiran V Peraturan BPOM 25/2025, dicocokkan persis, bukan ditebak.</p>
+          </div>
         </div>
-        {saved && <p role="status" style={{ color: "var(--ok-bd)" }}>Tersimpan.</p>}
       </section>
+
+      <div className="marquee" aria-hidden>
+        <div className="marquee-track serif">
+          {[0, 1].map((k) => (
+            <span key={k}>
+              {WORDS.map((w) => (
+                <span key={w + k}>{w}<i /></span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <section className="section">
+        <Reveal>
+          <p className="eyebrow">Alat yang tersedia</p>
+          <h2 style={{ marginTop: "0.5rem", maxWidth: "16ch" }}>
+            Empat langkah untuk rutinitas yang <span className="serif">lebih tenang.</span>
+          </h2>
+        </Reveal>
+        <div className="bento">
+          <Reveal className="b-a">
+            <Link href="/cek" className="tile" style={{ height: "100%" }}>
+              <div>
+                <p className="eyebrow">F1</p>
+                <h3>Cek produk</h3>
+                <p className="muted" style={{ marginTop: "0.5rem" }}>Cocok atau tidak, dengan alasan tiap bahan.</p>
+              </div>
+              <Arrow />
+            </Link>
+          </Reveal>
+          <Reveal className="b-b" delay={90}>
+            <Link href="/rak" className="tile sage" style={{ height: "100%" }}>
+              <div>
+                <p className="eyebrow">F2</p>
+                <h3>Rak &amp; konflik</h3>
+                <p className="muted" style={{ marginTop: "0.5rem" }}>Bahan aktif mana yang tidak boleh bertemu.</p>
+              </div>
+              <Arrow />
+            </Link>
+          </Reveal>
+          <Reveal className="b-c" delay={0}>
+            <div className="tile ink" style={{ height: "100%" }}>
+              <p className="eyebrow" style={{ color: "#f3f0ea99" }}>Basis data</p>
+              <div>
+                <p className="big">81</p>
+                <p className="muted">alergen pewangi EU (Annex III) ikut diperiksa.</p>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal className="b-d" delay={90}>
+            <Link href="/pemula" className="tile photo" style={{ height: "100%" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/hero.jpg" alt="" style={{ objectPosition: "60% 50%" }} />
+              <div>
+                <p className="eyebrow" style={{ color: "#f3f0eacc" }}>F3 dan F4</p>
+                <h3>Rutinitas pemula dan <span className="serif">jadwal mingguan</span></h3>
+              </div>
+              <Arrow />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <Reveal>
+          <p className="eyebrow">Cara kerja</p>
+          <h2 style={{ marginTop: "0.5rem" }}>Tiga langkah, <span className="serif">tanpa tebakan.</span></h2>
+        </Reveal>
+        <div className="steps">
+          {[
+            ["01", "Isi profil", "Jenis kulit dari kuis, alergi, dan kondisi hari ini. Disimpan di perangkatmu."],
+            ["02", "Tempel bahan", "Ejaan yang salah dirapikan otomatis. Bahan yang tidak dikenali ditandai, bukan diabaikan."],
+            ["03", "Baca hasilnya", "Setiap hasil menyebut aturan dan sumbernya, dari BPOM sampai jurnal."],
+          ].map(([n, t, d], i) => (
+            <Reveal key={n} delay={i * 90}>
+              <div className="step">
+                <b>{n}</b>
+                <h3 style={{ fontSize: "1.3rem", fontWeight: 600 }}>{t}</h3>
+                <p className="muted" style={{ marginTop: "0.4rem" }}>{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <Reveal>
+        <section className="tile sage blobs" style={{ minHeight: "22rem", justifyContent: "flex-end" }}>
+          <h2 style={{ maxWidth: "14ch" }}>Hasil yang bisa <span className="serif">ditelusuri.</span></h2>
+          <div className="tags">
+            {["BPOM 25/2025", "EU 1223/2009", "AAD", "Cleveland Clinic", "Martin 1998"].map((t) => <span key={t}>{t}</span>)}
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section className="section" style={{ textAlign: "center" }}>
+          <h2 style={{ margin: "0 auto", maxWidth: "16ch" }}>Siap kenalan dengan <span className="serif">kulitmu?</span></h2>
+          <p className="muted" style={{ margin: "1rem auto 1.5rem", maxWidth: "32rem" }}>
+            Informasi edukatif, bukan diagnosis medis. Untuk kondisi yang mengganggu, temui dokter spesialis kulit.
+          </p>
+          <Link href="/profil" className="btn btn-primary">Mulai sekarang</Link>
+        </section>
+      </Reveal>
+
+      <footer className="foot">
+        <p className="muted">Proyek mata kuliah Artificial Intelligence, BINUS. Foto hero: Pexels (lisensi bebas pakai).</p>
+        <div className="wordmark" aria-hidden>SkinMatch</div>
+      </footer>
     </main>
   );
 }

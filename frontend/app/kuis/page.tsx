@@ -34,7 +34,7 @@ export default function Kuis() {
           <p className="muted">
             Ini penilaian mandiri dari pengamatan, bukan diagnosis. Jenis kulit bisa berubah menurut musim dan hormon.
           </p>
-          <Link href="/" className="btn btn-primary">Ke profil</Link>
+          <Link href="/profil" className="btn btn-primary">Ke profil</Link>
         </div>
       </main>
     );
