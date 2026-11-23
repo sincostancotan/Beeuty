@@ -54,3 +54,8 @@ export const loadScan = () => read<Scan | null>("sm.scan", null);
 export const saveScan = (s: Scan) => write("sm.scan", s);
 export const loadShineBase = () => read<number | null>("sm.shineBase", null);
 export const saveShineBase = (v: number) => write("sm.shineBase", v);
+
+// Per-region skin baseline from the user's first face scan (shine and redness are compared with it, never read as absolute values).
+export type SkinBase = { tzoneShine: number; cheekShine: number; cheekRedness: number };
+export const loadSkinBase = () => read<SkinBase | null>("sm.skinBase", null);
+export const saveSkinBase = (v: SkinBase) => write("sm.skinBase", v);

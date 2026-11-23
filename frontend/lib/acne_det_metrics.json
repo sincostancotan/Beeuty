@@ -1,0 +1,27 @@
+{
+ "split": "official NNEW fold 0; val carved from trainval (15%, seed 42)",
+ "n": {
+  "train": 990,
+  "val": 175,
+  "test": 292
+ },
+ "test_map50": 0.25934679772955255,
+ "test_precision@0.5": 0.41384663148090656,
+ "test_recall@0.5": 0.3548988285410011,
+ "test_count_mae": 4.386986301369863,
+ "test_count_corr": 0.8712618718562768,
+ "score_threshold": 0.44999999999999996,
+ "count_thresholds": [
+  3.5,
+  18.5,
+  33.5
+ ],
+ "test_acc": 0.75,
+ "test_macro_f1": 0.7048178355493253,
+ "test_macro_f1_ci95": [
+  0.6387072358600668,
+  0.7636933681583601
+ ],
+ "test_within_one_grade": 0.9965753424657534,
+ "model": "v1 (Faster R-CNN MobileNetV3-FPN, 1024 px)"
+}
