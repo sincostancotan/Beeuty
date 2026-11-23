@@ -2,41 +2,11 @@
 // The photo never leaves the device. Model: Sincostancotan/skinmatch-acne (ACNE04, academic use only), see docs/keputusan.md.
 export const ACNE_LABELS = ["ringan", "sedang", "berat", "sangat berat"] as const; // Hayashi grades 0..3
 export const MIN_CONFIDENCE = 0.6;
+import { loadSession } from "./ort";
+
 const MODEL_URL = "/models/acne.int8.onnx";
 
-type Ort = typeof import("onnxruntime-web/wasm");
-let session: Promise<{ ort: Ort; s: import("onnxruntime-web/wasm").InferenceSession }> | null = null;
-
-export function loadModel(onProgress?: (mb: number) => void) {
-  session ??= (async () => {
-    const ort = await import("onnxruntime-web/wasm");
-    ort.env.wasm.wasmPaths = "/ort/";
-    ort.env.wasm.numThreads = 1; // multi-thread needs cross-origin isolation headers
-    const res = await fetch(MODEL_URL);
-    if (!res.ok || !res.body) throw new Error("model download failed");
-    const reader = res.body.getReader();
-    const chunks: Uint8Array[] = [];
-    let got = 0;
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(value);
-      got += value.length;
-      onProgress?.(got / 1e6);
-    }
-    const buf = new Uint8Array(got);
-    let off = 0;
-    for (const c of chunks) {
-      buf.set(c, off);
-      off += c.length;
-    }
-    return { ort, s: await ort.InferenceSession.create(buf, { executionProviders: ["wasm"] }) };
-  })().catch((e) => {
-    session = null; // allow retry
-    throw e;
-  });
-  return session;
-}
+export const loadModel = (onProgress?: (mb: number) => void) => loadSession(MODEL_URL, onProgress);
 
 /** Center square crop of the image, drawn into a size x size canvas. */
 export function squareCanvas(src: CanvasImageSource & { width: number; height: number }, size: number) {

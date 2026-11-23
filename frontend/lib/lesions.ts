@@ -1,0 +1,32 @@
+// Acne lesion detector (Faster R-CNN MobileNetV3-FPN fine-tuned on ACNE04 'fore' boxes), ONNX, runs in the browser.
+import { loadSession } from "./ort";
+
+export const DET_URL = "/models/acne_det.onnx";
+export const DET_LONG = 1024; // training resolution (long side)
+export type Lesion = { x0: number; y0: number; x1: number; y1: number; score: number }; // in the coordinates of the canvas passed in
+
+/** Detect lesions on a face crop. `scoreThr` comes from validation (metrics.json score_threshold). */
+export async function detectLesions(face: HTMLCanvasElement, scoreThr: number, onProgress?: (mb: number) => void): Promise<Lesion[]> {
+  const { ort, s } = await loadSession(DET_URL, onProgress);
+  const k = DET_LONG / Math.max(face.width, face.height);
+  const w = Math.round(face.width * k);
+  const h = Math.round(face.height * k);
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(face, 0, 0, w, h);
+  const { data } = ctx.getImageData(0, 0, w, h);
+  const x = new Float32Array(3 * w * h);
+  for (let i = 0; i < w * h; i++) for (let ch = 0; ch < 3; ch++) x[ch * w * h + i] = data[i * 4 + ch] / 255;
+  const out = await s.run({ image: new ort.Tensor("float32", x, [3, h, w]) });
+  const boxes = out.boxes.data as Float32Array;
+  const scores = out.scores.data as Float32Array;
+  const res: Lesion[] = [];
+  for (let i = 0; i < scores.length; i++)
+    if (scores[i] >= scoreThr) res.push({ x0: boxes[i * 4] / k, y0: boxes[i * 4 + 1] / k, x1: boxes[i * 4 + 2] / k, y1: boxes[i * 4 + 3] / k, score: scores[i] });
+  return res;
+}
+
+/** Hayashi grade 0..3 = number of count thresholds the count has reached (same as np.digitize in training). */
+export const gradeFromCount = (count: number, th: number[]) => th.filter((t) => count >= t).length;

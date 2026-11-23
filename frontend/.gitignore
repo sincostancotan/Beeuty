@@ -44,3 +44,4 @@ next-env.d.ts
 /public/pyodide/
 /public/ort/
 /public/models/
+/public/mediapipe/
