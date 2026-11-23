@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import CameraCapture from "@/components/CameraCapture";
 import { ACNE_LABELS, MIN_CONFIDENCE, classifyAcne, photoQuality, shineIndex, squareCanvas } from "@/lib/face";
 import { loadProfile, loadShineBase, saveProfile, saveScan, saveShineBase } from "@/lib/storage";
 
 type Result = { level: number | null; confidence: number | null; probs: number[]; shine: number; base: number; issues: string[] };
 
 export default function Foto() {
-  const input = useRef<HTMLInputElement>(null);
   const [consent, setConsent] = useState(false);
   const [acne, setAcne] = useState<boolean | null>(null);
   const [redFlag, setRedFlag] = useState<boolean | null>(null);
@@ -17,7 +17,7 @@ export default function Foto() {
   const [res, setRes] = useState<Result | null>(null);
   const [saved, setSaved] = useState(false);
 
-  async function analyse(file: File) {
+  async function analyse(file: Blob) {
     setBusy(true);
     setRes(null);
     setSaved(false);
@@ -86,21 +86,8 @@ export default function Foto() {
       <section className="card">
         <h2>2. Ambil foto</h2>
         <p className="muted">Wajah menghadap depan, cahaya terang dan merata (dekat jendela), tanpa filter, rambut tidak menutupi dahi dan pipi.</p>
-        <input
-          ref={input}
-          type="file"
-          accept="image/*"
-          capture="user"
-          hidden
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) void analyse(f);
-            e.target.value = "";
-          }}
-        />
-        <button className="btn btn-primary" disabled={!ready || busy} onClick={() => input.current?.click()}>
-          {busy ? "Memproses..." : "Ambil / pilih foto"}
-        </button>
+        <CameraCapture facing="user" disabled={!ready || busy} onCapture={(b) => void analyse(b)} />
+        {busy && <p className="muted">Memproses...</p>}
         {!ready && <p className="muted">Lengkapi persetujuan dan dua pertanyaan di atas dulu.</p>}
         {status && <p className="muted" role="status">{status}</p>}
         {preview && (

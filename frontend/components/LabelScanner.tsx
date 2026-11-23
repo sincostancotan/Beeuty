@@ -1,8 +1,9 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import CameraCapture from "@/components/CameraCapture";
 import { extractIngredients } from "@/lib/ocr";
 
-async function prepare(file: File, maxSide = 1800): Promise<HTMLCanvasElement> {
+async function prepare(file: Blob, maxSide = 1800): Promise<HTMLCanvasElement> {
   const bmp = await createImageBitmap(file);
   const k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
   const c = document.createElement("canvas");
@@ -16,11 +17,10 @@ async function prepare(file: File, maxSide = 1800): Promise<HTMLCanvasElement> {
 
 /** Photo of a product label -> ingredient text, via Tesseract.js running in the browser (the photo is never uploaded). */
 export default function LabelScanner({ onText }: { onText: (text: string) => void }) {
-  const input = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function run(file: File) {
+  async function run(file: Blob) {
     setBusy(true);
     setStatus("Menyiapkan pembaca teks...");
     try {
@@ -46,21 +46,8 @@ export default function LabelScanner({ onText }: { onText: (text: string) => voi
 
   return (
     <div>
-      <input
-        ref={input}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        hidden
-        onChange={(e) => {
-          const f = e.target.files?.[0];
-          if (f) void run(f);
-          e.target.value = "";
-        }}
-      />
-      <button type="button" className="btn" disabled={busy} onClick={() => input.current?.click()}>
-        {busy ? "Memproses..." : "Foto label bahan"}
-      </button>
+      <CameraCapture facing="environment" disabled={busy} onCapture={(b) => void run(b)} />
+      {busy && <p className="muted">Memproses...</p>}
       {status && <p className="muted" role="status" style={{ marginTop: "0.5rem" }}>{status}</p>}
       <p className="muted" style={{ marginTop: "0.25rem" }}>Foto diproses di perangkatmu dan tidak diunggah.</p>
     </div>

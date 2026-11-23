@@ -178,3 +178,10 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .pill[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .rule-panel { margin-top: 1rem; max-width: 36rem; animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hero-inner > *, .float-card, .rule-panel { animation: none !important; } }
+
+/* live camera with guide frame */
+.cam { position: relative; overflow: hidden; border-radius: 1.25rem; background: #000; }
+.cam video { display: block; width: 100%; max-height: 70vh; object-fit: cover; }
+.cam .guide { position: absolute; pointer-events: none; border: 2px dashed #ffffffcc; box-shadow: 0 0 0 100vmax #00000059; }
+.cam .guide.oval { inset: 8% 22%; border-radius: 50%; }
+.cam .guide.rect { inset: 25% 6%; border-radius: 0.75rem; }
