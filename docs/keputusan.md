@@ -186,3 +186,9 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 
 ### H3. Jadwal mingguan sebagai CSP (25 Nov 2026)
 - Backtracking dengan MRV (`schedule.solve`): variabel = produk, domain = pola (slot, hari) berurut menurut preferensi, kendala = aturan interaksi + kelas aktif sama + retinoid maksimal 3 malam tidak berurutan. Bila tidak ada solusi (mis. dua retinoid), tata letak lama dipakai dan konflik muncul sebagai peringatan (`solver: "fallback"`).
+
+### H4. Detektor v3 dipasang, format fp16 bukan int8 (25 Nov 2026)
+- **Pelatihan:** kernel `model_d3` (arsitektur v2 + augmentasi mirip selfie: zoom, turun-naik resolusi, blur, white balance, noise; EMA bobot; 26 epoch). Uji ACNE04 lipatan 0, fp32: mAP@0,5 0,328 (v2 0,319; v1 0,259), mAP@0,3 0,633, recall 0,417, akurasi 4 kelas 0,774, F1 makro 0,711 (selang 0,64 sampai 0,77), meleset paling jauh satu tingkat 99,7%. Selisih F1 antar v1, v2, v3 masih di dalam selang kepercayaan; hitungan lesi sedikit lebih jauh dari dokter daripada v1 (MAE 5,2 vs 4,4). Dipilih karena membaik di mAP, recall, dan akurasi.
+- **int8 ditolak:** kuantisasi dinamis int8 membuat hitungan turun ~10% dan, setelah ambang dikalibrasi ulang di validasi (`training/eval_det_onnx.py`), akurasi 0,747 dan F1 makro 0,654. Bobot fp16 (cast ke fp32 saat dipakai, 37 MB) menghasilkan hitungan identik dengan fp32 pada 30 foto uji (`training/check_int8_det.py`). Situs memakai fp16.
+- **Koreksi atas klaim lama:** versi v1 yang sebelumnya terpasang adalah int8 dengan angka fp32 dari pelatihan, dan tidak pernah diukur ulang sebagai int8. Angka v1 di atas karena itu bisa terlalu optimistis untuk apa yang dulu berjalan di situs.
+- **Batas:** foto klinis ACNE04 yang dipotong dekat tidak lolos filter area wajah (MediaPipe), jadi pada foto seperti itu aplikasi bisa melaporkan 0 jerawat padahal detektor menemukannya; aplikasi dirancang untuk selfie.

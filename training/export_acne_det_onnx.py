@@ -81,3 +81,25 @@ print("torch dets", len(rs), "onnx dets", len(os_), "max score diff", float(np.a
 # different image size must work too (dynamic axes)
 x2 = torch.nn.functional.interpolate(x[None], size=(x.shape[1] - 100, x.shape[2] - 60))[0]
 print("dynamic size ok:", [a.shape for a in sess.run(None, {"image": x2.numpy()})])
+
+# Browser build: weights stored as fp16 (half the size), cast to fp32 at load so all arithmetic stays fp32.
+# int8 dynamic quantisation was tried first and cost accuracy on v3 (grade F1 0.71 -> 0.65), see docs/keputusan.md H4.
+import onnx
+from onnx import TensorProto, helper, numpy_helper
+
+m = onnx.load(str(out))
+nodes, keep = [], []
+for t in m.graph.initializer:
+    if t.data_type == TensorProto.FLOAT and int(np.prod(t.dims)) >= 1024:
+        w16 = numpy_helper.from_array(numpy_helper.to_array(t).astype(np.float16), t.name + "_fp16")
+        keep.append(w16)
+        nodes.append(helper.make_node("Cast", [w16.name], [t.name], to=TensorProto.FLOAT, name=t.name + "_cast"))
+    else:
+        keep.append(t)
+del m.graph.initializer[:]
+m.graph.initializer.extend(keep)
+for i, n in enumerate(nodes):
+    m.graph.node.insert(i, n)
+q = ROOT / "frontend/public/models/acne_det.fp16.onnx"
+onnx.save(m, str(q))
+print("fp16-weights", q.stat().st_size // 2**20, "MB")

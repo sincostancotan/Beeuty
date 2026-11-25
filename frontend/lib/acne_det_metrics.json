@@ -5,23 +5,81 @@
   "val": 175,
   "test": 292
  },
- "test_map50": 0.25934679772955255,
- "test_precision@0.5": 0.41384663148090656,
- "test_recall@0.5": 0.3548988285410011,
- "test_count_mae": 4.386986301369863,
- "test_count_corr": 0.8712618718562768,
- "score_threshold": 0.44999999999999996,
+ "best_epoch": 24,
+ "val_map50": 0.3452170289129414,
+ "test_map50": 0.328189254956362,
+ "test_map30": 0.632581929017118,
+ "score_threshold": 0.5499999999999999,
+ "test_precision@0.5": 0.41284886782517116,
+ "test_recall@0.5": 0.4174653887113951,
+ "test_count_mae": 5.2465753424657535,
+ "test_count_corr": 0.8392345321660013,
  "count_thresholds": [
-  3.5,
-  18.5,
-  33.5
+  6.5,
+  19.5,
+  32.5
  ],
- "test_acc": 0.75,
- "test_macro_f1": 0.7048178355493253,
+ "test_acc": 0.773972602739726,
+ "test_macro_f1": 0.7105666867954006,
  "test_macro_f1_ci95": [
-  0.6387072358600668,
-  0.7636933681583601
+  0.6413175110161119,
+  0.77380331709418
  ],
  "test_within_one_grade": 0.9965753424657534,
- "model": "v1 (Faster R-CNN MobileNetV3-FPN, 1024 px)"
+ "test_confusion": [
+  [
+   91,
+   12,
+   0,
+   0
+  ],
+  [
+   17,
+   96,
+   13,
+   1
+  ],
+  [
+   0,
+   4,
+   23,
+   9
+  ],
+  [
+   0,
+   0,
+   10,
+   16
+  ]
+ ],
+ "model": "v3 (Faster R-CNN MobileNetV3-FPN strides 8/16/32, 1280 px, selfie-like augmentation, EMA), fp16 weights ONNX as deployed",
+ "input_long": 1280,
+ "previous": {
+  "v1": {
+   "test_map50": 0.259,
+   "test_recall": 0.355,
+   "test_acc": 0.75,
+   "test_macro_f1": 0.705,
+   "count_mae": 4.39
+  },
+  "v2": {
+   "test_map50": 0.319,
+   "test_recall": 0.409,
+   "test_acc": 0.757,
+   "test_macro_f1": 0.695,
+   "count_mae": 5.09
+  }
+ },
+ "int8_rejected": {
+  "test_map50": 0.29765568433585976,
+  "test_acc": 0.7465753424657534,
+  "test_macro_f1": 0.6540964727123078,
+  "test_macro_f1_ci95": [
+   0.5819708160249156,
+   0.7143629081769408
+  ],
+  "test_count_mae": 5.431506849315069,
+  "test_count_corr": 0.803717362967036,
+  "note": "dynamic int8 quantisation lowered grade macro-F1 from 0.711 to 0.654 even after recalibrating thresholds; fp16 weights give identical counts to fp32 on 30 test images"
+ }
 }

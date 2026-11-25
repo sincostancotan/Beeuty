@@ -1,11 +1,11 @@
-// Acne lesion detector (Faster R-CNN MobileNetV3-FPN fine-tuned on ACNE04 'fore' boxes), ONNX, runs in the browser.
+// Acne lesion detector v3 (Faster R-CNN MobileNetV3-FPN fine-tuned on ACNE04 "fore" boxes), ONNX fp16 weights, runs in the browser.
 import { loadSession } from "./ort";
 
 import metrics from "./acne_det_metrics.json";
 
-export const DET_URL = "/models/acne_det.int8.onnx"; // dynamic int8: 18 MB vs 72 MB, counts correlate 0.996 with fp32
+export const DET_URL = "/models/acne_det.fp16.onnx"; // fp16 weights (37 MB), fp32 arithmetic: counts identical to fp32; int8 was rejected (lowered grade F1)
 export const DET_METRICS = metrics; // score threshold + count thresholds were chosen on validation; accuracy numbers are on the ACNE04 test fold
-export const DET_LONG = 1024; // training resolution (long side)
+export const DET_LONG = metrics.input_long; // training resolution (long side)
 export type Lesion = { x0: number; y0: number; x1: number; y1: number; score: number }; // in the coordinates of the canvas passed in
 
 /** Detect lesions on a face crop, using the validation-chosen score threshold. */

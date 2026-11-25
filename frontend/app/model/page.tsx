@@ -39,7 +39,7 @@ export default function Model() {
             </tbody>
           </table>
         </div>
-        <p className="muted">Keterbatasan: data latih foto klinis, bukan selfie, jadi akurasi pada foto HP bisa lebih rendah. Detektor melewatkan sekitar dua pertiga lesi kecil, sehingga jumlah jerawat cenderung terhitung kurang. Hanya satu lipatan yang dievaluasi, selang kepercayaan lebar. ACNE04 berlisensi untuk penggunaan akademik: model ini hanya untuk demonstrasi tugas.</p>
+        <p className="muted">Keterbatasan: data latih foto klinis, bukan selfie, jadi akurasi pada foto HP bisa lebih rendah. Detektor hanya menemukan sekitar {pct(det["test_recall@0.5"])} lesi yang ditandai dokter (kotak ACNE04 longgar, jadi pada IoU 0,3 recall lebih tinggi), sehingga jumlah jerawat cenderung terhitung kurang. Hanya satu lipatan yang dievaluasi, selang kepercayaan lebar. ACNE04 berlisensi untuk penggunaan akademik: model ini hanya untuk demonstrasi tugas.</p>
       </section>
 
       <section className="card">

@@ -81,7 +81,7 @@ export default function Foto() {
       const { canvas: crop, ox, oy } = cropFace(src, face);
       const issues = photoQuality(crop).issues;
       if (!face.frontal) issues.push("Wajah tidak menghadap lurus ke depan. Hasil per area bisa kurang tepat.");
-      setStatus("Mengunduh model deteksi jerawat (sekali saja, 18 MB)...");
+      setStatus("Mengunduh model deteksi jerawat (sekali saja, 37 MB)...");
       const lesions = await detectLesions(crop, (mb) => setStatus(`Mengunduh model... ${mb.toFixed(0)} MB`));
       setStatus("Menghitung...");
       // Keep only lesions whose centre lies inside the face oval; count them per region.
