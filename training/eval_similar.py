@@ -1,4 +1,4 @@
-"""Evaluate the alternative-product retriever (backend/skinmatch/similar.py) on the 620-product seed. Leave-one-out.
+"""Evaluate the alternative-product retriever (backend/beeuty/similar.py) on the 620-product seed. Leave-one-out.
 
 Metrics: precision@5 = share of the 5 nearest other products that have the same type (cleanser/moisturizer/sunscreen/treatment);
 type accuracy of the similarity-weighted kNN vote; coverage = share of queries for which >=3 acceptable alternatives exist when the
@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from skinmatch import kb, products, similar  # noqa: E402
-from skinmatch.engine import Profile  # noqa: E402
+from beeuty import kb, products, similar  # noqa: E402
+from beeuty.engine import Profile  # noqa: E402
 
 rng = random.Random(42)
 flat = [(t, p) for t, ps in products._all().items() for p in ps]

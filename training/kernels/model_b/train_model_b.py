@@ -1,4 +1,4 @@
-"""SkinMatch image training (Kaggle Notebooks, GPU).
+"""Beeuty image training (Kaggle Notebooks, GPU).
 
 TASK = "B": skin type (dry/normal/oily) - Kaggle Oily, Dry and Normal Skin Types Dataset.
 TASK = "C": acne severity 0-3 (Hayashi) - ACNE04 (Classification.tar from authors Google Drive).
@@ -15,7 +15,7 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from sklearn.model_selection import train_test_split
 from transformers import AutoImageProcessor, AutoModelForImageClassification, get_cosine_schedule_with_warmup
 
-TASK = os.environ.get("SKINMATCH_TASK", "B")
+TASK = os.environ.get("BEEUTY_TASK", "B")
 SEED = 42
 OUT = "/kaggle/working"
 DEV = "cuda" if torch.cuda.is_available() else "cpu"

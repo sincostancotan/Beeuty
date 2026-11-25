@@ -4,7 +4,7 @@ base_model: google/vit-base-patch16-224-in21k
 pipeline_tag: image-classification
 tags: [skincare, acne, vit, sdg3, research]
 ---
-# SkinMatch acne severity (ViT fine-tune)
+# Beeuty acne severity (ViT fine-tune)
 
 Fine-tune of `google/vit-base-patch16-224-in21k` for 4-level acne severity (Hayashi: mild, moderate, severe, very severe) on ACNE04.
 

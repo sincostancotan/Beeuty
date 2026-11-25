@@ -13,8 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from skinmatch import kb  # noqa: E402
-from skinmatch.engine import Profile, analyze  # noqa: E402
+from beeuty import kb  # noqa: E402
+from beeuty.engine import Profile, analyze  # noqa: E402
 
 rng = random.Random(42)
 products = json.loads((ROOT / "data/products.json").read_text(encoding="utf8"))

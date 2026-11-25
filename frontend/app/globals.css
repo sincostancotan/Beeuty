@@ -115,7 +115,7 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 0.75rem; }
 .hero { position: relative; overflow: hidden; margin-top: 4.5rem; min-height: min(86dvh, 45rem); border-radius: 2rem; background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-mid) 60%, var(--hero-to) 100%); isolation: isolate; display: grid; align-items: center; }
 .hero-inner { padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 1.75rem; align-items: center; }
-@media (min-width: 860px) { .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-self: stretch; } .hero-inner > :first-child { align-self: center; } .hero-inner > .scan { align-self: start; margin-top: 0.5rem; } }
+@media (min-width: 860px) { .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-self: stretch; } .hero-inner > :first-child { align-self: center; } }
 .hero-inner > * { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .hero-inner > :nth-child(2) { animation-delay: 0.3s; }
 .hero h1 { font-size: clamp(2.3rem, 5.2vw, 3.7rem); line-height: 1.04; font-weight: 600; max-width: 18ch; }
@@ -136,6 +136,18 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .a-leaf1 { fill: var(--art-leaf-1); } .a-leaf2 { fill: var(--art-leaf-2); } .a-leaf3 { fill: var(--art-leaf-3); }
 .a-stem { stroke: var(--art-leaf-3); fill: none; stroke-width: 3; stroke-linecap: round; }
 .a-bloom { fill: var(--art-bloom); }
+
+/* photo frame with the scan card overlapping its lower edge; with a photo the SVG scene is hidden */
+.hero-visual { position: relative; width: 100%; max-width: 28rem; justify-self: end; display: grid; }
+.hero-photo { border-radius: 1.5rem; overflow: hidden; aspect-ratio: 3 / 2; background: var(--sage); box-shadow: 0 30px 60px -36px #3f3a3388; transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -6px)); transition: transform 0.35s ease-out; }
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s ease; }
+.hero-visual[data-state="ok"] .hero-photo img { opacity: 1; }
+.hero-visual .scan { position: relative; z-index: 1; max-width: none; width: calc(100% - 2rem); margin: -3.25rem 0 0 2rem; }
+.hero-visual[data-state="fail"] .hero-photo { display: none; }
+.hero-visual[data-state="fail"] .scan { margin: 0; width: 100%; max-width: 22rem; justify-self: end; }
+.hero:has(.hero-visual:not([data-state="fail"])) .hero-art { display: none; }
+@media (prefers-color-scheme: dark) { .hero-photo img { filter: brightness(0.74) saturate(0.85); } }
+.credit a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* scan demo card: pure CSS timeline, so it plays without JS and ends in its final state when motion is reduced */
 .scan { background: var(--surface); border: 1px solid var(--border); border-radius: 1.5rem; padding: 1rem 1rem 0.9rem; box-shadow: 0 30px 60px -34px #3f3a3377; width: 100%; max-width: 22rem; justify-self: end; }
@@ -205,7 +217,7 @@ a.step-link .arrow { width: 2rem; height: 2rem; align-self: center; }
 .proof { display: grid; gap: 1.5rem; margin-top: 1.75rem; border-top: 1px solid var(--text); padding-top: 1.5rem; }
 @media (min-width: 760px) { .proof { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 .proof .big { font-family: var(--font-display), sans-serif; font-size: clamp(2.6rem, 7vw, 3.8rem); line-height: 1; letter-spacing: -0.04em; font-weight: 600; }
-.wordmark { font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 16.5vw, 15rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.8; text-align: center; overflow: hidden; padding-top: 2rem; color: var(--sage-2); }
+.wordmark { font-family: var(--font-display), sans-serif; font-size: clamp(3rem, 16.5vw, 15rem); font-weight: 600; letter-spacing: -0.06em; line-height: 1; text-align: center; overflow: hidden; padding-top: 2rem; color: var(--sage-2); }
 .foot { border-top: 1px solid var(--border); margin-top: 2rem; padding: 2rem 0 0; }
 
 /* cross-page guidance */
@@ -223,6 +235,7 @@ a.step-link .arrow { width: 2rem; height: 2rem; align-self: center; }
   .reveal.in { opacity: 1; transform: none; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-photo, .hero-photo img { transition: none !important; transform: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .tile.blobs::before, .tile.blobs::after, .hero-art svg, .hero-art g, .scan *, .scan-beam { animation: none !important; transition: none !important; }
   .btn, .tile, .tile img { transition: none !important; }

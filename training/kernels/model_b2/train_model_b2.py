@@ -1,4 +1,4 @@
-"""SkinMatch model B v2: skin type (dry/normal/oily) with leakage-free evaluation.
+"""Beeuty model B v2: skin type (dry/normal/oily) with leakage-free evaluation.
 
 Findings behind v2 (see docs/progress.md):
 - train/ has 2,756 files but only 1,112 unique source images (Roboflow 3-6x augmented copies).

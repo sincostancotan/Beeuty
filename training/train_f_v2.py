@@ -21,7 +21,7 @@ from sklearn.multiclass import OneVsRestClassifier
 from sklearn.pipeline import make_pipeline
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from skinmatch_f import LABELS, clean, featurize  # shared with backend so inference = training
+from beeuty_f import LABELS, clean, featurize  # shared with backend so inference = training
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "models", "model_f")

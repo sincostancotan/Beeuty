@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-// Real output of backend/skinmatch/engine.analyze for this list with the allergy "fragrance" (verdict Hindari, hard rules for Parfum and Linalool).
+// Real output of backend/beeuty/engine.analyze for this list with the allergy "fragrance" (verdict Hindari, hard rules for Parfum and Linalool).
 const ROWS: [string, boolean][] = [
   ["Aqua", false], ["Niacinamide", false], ["Glycerin", false], ["Parfum", true], ["Linalool", true], ["Panthenol", false], ["Tocopherol", false],
 ];

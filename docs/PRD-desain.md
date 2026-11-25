@@ -1,4 +1,4 @@
-# PRD Desain SkinMatch: palet krem-sage, hero "demo scan", alur jelas
+# PRD Desain Beeuty: palet krem-sage, hero "demo scan", alur jelas
 
 ## Context
 Sekarang situs memakai palet "Calmora" (hitam #121110 + oranye #E5783B) dengan hero foto gelap. Pengguna baru bingung harus mulai dari mana. Pengguna ingin:
@@ -81,7 +81,7 @@ Mengikuti ref 2: kartu hero besar bersudut 32 px berisi foto krem terang (bukan 
 ### Isi (maksimal 4 elemen teks)
 - **Eyebrow:** "Analisis kecocokan skincare".
 - **Judul (≤ 8 kata):** "Kenali bahan, rawat dengan yakin." Kata "yakin." berwarna `--accent`, tegak, tanpa italic.
-- **Subteks (≤ 25 kata):** "Foto label atau tempel daftar bahannya. SkinMatch mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya."
+- **Subteks (≤ 25 kata):** "Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya."
 - **CTA:**
   - utama "Mulai dari profil" → `/profil` (pill `--primary`, dengan panah);
   - kedua "Cek produk" → `/cek` (pill garis).
@@ -94,7 +94,7 @@ Kartu "Contoh" berisi label bahan nyata. Isinya kira-kira 7 baris, contoh: Aqua,
 3. Kartu verdict muncul dari bawah. Skor menghitung naik dari 0, lalu tampil badge verdict dan satu alasan.
 4. Tombol kecil "Putar ulang" tersedia. Animasi tidak berulang sendiri.
 
-**Data jujur:** verdict dan skor diambil dari menjalankan `backend/skinmatch/engine.analyze` sungguhan pada daftar itu dengan profil "alergi fragrance", lalu ditulis tetap di komponen. Tidak ada angka karangan.
+**Data jujur:** verdict dan skor diambil dari menjalankan `backend/beeuty/engine.analyze` sungguhan pada daftar itu dengan profil "alergi fragrance", lalu ditulis tetap di komponen. Tidak ada angka karangan.
 
 **Parallax lembut:**
 - Desktop: foto bergeser ±12 px mengikuti kursor dan scroll. Hanya `transform`, diatur lewat variabel CSS dalam `requestAnimationFrame`.

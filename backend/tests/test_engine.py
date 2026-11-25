@@ -2,8 +2,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from skinmatch import kb
-from skinmatch.engine import Profile, analyze
+from beeuty import kb
+from beeuty.engine import Profile, analyze
 
 SAFE = ["Water", "Glycerin", "Niacinamide", "Sodium Hyaluronate", "Panthenol"]
 
@@ -82,7 +82,7 @@ def test_hydroquinone_banned_by_bpom_table():
 
 
 def test_parenthesised_inci_synonym_is_normalised_and_hits_fragrance_allergy():
-    from skinmatch import kb
+    from beeuty import kb
 
     assert kb.normalise("Parfum (Fragrance)")[1] != "unknown"
     r = analyze(["Water", "Parfum (Fragrance)"], Profile(allergies=["fragrance"]))

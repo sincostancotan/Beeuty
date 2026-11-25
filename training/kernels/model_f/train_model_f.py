@@ -1,4 +1,4 @@
-"""SkinMatch model F: ingredients list -> suitable skin types (multi-label).
+"""Beeuty model F: ingredients list -> suitable skin types (multi-label).
 
 Data: Kaggle kingabzpro/cosmetics-datasets (1,472 Sephora products, GPL-2).
 Compares TF-IDF + Logistic Regression baseline vs fine-tuned DistilBERT on the same split.

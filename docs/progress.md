@@ -1,4 +1,4 @@
-# Progress SkinMatch
+# Progress Beeuty
 
 Target selesai: 30 Nov 2026. Update terakhir: 18 Nov 2026.
 
@@ -10,7 +10,7 @@ Target selesai: 30 Nov 2026. Update terakhir: 18 Nov 2026.
 | C jerawat | `skinmatch-model-c` | ViT (terpilih via validasi) acc 0,767 / F1 0,740; ConvNeXt 0,777 / 0,765. ACNE04 penuh (1.457 gambar), split resmi NNEW fold 0 | Lolos target F1 >= 0,70 |
 | F ingredients | `skinmatch-model-f` | Semua-cocok F1 0,939; TF-IDF 0,929 (AUC 0,710); DistilBERT 0,939 (AUC 0,628) | Lemah; bobot kecil atau lepas dari skor |
 
-Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p training/out_<x>` (bobot model tidak di Git; akan di HF Hub).
+Ambil hasil: `kaggle kernels output triplethree/beeuty-model-<b|c|f> -p training/out_<x>` (bobot model tidak di Git; akan di HF Hub).
 
 ### Temuan untuk laporan
 - Model F: label positif 90–97% setelah buang produk tanpa label. Baseline "semua cocok" macro-F1 0,939 > TF-IDF 0,929; ROC-AUC TF-IDF 0,71. Label Sephora lemah → model F hanya sinyal tambahan (bobot 0,3), rule engine tetap utama.
@@ -39,8 +39,8 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 
 ## Update 19 Nov 2026
 - Subset BPOM Lampiran I (`knowledge/bpom_restricted_curated.csv`: salicylic 2%, AHA 10% total, benzoyl peroxide = obat) tersambung ke engine; batas kadar hanya dicek jika user mengisi persen dari label.
-- Matriks interaksi F2 (`knowledge/interaction_rules.csv`): hanya retinoid + benzoyl peroxide yang `sourced` (Martin 1998, PMID 9990414); sisanya `needs_review` dan hanya jadi info. `backend/skinmatch/interactions.py`.
-- API FastAPI `backend/skinmatch/api.py`: `/health`, `/ingredients/parse`, `/analyses/compatibility`, `/analyses/conflict` (stateless). 20 tes lulus. Jalankan: `uvicorn skinmatch.api:app` dari folder `backend`.
+- Matriks interaksi F2 (`knowledge/interaction_rules.csv`): hanya retinoid + benzoyl peroxide yang `sourced` (Martin 1998, PMID 9990414); sisanya `needs_review` dan hanya jadi info. `backend/beeuty/interactions.py`.
+- API FastAPI `backend/beeuty/api.py`: `/health`, `/ingredients/parse`, `/analyses/compatibility`, `/analyses/conflict` (stateless). 20 tes lulus. Jalankan: `uvicorn beeuty.api:app` dari folder `backend`.
 - Belum: frontend, DB Supabase, kuis jenis kulit, F3 pemula, F4 jadwal, OCR, integrasi model C.
 
 ## Update 19 Nov 2026 (2): frontend v0
@@ -51,11 +51,11 @@ Ambil hasil: `kaggle kernels output triplethree/skinmatch-model-<b|c|f> -p train
 
 ## Update 20 Nov 2026
 - `docs/keputusan.md`: catatan keputusan dan alasan (A model/data, B engine, C arsitektur, D proses, E F3/F4).
-- F3 `/analyses/starter` (`backend/skinmatch/starter.py`) dan F4 `/schedule` (`schedule.py`) + halaman `/pemula` dan `/jadwal` (checklist dan streak). 28 tes backend lulus.
+- F3 `/analyses/starter` (`backend/beeuty/starter.py`) dan F4 `/schedule` (`schedule.py`) + halaman `/pemula` dan `/jadwal` (checklist dan streak). 28 tes backend lulus.
 - Belum: contoh produk F3 (butuh database), pengingat sunscreen, foto/model C, OCR, Supabase, deploy, 50 kasus uji, dokumen.
 
 ## Update 20 Nov 2026 (2): database produk seed
-- `training/build_products_db.py` membangun `data/products.sqlite` (620 produk Sephora, GPL-2, tidak di-commit). `backend/skinmatch/products.py` memilih contoh untuk F3 lewat rule engine; `/analyses/starter` menerima `budget` (hemat/sedang/bebas); halaman Pemula punya tombol "Ke rak".
+- `training/build_products_db.py` membangun `data/products.sqlite` (620 produk Sephora, GPL-2, tidak di-commit). `backend/beeuty/products.py` memilih contoh untuk F3 lewat rule engine; `/analyses/starter` menerima `budget` (hemat/sedang/bebas); halaman Pemula punya tombol "Ke rak".
 - Sumber panduan sunscreen diverifikasi ke AAD dan teks diperbarui.
 - Bug engine ditemukan dan diperbaiki: "Parfum (Fragrance)" tidak dikenali. 30 tes lulus.
 

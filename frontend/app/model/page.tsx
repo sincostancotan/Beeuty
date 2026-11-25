@@ -2,7 +2,7 @@ import det from "@/lib/acne_det_metrics.json";
 import eng from "@/lib/engine_metrics.json";
 import sim from "@/lib/similar_metrics.json";
 
-export const metadata = { title: "Transparansi model | SkinMatch" };
+export const metadata = { title: "Transparansi model | Beeuty" };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 export default function Model() {

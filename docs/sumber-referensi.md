@@ -1,4 +1,4 @@
-# Sumber Referensi SkinMatch — hasil verifikasi
+# Sumber Referensi Beeuty — hasil verifikasi
 
 Dicek: 16 Nov 2026. Status: ✅ terverifikasi langsung dari sumber · ⚠️ ada catatan · ❓ belum bisa dicek (cek setelah download).
 

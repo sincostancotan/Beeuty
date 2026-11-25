@@ -1,11 +1,11 @@
-// Runs the SkinMatch rule engine (Python) in the browser via Pyodide. No server involved.
+// Runs the Beeuty rule engine (Python) in the browser via Pyodide. No server involved.
 import { loadPyodide } from "/pyodide/pyodide.mjs";
 
 const ready = (async () => {
   const py = await loadPyodide();
-  const zip = await (await fetch("/py/skinmatch.zip")).arrayBuffer();
+  const zip = await (await fetch("/py/beeuty.zip")).arrayBuffer();
   py.unpackArchive(zip, "zip", { extractDir: "/app" });
-  py.runPython("import sys\nsys.path.insert(0, '/app/backend')\nfrom skinmatch import services");
+  py.runPython("import sys\nsys.path.insert(0, '/app/backend')\nfrom beeuty import services");
   return py.runPython("services.call");
 })();
 

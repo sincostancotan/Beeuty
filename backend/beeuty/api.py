@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from . import services
 
-app = FastAPI(title="SkinMatch API", version="0.1")
+app = FastAPI(title="Beeuty API", version="0.1")
 # Comma-separated origins allowed to call the API. Default: local dev only; set to the Firebase Hosting origin when deployed.
 ORIGINS = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["POST", "GET"], allow_headers=["content-type"])

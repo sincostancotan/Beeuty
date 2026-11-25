@@ -36,7 +36,7 @@ export default function ProfilePage() {
         <h1>Analisis Kecocokan Skincare</h1>
         <div className="card">
           <p>
-            SkinMatch membantu membaca daftar bahan (INCI) produk skincare terhadap profil kulitmu. Hasilnya{" "}
+            Beeuty membantu membaca daftar bahan (INCI) produk skincare terhadap profil kulitmu. Hasilnya{" "}
             <b>informasi edukatif, bukan diagnosis medis</b>.
           </p>
           <p className="muted">

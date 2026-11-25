@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from skinmatch.kb import norm  # noqa: E402
+from beeuty.kb import norm  # noqa: E402
 
 
 def split_tokens(text):

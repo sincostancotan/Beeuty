@@ -7,7 +7,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const display = Outfit({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "SkinMatch",
+  title: "Beeuty",
   description: "Analisis kecocokan skincare berbasis aturan yang bisa ditelusuri ke sumbernya.",
 };
 

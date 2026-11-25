@@ -4,9 +4,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi.testclient import TestClient
 
-from skinmatch.api import app
-from skinmatch.schedule import build_week
-from skinmatch.starter import starter
+from beeuty.api import app
+from beeuty.schedule import build_week
+from beeuty.starter import starter
 
 c = TestClient(app)
 
@@ -73,7 +73,7 @@ def test_endpoints():
 
 
 def test_examples_respect_allergy_and_never_contain_strong_actives():
-    from skinmatch import products
+    from beeuty import products
 
     if not products.available():  # DB is built locally by training/build_products_db.py
         return

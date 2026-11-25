@@ -1,4 +1,4 @@
-# Catatan keputusan SkinMatch
+# Catatan keputusan Beeuty
 
 Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau ulang**. Tambahkan entri baru di bawah setiap kali ada pilihan desain. Status: `final`, `sementara` (menunggu sumber/saran), atau `diusulkan`.
 
@@ -152,7 +152,7 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 ### F3. Hosting: semuanya statis di Firebase Hosting Spark; mesin Python berjalan di browser lewat Pyodide (final untuk demo, 23 Nov 2026)
 - **Percobaan gagal:** Space Docker di Hugging Face dengan akun gratis ditolak HTTP 402 ("Docker Spaces on free cpu-basic requires a PRO subscription"). Tidak ada yang terbentuk atau terunggah. Cloud Run/Functions ditolak karena wajib Blaze (kartu).
 - **Alternatif yang dipertimbangkan:** Render free (tidur 15 menit, syarat kartu belum diverifikasi, butuh data produk di repo); tulis ulang mesin ke TypeScript (sekitar 500 baris, risiko hasil berbeda).
-- **Keputusan:** Pyodide (Python 3.14 di WebAssembly) menjalankan `backend/skinmatch/services.py` di Web Worker. Kode Python dan tes tetap satu-satunya sumber kebenaran. Bundel Python 266 KB (`deploy/make_pybundle.py`), runtime Pyodide di-host sendiri (`scripts/copy-pyodide.mjs`).
+- **Keputusan:** Pyodide (Python 3.14 di WebAssembly) menjalankan `backend/beeuty/services.py` di Web Worker. Kode Python dan tes tetap satu-satunya sumber kebenaran. Bundel Python 266 KB (`deploy/make_pybundle.py`), runtime Pyodide di-host sendiri (`scripts/copy-pyodide.mjs`).
 - **Temuan yang memaksa perubahan:** (1) rapidfuzz tidak punya wheel Pyodide, jadi `kb.py` punya fallback Python murni dengan skor identik (LCS, indel ratio). (2) Fuzzy murni Python di wasm lambat (satu pemanggilan starter 32 detik), jadi normalisasi token katalog dihitung di build dengan rapidfuzz native dan disimpan di `data/norm_cache.json`; sesudahnya 28 ms. (3) CDN jsdelivr hanya 110 KB/s dari jaringan ini (wasm 9,6 MB butuh 86 detik) sedangkan Firebase memberi 2,4 MB/s, jadi runtime di-host sendiri. (4) Vocabulary INCI sebelumnya membaca file di `data/raw` yang di-gitignore, sehingga deployment mana pun akan menganggap hampir semua bahan "tidak dikenal"; sekarang `knowledge/inci_vocab.txt` (3.523 nama, `training/build_vocab.py`) di-commit. (5) sqlite3 tidak ada di Pyodide, jadi seed produk berpindah ke JSON.
 - **Konsekuensi:** muat pertama sekitar 13 MB (sekali, lalu cache browser). Backend FastAPI (`api.py`) tetap ada dan memakai `services.py` yang sama, berguna untuk pengujian dan host Docker mana pun.
 

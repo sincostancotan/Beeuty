@@ -1,4 +1,4 @@
-# Desain frontend SkinMatch
+# Desain frontend Beeuty
 
 Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 

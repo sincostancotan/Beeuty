@@ -1,9 +1,9 @@
 ---
-title: SkinMatch API
+title: Beeuty API
 emoji: 🧴
 sdk: docker
 app_port: 7860
 pinned: false
 ---
 
-Backend API for SkinMatch (BINUS AI course demo). Educational information only, not medical advice.
+Backend API for Beeuty (BINUS AI course demo). Educational information only, not medical advice.

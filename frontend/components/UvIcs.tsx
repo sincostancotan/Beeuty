@@ -10,14 +10,14 @@ const stamp = (d: Date, h: number) => `${d.getFullYear()}${String(d.getMonth() +
 /** Weekly reminders as a calendar file: one repeating event per weekday and slot, listing that day's products. */
 function icsFile(week: Week) {
   const now = new Date();
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SkinMatch//Jadwal//ID", "CALSCALE:GREGORIAN"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Beeuty//Jadwal//ID", "CALSCALE:GREGORIAN"];
   week.days.forEach((d, i) => {
     const start = new Date(now);
     start.setDate(now.getDate() + ((i + 1 - ((now.getDay() + 6) % 7 + 1) + 7) % 7));
     (["AM", "PM"] as const).forEach((s) => {
       if (!d[s].length) return;
       const text = d[s].map((x) => x.name).join(", ").replace(/[,;\\]/g, (c) => "\\" + c); // iCalendar text escaping
-      lines.push("BEGIN:VEVENT", `UID:skinmatch-${i}-${s}@local`, `DTSTAMP:${stamp(now, now.getHours())}`, `DTSTART:${stamp(start, s === "AM" ? 7 : 21)}`,
+      lines.push("BEGIN:VEVENT", `UID:beeuty-${i}-${s}@local`, `DTSTAMP:${stamp(now, now.getHours())}`, `DTSTART:${stamp(start, s === "AM" ? 7 : 21)}`,
         "DURATION:PT15M", `RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[i]}`, `SUMMARY:Skincare ${s === "AM" ? "pagi" : "malam"}`, `DESCRIPTION:${text}`, "END:VEVENT");
     });
   });
@@ -51,7 +51,7 @@ export default function UvIcs({ week }: { week: Week }) {
 
   function download() {
     const url = URL.createObjectURL(new Blob([icsFile(week)], { type: "text/calendar" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: "skinmatch-jadwal.ics" });
+    const a = Object.assign(document.createElement("a"), { href: url, download: "beeuty-jadwal.ics" });
     a.click();
     URL.revokeObjectURL(url);
   }

@@ -4,8 +4,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi.testclient import TestClient
 
-from skinmatch.api import app
-from skinmatch.interactions import check_conflicts
+from beeuty.api import app
+from beeuty.interactions import check_conflicts
 
 c = TestClient(app)
 SUN = {"name": "Sunscreen A", "ingredients": ["Water", "Zinc Oxide"], "slot": "AM", "has_sunscreen": True}
@@ -51,7 +51,7 @@ def test_api_rejects_bad_pregnancy_value():
 
 
 def test_alternatives_never_return_avoided_products():
-    from skinmatch import products
+    from beeuty import products
 
     if not products.available():
         return

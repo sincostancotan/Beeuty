@@ -4,7 +4,7 @@ Oct 15, 2026 · @Steve · Revisi 16 Nov 2026: konteks website, deadline Desember
 
 ## 1. Ringkasan & tujuan
 
-**SkinMatch** (nama kerja) adalah **website** responsif (mobile-first, bisa dibuka di browser HP dan laptop; bukan aplikasi native) yang menjawab satu pertanyaan: *"Apakah skincare ini aman dan cocok untuk kondisi kulitku hari ini?"* Jawabannya menggabungkan foto wajah, daftar ingredients produk, rutinitas yang sedang dipakai, dan konteks personal user (pekerjaan, aktivitas harian, alergi, HPHT).
+**Beeuty** (nama kerja) adalah **website** responsif (mobile-first, bisa dibuka di browser HP dan laptop; bukan aplikasi native) yang menjawab satu pertanyaan: *"Apakah skincare ini aman dan cocok untuk kondisi kulitku hari ini?"* Jawabannya menggabungkan foto wajah, daftar ingredients produk, rutinitas yang sedang dipakai, dan konteks personal user (pekerjaan, aktivitas harian, alergi, HPHT).
 
 ### Masalah yang diselesaikan
 
@@ -30,7 +30,7 @@ Oct 15, 2026 · @Steve · Revisi 16 Nov 2026: konteks website, deadline Desember
 
 ### Konteks proyek
 
-SkinMatch dibangun sebagai proyek AOL mata kuliah Artificial Intelligence (COMP6892051, semester 3): tim 3–5 orang, MVP berupa **website yang berjalan**, terkait **SDG 3 (Good Health and Well-being)**, memakai dataset Kaggle, repo GitHub referensi, dan model Hugging Face yang benar-benar di-train/fine-tune. Kaitan SDG 3: mencegah iritasi dan dermatitis kontak akibat pemakaian produk yang salah, serta edukasi pemakaian sunscreen.
+Beeuty dibangun sebagai proyek AOL mata kuliah Artificial Intelligence (COMP6892051, semester 3): tim 3–5 orang, MVP berupa **website yang berjalan**, terkait **SDG 3 (Good Health and Well-being)**, memakai dataset Kaggle, repo GitHub referensi, dan model Hugging Face yang benar-benar di-train/fine-tune. Kaitan SDG 3: mencegah iritasi dan dermatitis kontak akibat pemakaian produk yang salah, serta edukasi pemakaian sunscreen.
 
 - **Deadline:** Desember 2026 (sekitar 4 minggu dari revisi ini). Roadmap di bagian 12 sudah disesuaikan.
 - **Luaran AOL:** source code + manual, form kontribusi, laporan format PKM (minimal 5 sitasi terpercaya), presentasi live, video demo.

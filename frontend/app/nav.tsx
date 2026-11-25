@@ -38,7 +38,7 @@ export default function Nav() {
   return (
     <>
       <header className="topnav">
-        <Link href="/" className="brand">SkinMatch{!ready && <span className="muted" style={{ fontWeight: 400, marginLeft: "0.5rem" }}>menyiapkan mesin...</span>}</Link>
+        <Link href="/" className="brand">Beeuty{!ready && <span className="muted" style={{ fontWeight: 400, marginLeft: "0.5rem" }}>menyiapkan mesin...</span>}</Link>
         <nav className="full" aria-label="Menu utama">
           {FULL.map(([h, l]) => <Link key={h} href={h} className="l" aria-current={cur(h)}>{l}</Link>)}
         </nav>

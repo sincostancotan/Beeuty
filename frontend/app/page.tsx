@@ -1,9 +1,11 @@
 import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
+import HeroPhoto from "@/components/HeroPhoto";
 import HeroScan from "@/components/HeroScan";
 import Reveal from "@/components/Reveal";
 import RuleTabs from "@/components/RuleTabs";
 import Summary from "@/components/Summary";
+import { HERO_PHOTO } from "@/lib/heroPhoto";
 
 const HOW = [
   ["Kenalan dulu", "Jawab dua pertanyaan tentang kulitmu dan catat alergimu. Semuanya tersimpan di perangkatmu saja."],
@@ -43,13 +45,13 @@ export default function Home() {
             <h1 id="hero-title" style={{ marginTop: "0.75rem" }}>
               Kenali bahan, rawat dengan <span className="em">yakin.</span>
             </h1>
-            <p className="lead">Foto label atau tempel daftar bahannya. SkinMatch mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
+            <p className="lead">Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
             <div className="btn-row">
               <Link href="/profil" className="btn btn-primary">Mulai dari profil <span aria-hidden>→</span></Link>
               <Link href="/cek" className="btn">Cek produk</Link>
             </div>
           </div>
-          <HeroScan />
+          <HeroPhoto><HeroScan /></HeroPhoto>
         </div>
       </section>
 
@@ -148,8 +150,11 @@ export default function Home() {
       </Reveal>
 
       <footer className="foot">
-        <p className="muted">SkinMatch membantu membaca daftar bahan skincare. Hasilnya informasi edukatif, bukan diagnosis medis.</p>
-        <div className="wordmark" aria-hidden>SkinMatch</div>
+        <p className="muted">Beeuty (BINUS Beauty) membantu membaca daftar bahan skincare. Hasilnya informasi edukatif, bukan diagnosis medis.</p>
+        <p className="muted credit" style={{ marginTop: "0.5rem" }}>
+          Foto hero oleh <a href={HERO_PHOTO.authorUrl} target="_blank" rel="noreferrer">{HERO_PHOTO.author}</a> di <a href={HERO_PHOTO.unsplashUrl} target="_blank" rel="noreferrer">Unsplash</a>.
+        </p>
+        <div className="wordmark" aria-hidden>Beeuty</div>
       </footer>
     </main>
   );
