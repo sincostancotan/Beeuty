@@ -60,6 +60,6 @@ Ambil hasil: `kaggle kernels output triplethree/beeuty-model-<b|c|f> -p training
 - Bug engine ditemukan dan diperbaiki: "Parfum (Fragrance)" tidak dikenali. 30 tes lulus.
 
 ## Update 23 Nov 2026
-- Situs online: https://skinmatch-3a5a7.web.app (Firebase Hosting Spark). Mesin aturan Python jalan di browser lewat Pyodide; tidak ada server.
+- Situs online: https://beeuty.web.app (Firebase Hosting Spark). Mesin aturan Python jalan di browser lewat Pyodide; tidak ada server.
 - Baru: foto label bahan (OCR), foto wajah (model C int8 ONNX + indeks kilap + kuis singkat), ambang jerawat Hayashi diperbaiki, vocabulary INCI di-commit. 32 tes backend lulus.
 - Detail dan alasan: docs/keputusan.md bagian F3, G1 sampai G3. Risiko lisensi bobot model C (hanya akademik) perlu keputusan sebelum rilis umum.

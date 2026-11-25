@@ -1,12 +1,14 @@
 {
   "hosting": {
+    "site": "beeuty",
     "public": "out",
     "cleanUrls": true,
     "trailingSlash": true,
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "models/acne_det.onnx"
     ],
     "headers": [
       {
