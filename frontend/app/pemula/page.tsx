@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import NextStep from "@/components/NextStep";
+import ProfileBanner from "@/components/ProfileBanner";
 import { useEffect, useState } from "react";
 import { starter, type Example, type Starter, type Step } from "@/lib/api";
 import { loadProfile, loadShelf, loadSkin, saveShelf, type Skin } from "@/lib/storage";
@@ -80,6 +82,7 @@ export default function Pemula() {
   return (
     <main className="page">
       <h1>Rutinitas pemula</h1>
+      <ProfileBanner />
       {!skin ? (
         <div className="card">
           <p>Jenis kulitmu belum diketahui.</p>
@@ -131,6 +134,7 @@ export default function Pemula() {
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
           <p className="muted">Contoh produk berasal dari data seed Sephora (AS, harga USD, tanpa data halal) hanya untuk demo, bukan rekomendasi merek. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
+          <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/jadwal", label: "Lihat jadwal" }]} />
         </>
       )}
     </main>

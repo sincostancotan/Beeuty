@@ -1,15 +1,25 @@
 # Desain frontend SkinMatch
 
-**Referensi:** [Calmora, Botanical Wellness Landing Page](https://me.muz.li/mohamoodulla/calmora-botanical-wellness-landing-page-2) oleh Mohamoodulla Siddik di Muzli (dibaca 22 Nov 2026). Halaman itu adalah galeri (satu video dan tiga gambar konsep Figma), bukan situs hidup, jadi tidak ada CSS atau animasi untuk diekstrak. Firecrawl CLI belum punya API key di mesin ini, sehingga evidence diambil dengan agent-browser: screenshot penuh dan teks deskripsi proyek. Yang ditiru adalah **gaya** (palet, tipografi, komposisi, nuansa gerak), bukan teks, logo, atau gambar milik pembuat.
+Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 
-## Yang diamati langsung
-- Deskripsi pembuat: warna off-white `#F3F0EA`, ink `#121110`, amber `#E5783B`, sage `#DDE4D0`. Tipografi Geist dengan aksen Instrument Serif Italic. Gerak: bagian muncul saat scroll dan strip kata berjalan.
-- Screenshot: hero foto penuh dengan kartu produk melayang dan sudut sangat bulat, bar kata berjalan, bento grid (kartu foto, kartu statistik gelap, kartu sage), bagian langkah bernomor, kartu bahan dengan tag, kartu testimoni, dan wordmark raksasa di footer.
+## Acuan
+- `referensiDesign1.jpeg`: palet (Cream Beige `#F7F4EB`, Sage Green `#DDE6D2`, Soft Cream `#FAFAF8`, Sage Gray `#C9D1BC`), tombol pill, sudut membulat.
+- `referensiDesign2.jpeg`: komposisi hero (kartu besar terang, teks kiri, visual botol dan tanaman, kartu informasi melayang).
+- Gaya yang ditiru hanya palet dan komposisi. Teks, merek, dan gambar di acuan tidak dipakai.
 
-## Yang saya perkirakan atau pilih sendiri (bukan hasil ekstraksi)
-- Radius (1,5 sampai 2 rem), durasi dan easing gerak (0,9 detik, cubic-bezier(.2,.7,.2,1)), kekuatan blur (nav 18px, reveal 10px, kartu kaca 20px), kecepatan marquee (32 detik), dan seluruh tata letak responsif. Video referensi tidak bisa saya putar, jadi gerak aslinya belum dibandingkan.
+## Keputusan
+- **Tanpa italic dan serif.** Judul memakai Outfit (tegak), isi memakai Geist. Kata penekanan hanya diberi warna `--accent`.
+- **Aksen `#5E6B4D`**, lebih gelap dari sage acuan agar teks putih dan teks di atas krem lolos kontras WCAG AA (≥ 4,5:1).
+- **Mode gelap** diturunkan dari palet yang sama (zaitun gelap `#1E201B`, sage `#36402F`); status verdict tetap hijau/kuning/oranye/merah.
+- **Hero:** ilustrasi SVG sendiri (`components/HeroArt.tsx`) dan kartu demo scan (`components/HeroScan.tsx`). Demo berjalan dengan CSS murni, tanpa JavaScript, dan berhenti di keadaan akhir bila `prefers-reduced-motion`. Isi demo adalah keluaran nyata `engine.analyze` untuk daftar yang sama dengan profil alergi pewangi (verdict Hindari, aturan keras untuk Parfum dan Linalool). Skor tidak ditampilkan karena aturan keras mengabaikan skor.
+- **Parallax:** pointer di perangkat dengan mouse, scroll di layar sentuh. Hanya `transform`.
+- **Alur:** kartu "Langkah berikutnya" (`components/NextStep.tsx`) di akhir tiap halaman, strip "Ringkasan kamu" untuk pengguna kembali (`components/Summary.tsx`), banner profil (`components/ProfileBanner.tsx`), dan tombol "Simpan ke rak" di hasil Cek.
 
-## Implementasi
-- Token warna dan kelas ada di `frontend/app/globals.css`. Mode terang dan gelap otomatis (`prefers-color-scheme`).
-- Gerak: `components/Reveal.tsx` (IntersectionObserver, blur-in dan geser), marquee CSS, kaca buram (`backdrop-filter`) pada nav dan kartu hero, blob berwarna yang bergerak pelan. `prefers-reduced-motion` mematikan semuanya, dan konten tetap terlihat tanpa JavaScript.
-- Foto: hero memakai foto Pexels (botol minyak dengan bunga kering, `pexels.com/photo/932577`, lisensi Pexels). Foto kedua yang sempat dicoba (`2566853`) memperlihatkan merek pihak ketiga di botolnya, jadi tidak dipakai. Pencarian foto skincare bebas lisensi lewat mesin pencari sangat terbatas; tambah foto lain secara manual dari Pexels atau Unsplash bila perlu.
+## Yang diuji
+- Tidak ada scroll horizontal di 360, 390, 768, 1024, dan 1440 px pada 9 halaman.
+- Mode terang dan gelap, serta `prefers-reduced-motion`.
+- Alur Cek → Simpan ke rak → Rak.
+
+## Yang belum diuji
+- Perangkat sungguhan (HP), Safari, dan Firefox.
+- Rasio kontras dihitung manual untuk pasangan utama saja, belum lewat alat otomatis.

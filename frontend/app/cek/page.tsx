@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { alternatives, compatibility, parseIngredients, type Alternatives, type Compat, type ParseResult } from "@/lib/api";
+import { alternatives, compatibility, parseIngredients, type Alternatives, type Compat, type ParseResult, type Product } from "@/lib/api";
 import LabelScanner from "@/components/LabelScanner";
-import { IRRITATION_TAGS, loadCheckin, loadProfile, saveCheckin } from "@/lib/storage";
+import NextStep from "@/components/NextStep";
+import ProfileBanner from "@/components/ProfileBanner";
+import { IRRITATION_TAGS, loadCheckin, loadProfile, loadShelf, saveCheckin, saveShelf } from "@/lib/storage";
 
 const CLASS: Record<string, string> = {
   Cocok: "v-ok",
@@ -21,6 +23,8 @@ export default function Cek() {
   const [busy, setBusy] = useState(false);
   const [alt, setAlt] = useState<Alternatives | null>(null);
   const [altBusy, setAltBusy] = useState(false);
+  const [prodName, setProdName] = useState("");
+  const [shelved, setShelved] = useState<string | null>(null);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only readable after mount
   useEffect(() => setTags(loadCheckin()), []);
@@ -31,11 +35,20 @@ export default function Cek() {
     saveCheckin(next);
   };
 
+  function saveToShelf() {
+    if (!parsed) return;
+    const name = prodName.trim();
+    const item: Product = { name, ingredients: parsed.items.map((i) => i.raw), slot: "both", has_sunscreen: /spf|sunscreen|sunblock/i.test(name) };
+    saveShelf([...loadShelf().filter((p) => p.name !== name), item]);
+    setShelved(name);
+  }
+
   async function run() {
     setBusy(true);
     setErr("");
     setRes(null);
     setAlt(null);
+    setShelved(null);
     try {
       const pr = await parseIngredients(text);
       setParsed(pr);
@@ -60,6 +73,7 @@ export default function Cek() {
   return (
     <main className="page">
       <h1>Cek produk</h1>
+      <ProfileBanner />
 
       <section className="card">
         <h2>Kulitmu hari ini</h2>
@@ -153,7 +167,26 @@ export default function Cek() {
               </div>
             </details>
           )}
+          {res.verdict !== "Hindari" && res.verdict !== "Tidak ada verdict" && parsed && (
+            <section className="card">
+              <h2>Simpan ke rak</h2>
+              {shelved ? (
+                <p role="status" style={{ color: "var(--ok-bd)" }}>Tersimpan di rakmu: {shelved}.</p>
+              ) : (
+                <>
+                  <label className="field">
+                    <span>Nama produk</span>
+                    <input className="input" value={prodName} onChange={(e) => setProdName(e.target.value)} placeholder="Contoh: Serum niacinamide" />
+                  </label>
+                  <div className="btn-row">
+                    <button className="btn btn-primary" disabled={!prodName.trim()} onClick={saveToShelf}>Simpan ke rak</button>
+                  </div>
+                </>
+              )}
+            </section>
+          )}
           <p className="muted">{res.disclaimer}</p>
+          <NextStep title="Lanjut ke rakmu" text="Produk yang kamu pakai disimpan di rak. Dari sana kamu bisa cek bentrok antarproduk dan melihat jadwal pagi dan malam." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/jadwal", label: "Lihat jadwal" }]} />
         </>
       )}
     </main>

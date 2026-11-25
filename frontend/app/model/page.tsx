@@ -9,7 +9,7 @@ export default function Model() {
   const cats = Object.entries(eng.per_category);
   return (
     <main className="page">
-      <h1>Transparansi <span className="serif">model</span></h1>
+      <h1>Transparansi <span className="em">model</span></h1>
       <p className="muted">Apa yang diukur, pada data apa, dan di mana sistem ini lemah. Angka di bawah dihitung ulang oleh skrip di repositori, bukan diketik tangan.</p>
 
       <section className="card">

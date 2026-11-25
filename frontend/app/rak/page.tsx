@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { conflict, parseIngredients, type Conflict, type Product } from "@/lib/api";
 import LabelScanner from "@/components/LabelScanner";
+import NextStep from "@/components/NextStep";
 import { loadShelf, saveShelf } from "@/lib/storage";
 
 const blank = { name: "", text: "", slot: "both" as Product["slot"], sun: false };
@@ -119,6 +120,11 @@ export default function Rak() {
             <p className="muted">{res.schedule.note}</p>
           </section>
         </>
+      )}
+      {shelf.length > 0 ? (
+        <NextStep title="Lihat jadwal mingguan" text="Dari produk di rakmu, jadwal pagi dan malam disusun otomatis supaya bahan aktif yang bentrok tidak bertemu." actions={[{ href: "/jadwal", label: "Lihat jadwal" }, { href: "/cek", label: "Cek produk lain" }]} />
+      ) : (
+        <NextStep title="Rakmu masih kosong" text="Cek produk yang kamu punya lalu simpan ke rak, atau mulai dari rutinitas pemula." actions={[{ href: "/cek", label: "Cek produk" }, { href: "/pemula", label: "Rutinitas pemula" }]} />
       )}
     </main>
   );

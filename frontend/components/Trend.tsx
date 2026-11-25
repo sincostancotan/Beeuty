@@ -13,8 +13,8 @@ export default function Trend({ label, unit, points }: { label: string; unit: st
         {label}: {last.v.toFixed(1)}{unit} <span className="muted">(pertama {first.v.toFixed(1)}{unit}, {first.date} sampai {last.date})</span>
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label} dari ${first.date} sampai ${last.date}`} style={{ width: "100%", maxWidth: "26rem" }}>
-        <polyline fill="none" stroke="#e5783b" strokeWidth="2" points={points.map((p, i) => xy(p, i).join(",")).join(" ")} />
-        {points.map((p, i) => <circle key={p.date} cx={xy(p, i)[0]} cy={xy(p, i)[1]} r="3" fill="#e5783b"><title>{`${p.date}: ${p.v.toFixed(1)}${unit}`}</title></circle>)}
+        <polyline fill="none" style={{ stroke: "var(--accent)" }} strokeWidth="2" points={points.map((p, i) => xy(p, i).join(",")).join(" ")} />
+        {points.map((p, i) => <circle key={p.date} cx={xy(p, i)[0]} cy={xy(p, i)[1]} r="3" style={{ fill: "var(--accent)" }}><title>{`${p.date}: ${p.v.toFixed(1)}${unit}`}</title></circle>)}
       </svg>
     </figure>
   );

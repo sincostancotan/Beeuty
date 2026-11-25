@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import NextStep from "@/components/NextStep";
 import type { Profile } from "@/lib/api";
 import { emptyProfile, hasConsent, loadProfile, loadSkin, saveConsent, saveProfile, type Skin } from "@/lib/storage";
 
@@ -70,7 +71,7 @@ export default function ProfilePage() {
 
   return (
     <main className="page">
-      <h1>Profil <span className="serif">kamu</span></h1>
+      <h1>Profil <span className="em">kamu</span></h1>
 
       <section className="card">
         <h2>Jenis kulit</h2>
@@ -132,6 +133,12 @@ export default function ProfilePage() {
         </div>
         {saved && <p role="status" style={{ color: "var(--ok-bd)" }}>Tersimpan.</p>}
       </section>
+
+      {skin ? (
+        <NextStep title="Profilmu siap dipakai" text="Cek produk yang mau kamu beli, atau foto wajah untuk melihat kondisi kulitmu hari ini." actions={[{ href: "/cek", label: "Cek produk" }, { href: "/foto", label: "Foto wajah" }]} />
+      ) : (
+        <NextStep title="Kenali jenis kulitmu dulu" text="Dua pertanyaan singkat. Hasilnya dipakai untuk memeriksa produk dan menyusun rutinitas." actions={[{ href: "/kuis", label: "Ikuti kuis" }, { href: "/cek", label: "Lewati, cek produk" }]} />
+      )}
     </main>
   );
 }

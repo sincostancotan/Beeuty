@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
 import { photoQuality } from "@/lib/face";
@@ -8,6 +7,8 @@ import { cropFace, detectFace } from "@/lib/landmarks";
 import type { Region } from "@/lib/landmarks";
 import { REGIONS, type SkinMetrics, skinMetrics } from "@/lib/skin";
 import { loadProfile, loadScans, loadSkinBase, saveProfile, saveScan, saveSkinBase, type Scan } from "@/lib/storage";
+import NextStep from "@/components/NextStep";
+import ProfileBanner from "@/components/ProfileBanner";
 import Trend from "@/components/Trend";
 
 const GRADES = ["ringan", "sedang", "berat", "sangat berat"];
@@ -128,7 +129,8 @@ export default function Foto() {
   const few = res && res.total <= 3;
   return (
     <main className="page">
-      <h1>Foto <span className="serif">wajah</span></h1>
+      <h1>Foto <span className="em">wajah</span></h1>
+      <ProfileBanner />
       <p className="muted">Menghitung jerawat per area wajah dan membaca kilap serta kemerahan kulit. Semua diproses di perangkatmu: foto tidak diunggah dan tidak disimpan.</p>
 
       <section className="card">
@@ -236,9 +238,8 @@ export default function Foto() {
           </section>
           <div className="btn-row">
             <button className="btn btn-primary" onClick={save} disabled={saved}>{saved ? "Tersimpan di profil" : "Simpan ke profil"}</button>
-            <Link href="/pemula" className="btn">Susun rutinitas</Link>
-            <Link href="/cek" className="btn">Cek produk</Link>
           </div>
+          <NextStep title="Pakai hasil ini" text="Susun rutinitas yang cocok dengan kondisi kulitmu hari ini, atau cek produk yang sedang kamu pertimbangkan." actions={[{ href: "/pemula", label: "Susun rutinitas" }, { href: "/cek", label: "Cek produk" }]} />
         </>
       )}
     </main>

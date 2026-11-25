@@ -1,6 +1,6 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
+import NextStep from "@/components/NextStep";
 import { saveSkin, type Skin } from "@/lib/storage";
 
 // Criteria follow Cleveland Clinic, "Understanding Skin Types" (bare-face observation ~30 min after washing).
@@ -34,8 +34,8 @@ export default function Kuis() {
           <p className="muted">
             Ini penilaian mandiri dari pengamatan, bukan diagnosis. Jenis kulit bisa berubah menurut musim dan hormon.
           </p>
-          <Link href="/profil" className="btn btn-primary">Ke profil</Link>
         </div>
+        <NextStep title="Lengkapi alergimu" text="Catat alergi dan kondisi kesehatan di profil supaya setiap produk diperiksa dengan benar. Lalu susun rutinitas pertamamu." actions={[{ href: "/profil", label: "Lengkapi profil" }, { href: "/pemula", label: "Susun rutinitas pemula" }]} />
       </main>
     );
 

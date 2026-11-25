@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { schedule, type Week } from "@/lib/api";
+import NextStep from "@/components/NextStep";
 import UvIcs from "@/components/UvIcs";
 import { loadChecks, loadShelf, saveChecks } from "@/lib/storage";
 
@@ -53,7 +54,10 @@ export default function Jadwal() {
         <h1>Jadwal</h1>
         <div className="card">
           <p>Rak kamu masih kosong. Jadwal dibuat otomatis dari produk di rak.</p>
-          <Link href="/rak" className="btn btn-primary">Isi rak</Link>
+          <div className="btn-row">
+            <Link href="/rak" className="btn btn-primary">Isi rak</Link>
+            <Link href="/pemula" className="btn">Rutinitas pemula</Link>
+          </div>
         </div>
       </main>
     );
@@ -114,6 +118,7 @@ export default function Jadwal() {
             <p className="muted">Hari dan waktu dipilih oleh pencarian backtracking yang memenuhi semua aturan: retinoid maksimal 3 malam dan tidak berurutan, exfoliant tidak di malam retinoid, benzoyl peroxide dan vitamin C pagi. Urutan produk mengikuti urutan rak, sunscreen terakhir.{week.solver === "fallback" && " Tidak ada susunan yang bebas konflik untuk rakmu, jadi tata letak standar dipakai dan konfliknya tercantum di atas."}</p>
           </section>
           <UvIcs week={week} />
+          <NextStep title="Tambah produk baru?" text="Cek dulu apakah cocok dengan kulit dan rakmu sebelum membeli. Foto wajah berkala membantumu memantau hasilnya." actions={[{ href: "/cek", label: "Cek produk baru" }, { href: "/foto", label: "Pantau lewat foto" }]} />
         </>
       )}
     </main>
