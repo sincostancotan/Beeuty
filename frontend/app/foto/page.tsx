@@ -19,6 +19,8 @@ type Result = {
   metrics: SkinMetrics;
   base: ReturnType<typeof loadSkinBase>;
   issues: string[];
+  oilOk: boolean; // shine can be read as skin oil (no sweat, products or fresh wash)
+  oilWhy: string;
 };
 
 /** Decode the photo and shrink it so landmark detection stays fast on phones. */
@@ -51,6 +53,10 @@ const delta = (v: number, base: number | undefined, unit: number) =>
 export default function Foto() {
   const [consent, setConsent] = useState(false);
   const [redFlag, setRedFlag] = useState<boolean | null>(null);
+  // Context that confounds a shine reading: sweat/outdoor heat, products on the face, and a face washed too recently (skin is oiliest to read 30+ min after washing).
+  const [outdoor, setOutdoor] = useState<boolean | null>(null);
+  const [product, setProduct] = useState<boolean | null>(null);
+  const [washed, setWashed] = useState<boolean | null>(null);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<Result | null>(null);
@@ -87,7 +93,7 @@ export default function Foto() {
       });
       const metrics = skinMetrics(src, face);
       const base = loadSkinBase();
-      if (!base) saveSkinBase({ tzoneShine: metrics.tzoneShine, cheekShine: metrics.cheekShine, cheekRedness: metrics.cheekRedness });
+      if (!base && reliable) saveSkinBase({ tzoneShine: metrics.tzoneShine, cheekShine: metrics.cheekShine, cheekRedness: metrics.cheekRedness });
       setRes({
         overlay: overlay(crop, inside.map((l) => ({ ...l }))),
         total: inside.length,
@@ -96,6 +102,8 @@ export default function Foto() {
         metrics,
         base,
         issues,
+        oilOk: reliable,
+        oilWhy: why,
       });
       setStatus("");
     } catch {
@@ -109,12 +117,14 @@ export default function Foto() {
     const p = loadProfile();
     // acne_level: null = no lesions found; otherwise the Hayashi grade 0..3 (0 = mild)
     saveProfile({ ...p, acne_level: res.total === 0 ? null : res.grade, red_flag: redFlag === true ? true : p.red_flag });
-    saveScan({ date: new Date().toISOString().slice(0, 10), total: res.total, level: res.total === 0 ? null : res.grade, tzoneShine: res.metrics.tzoneShine, cheekShine: res.metrics.cheekShine, cheekRedness: res.metrics.cheekRedness });
+    saveScan({ date: new Date().toISOString().slice(0, 10), total: res.total, level: res.total === 0 ? null : res.grade, oilOk: res.oilOk, tzoneShine: res.metrics.tzoneShine, cheekShine: res.metrics.cheekShine, cheekRedness: res.metrics.cheekRedness });
     setScans(loadScans());
     setSaved(true);
   }
 
-  const ready = consent && redFlag !== null;
+  const ready = consent && redFlag !== null && outdoor !== null && product !== null && washed !== null;
+  const reliable = outdoor === false && product === false && washed === false; // shine can be read as skin oil only when none of these apply
+  const why = [outdoor && "baru dari luar ruangan, berkeringat, atau olahraga", product && "ada makeup, sunscreen, atau skincare di wajah", washed && "baru cuci muka (kurang dari 30 menit)"].filter(Boolean).join("; ");
   const few = res && res.total <= 3;
   return (
     <main className="page">
@@ -134,6 +144,20 @@ export default function Foto() {
             <button className="chip" aria-pressed={redFlag === false} onClick={() => setRedFlag(false)}>Tidak</button>
           </div>
         </div>
+        {([
+          ["Dalam 30 menit terakhir, kamu dari luar ruangan, berkeringat, atau olahraga?", outdoor, setOutdoor],
+          ["Sekarang ada makeup, sunscreen, atau skincare di wajahmu?", product, setProduct],
+          ["Kamu baru cuci muka dalam 30 menit terakhir?", washed, setWashed],
+        ] as const).map(([q, v, set]) => (
+          <div key={q} role="group" aria-label={q}>
+            <p style={{ fontWeight: 500 }}>{q}</p>
+            <div className="chips">
+              <button className="chip" aria-pressed={v === true} onClick={() => set(true)}>Ya</button>
+              <button className="chip" aria-pressed={v === false} onClick={() => set(false)}>Tidak</button>
+            </div>
+          </div>
+        ))}
+        <p className="muted">Tiga pertanyaan terakhir menentukan apakah kilap di foto bisa dibaca sebagai minyak kulit. Jerawat tetap dihitung apa pun jawabanmu.</p>
       </section>
 
       <section className="card">
@@ -148,7 +172,7 @@ export default function Foto() {
         <section className="card">
           <h2>Perkembangan</h2>
           <Trend label="Jumlah jerawat" unit="" points={scans.map((s) => ({ date: s.date, v: s.total }))} />
-          <Trend label="Kilap zona T" unit="%" points={scans.map((s) => ({ date: s.date, v: s.tzoneShine }))} />
+          {scans.filter((s) => s.oilOk !== false).length >= 2 && <Trend label="Kilap zona T (hanya foto dengan kondisi wajar)" unit="%" points={scans.filter((s) => s.oilOk !== false).map((s) => ({ date: s.date, v: s.tzoneShine }))} />}
           <Trend label="Kemerahan pipi" unit="" points={scans.map((s) => ({ date: s.date, v: s.cheekRedness }))} />
           <p className="muted">Bandingkan hanya bila cahaya dan jarak fotonya mirip. Data tersimpan di perangkat ini saja.</p>
         </section>
@@ -194,10 +218,17 @@ export default function Foto() {
                 </tbody>
               </table>
             </div>
-            <p>
-              Kilap zona T (dahi dan hidung) {res.metrics.tzoneShine.toFixed(1)}% vs pipi {res.metrics.cheekShine.toFixed(1)}%:{" "}
-              {res.metrics.tzoneShine > res.metrics.cheekShine * 1.5 + 1 ? "zona T lebih berkilap dari pipi (pola kombinasi/berminyak)." : "tidak ada perbedaan menonjol antara zona T dan pipi."}
-            </p>
+            {res.oilOk ? (
+              <p>
+                Kilap zona T (dahi dan hidung) {res.metrics.tzoneShine.toFixed(1)}% vs pipi {res.metrics.cheekShine.toFixed(1)}%:{" "}
+                {res.metrics.tzoneShine > res.metrics.cheekShine * 1.5 + 1 ? "zona T lebih berkilap dari pipi (pola kombinasi/berminyak)." : "tidak ada perbedaan menonjol antara zona T dan pipi."}
+              </p>
+            ) : (
+              <div className="verdict v-warn" role="status">
+                <p>Kilap di foto ini belum bisa dibaca sebagai minyak kulit karena {res.oilWhy}. Angka di tabel tetap ditampilkan, tetapi tidak dipakai sebagai patokan.</p>
+                <p>Untuk pembacaan minyak yang adil: cuci muka dengan pembersih lembut, tunggu 30 menit di dalam ruangan tanpa produk apa pun, lalu foto ulang.</p>
+              </div>
+            )}
             <p className="muted">
               Dibanding foto pertamamu: kilap zona T {delta(res.metrics.tzoneShine, res.base?.tzoneShine, 1.5)}, kemerahan pipi {delta(res.metrics.cheekRedness, res.base?.cheekRedness, 1.5)}.
               Kilap dan kemerahan adalah perkiraan sederhana dari warna piksel yang belum divalidasi secara klinis. Bandingkan hanya bila cahaya fotonya mirip.

@@ -3,7 +3,7 @@ Validation lives in api.py (pydantic); the browser caller is our own typed front
 import json
 import re
 
-from . import interactions, kb, products, schedule, starter
+from . import interactions, kb, products, schedule, similar, starter
 from .engine import RULES_VERSION, Profile, analyze
 
 
@@ -48,7 +48,12 @@ def schedule_week(body):
     return schedule.build_week(body["shelf"])
 
 
+def alternatives(body):
+    return similar.alternatives(body["ingredients"], Profile(**(body.get("profile") or {})), body.get("k", 5))
+
+
 ROUTES = {
+    "/analyses/alternatives": alternatives,
     "/health": health,
     "/ingredients/parse": parse,
     "/analyses/compatibility": compatibility,

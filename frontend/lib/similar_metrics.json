@@ -1,0 +1,15 @@
+{
+ "n_products": 620,
+ "n_types": 4,
+ "precision_at_5_same_type": {
+  "tfidf_position": 0.513,
+  "tfidf_flat": 0.469,
+  "jaccard": 0.464,
+  "random": 0.253
+ },
+ "type_accuracy_knn": 0.624,
+ "majority_class_share": 0.311,
+ "coverage_ge3_alternatives_fragrance_free": 1.0,
+ "n_coverage_queries": 60,
+ "note": "leave-one-out on the Sephora seed (US market); the 'same type' label comes from the dataset, not from our rules"
+}

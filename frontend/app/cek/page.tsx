@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { compatibility, parseIngredients, type Compat, type ParseResult } from "@/lib/api";
+import { alternatives, compatibility, parseIngredients, type Alternatives, type Compat, type ParseResult } from "@/lib/api";
 import LabelScanner from "@/components/LabelScanner";
 import { IRRITATION_TAGS, loadCheckin, loadProfile, saveCheckin } from "@/lib/storage";
 
@@ -19,6 +19,8 @@ export default function Cek() {
   const [res, setRes] = useState<Compat | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [alt, setAlt] = useState<Alternatives | null>(null);
+  const [altBusy, setAltBusy] = useState(false);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only readable after mount
   useEffect(() => setTags(loadCheckin()), []);
@@ -33,6 +35,7 @@ export default function Cek() {
     setBusy(true);
     setErr("");
     setRes(null);
+    setAlt(null);
     try {
       const pr = await parseIngredients(text);
       setParsed(pr);
@@ -41,6 +44,17 @@ export default function Cek() {
       setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi.");
     }
     setBusy(false);
+  }
+
+  async function findAlt() {
+    if (!parsed) return;
+    setAltBusy(true);
+    try {
+      setAlt(await alternatives(parsed.items.map((i) => i.raw), { ...loadProfile(), irritated: tags.length > 0 }));
+    } catch {
+      setErr("Gagal mencari alternatif. Muat ulang halaman dan coba lagi.");
+    }
+    setAltBusy(false);
   }
 
   return (
@@ -99,6 +113,24 @@ export default function Cek() {
             <section className="card">
               <h2>Catatan</h2>
               <ul className="list muted">{res.info.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            </section>
+          )}
+          {(res.verdict === "Hindari" || res.verdict === "Kurang disarankan saat ini") && (
+            <section className="card">
+              <h2>Alternatif yang mirip</h2>
+              {!alt && <button className="btn" disabled={altBusy} onClick={findAlt}>{altBusy ? "Mencari..." : "Cari produk mirip yang lolos aturan"}</button>}
+              {alt && alt.items.length === 0 && <p className="muted">{alt.note ?? "Tidak ada produk mirip yang lolos aturan di basis data contoh."}</p>}
+              {alt && alt.items.length > 0 && (
+                <ul className="list">
+                  {alt.items.map((a, i) => (
+                    <li key={i}>
+                      <b>{a.brand} {a.name}</b> ({a.verdict}, skor {a.score}, kemiripan {Math.round(a.similarity * 100)}%, USD {a.price_usd})
+                      {a.shared.length > 0 && <span className="muted"> Bahan sama: {a.shared.join(", ")}.</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="muted">Kemiripan dihitung dari daftar bahan (TF-IDF dengan bobot urutan INCI), lalu setiap kandidat diperiksa mesin aturan yang sama. Basis data contoh: 620 produk Sephora (pasar AS), bukan produk Indonesia. Bukan rekomendasi medis.</p>
             </section>
           )}
           {parsed && (

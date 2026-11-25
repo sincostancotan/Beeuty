@@ -89,3 +89,14 @@ def compatibility(body: CompatIn):
 @app.post("/analyses/conflict")
 def conflict(body: ConflictIn):
     return services.conflict(body.model_dump())
+
+
+class AlternativesIn(BaseModel):
+    ingredients: List[str] = Field(..., min_length=1, max_length=200)
+    profile: ProfileIn = ProfileIn()
+    k: int = Field(5, ge=1, le=10)
+
+
+@app.post("/analyses/alternatives")
+def alternatives(body: AlternativesIn):
+    return services.alternatives(body.model_dump())

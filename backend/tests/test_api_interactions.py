@@ -48,3 +48,14 @@ def test_api_endpoints():
 
 def test_api_rejects_bad_pregnancy_value():
     assert c.post("/analyses/compatibility", json={"ingredients": ["Water"], "profile": {"pregnancy": "maybe"}}).status_code == 422
+
+
+def test_alternatives_never_return_avoided_products():
+    from skinmatch import products
+
+    if not products.available():
+        return
+    r = c.post("/analyses/alternatives", json={"ingredients": ["Water", "Glycerin", "Parfum", "Linalool"], "profile": {"allergies": ["fragrance"]}}).json()
+    assert r["type"] and len(r["items"]) >= 1
+    for it in r["items"]:
+        assert it["verdict"] not in ("Hindari", "Tidak ada verdict") and "parfum" not in " ".join(it["ingredients"]).lower()

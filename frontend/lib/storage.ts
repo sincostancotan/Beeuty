@@ -49,7 +49,7 @@ export const loadShelf = () => read<Product[]>("sm.shelf", []);
 export const saveShelf = (s: Product[]) => write("sm.shelf", s);
 
 // Face scan history (newest last, max 60): lesion count, Hayashi grade (null = none found) and shine/redness readings, for the progress chart.
-export type Scan = { date: string; total: number; level: number | null; tzoneShine: number; cheekShine: number; cheekRedness: number };
+export type Scan = { date: string; total: number; level: number | null; oilOk?: boolean; tzoneShine: number; cheekShine: number; cheekRedness: number };
 export const loadScans = () => read<Scan[]>("sm.scans", []);
 export const saveScan = (s: Scan) => write("sm.scans", [...loadScans().filter((x) => x.date !== s.date), s].slice(-60)); // one entry per day
 

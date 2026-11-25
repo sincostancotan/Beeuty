@@ -66,3 +66,7 @@ export type Week = {
   solver?: "csp" | "fallback";
 };
 export const schedule = (shelf: Product[]) => post<Week>("/schedule", { shelf });
+
+export type Alternative = { brand: string; name: string; price_usd: number; similarity: number; verdict: string; score: number | null; shared: string[]; ingredients: string[] };
+export type Alternatives = { type: string | null; avoided?: string[]; items: Alternative[]; note?: string };
+export const alternatives = (ingredients: string[], profile: Profile, k = 5) => post<Alternatives>("/analyses/alternatives", { ingredients, profile, k });

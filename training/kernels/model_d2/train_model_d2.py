@@ -22,7 +22,7 @@ import torch
 from PIL import Image, ImageDraw
 
 SMOKE = bool(os.environ.get("SMOKE"))  # local CPU dry run on a handful of images to catch bugs before spending GPU time
-SEED, LONG, EPOCHS, BS = 42, (512 if SMOKE else 1280), (2 if SMOKE else 22), 4
+SEED, LONG, EPOCHS, BS = 42, (512 if SMOKE else 1280), (2 if SMOKE else 18), 4
 OUT = "smoke_out" if SMOKE else "/kaggle/working"
 os.makedirs(OUT, exist_ok=True)
 t0 = time.time()
@@ -138,10 +138,9 @@ dev = "cuda" if torch.cuda.is_available() else "cpu"
 model = build_detector(LONG)
 model.to(dev)
 params = [p for p in model.parameters() if p.requires_grad]
-opt = torch.optim.SGD(params, lr=0.01, momentum=0.9, weight_decay=5e-4)
+opt = torch.optim.SGD(params, lr=0.005, momentum=0.9, weight_decay=5e-4)
 total = EPOCHS * len(dl)
-sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 200) * 0.5 * (1 + np.cos(np.pi * s / total)))
-scaler = torch.amp.GradScaler(enabled=dev == "cuda")
+sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / 500) * 0.5 * (1 + np.cos(np.pi * s / total)))
 
 
 @torch.no_grad()
@@ -192,12 +191,15 @@ for ep in range(EPOCHS):
     for imgs, tg in dl:
         imgs = [i.to(dev) for i in imgs]
         tg = [{k: v.to(dev) for k, v in t.items()} for t in tg]
-        with torch.autocast(dev, enabled=dev == "cuda"):
-            loss = sum(model(imgs, tg).values())
+        loss = sum(model(imgs, tg).values())  # fp32: v2 run 1 diverged to NaN from epoch 0 with AMP at lr 0.01
+        if not torch.isfinite(loss):
+            log("non-finite loss, batch skipped")
+            opt.zero_grad()
+            continue
         opt.zero_grad()
-        scaler.scale(loss).backward()
-        scaler.step(opt)
-        scaler.update()
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 10.0)
+        opt.step()
         sched.step()
         tot += float(loss)
     if ep % 2 == 1 or ep >= EPOCHS - 3:
