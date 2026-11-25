@@ -1,0 +1,91 @@
+{
+ "arch": "v2",
+ "n_val": 60,
+ "n_test": 150,
+ "variants": {
+  "base": {
+   "score_thr": 0.5499999999999999,
+   "count_thr": [
+    4.5,
+    18.5,
+    27.5
+   ],
+   "val_macro_f1": 0.6904461279461279,
+   "test_acc": 0.7,
+   "test_macro_f1": 0.6298851891335868,
+   "f1_ci95": [
+    0.5470144915920724,
+    0.7106126844969144
+   ],
+   "test_count_mae": 6.72,
+   "test_count_corr": 0.8238915565665266,
+   "test_recall@0.5": 0.34165154264972775,
+   "test_precision@0.5": 0.4398364485981308,
+   "gate_moderate_plus_acc": 0.86,
+   "gate_moderate_plus_recall": 0.9693877551020408
+  },
+  "flip": {
+   "score_thr": 0.5999999999999999,
+   "count_thr": [
+    4.5,
+    17.5,
+    24.5
+   ],
+   "val_macro_f1": 0.7001199415936588,
+   "test_acc": 0.7,
+   "test_macro_f1": 0.6087265675500969,
+   "f1_ci95": [
+    0.5105873455090282,
+    0.699788243553064
+   ],
+   "test_count_mae": 7.133333333333334,
+   "test_count_corr": 0.7836762593852101,
+   "test_recall@0.5": 0.3253176043557169,
+   "test_precision@0.5": 0.4382640586797066,
+   "gate_moderate_plus_acc": 0.8733333333333333,
+   "gate_moderate_plus_recall": 0.9693877551020408
+  },
+  "tiles": {
+   "score_thr": 0.7999999999999998,
+   "count_thr": [
+    7.5,
+    19.5,
+    33.5
+   ],
+   "val_macro_f1": 0.5744537815126051,
+   "test_acc": 0.6266666666666667,
+   "test_macro_f1": 0.5101540616246499,
+   "f1_ci95": [
+    0.42552585238755253,
+    0.591354558806691
+   ],
+   "test_count_mae": 9.8,
+   "test_count_corr": 0.3418054185693168,
+   "test_recall@0.5": 0.19373865698729584,
+   "test_precision@0.5": 0.2587878787878788,
+   "gate_moderate_plus_acc": 0.78,
+   "gate_moderate_plus_recall": 0.826530612244898
+  },
+  "flip+tiles": {
+   "score_thr": 0.7999999999999998,
+   "count_thr": [
+    7.5,
+    22.5,
+    34.5
+   ],
+   "val_macro_f1": 0.6042307692307692,
+   "test_acc": 0.6333333333333333,
+   "test_macro_f1": 0.5158519641278262,
+   "f1_ci95": [
+    0.43450258927812063,
+    0.597074355455637
+   ],
+   "test_count_mae": 10.14,
+   "test_count_corr": 0.33640934402271,
+   "test_recall@0.5": 0.20871143375680581,
+   "test_precision@0.5": 0.26270702455739575,
+   "gate_moderate_plus_acc": 0.7866666666666666,
+   "gate_moderate_plus_recall": 0.8367346938775511
+  }
+ }
+}
