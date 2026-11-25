@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { schedule, type Week } from "@/lib/api";
+import UvIcs from "@/components/UvIcs";
 import { loadChecks, loadShelf, saveChecks } from "@/lib/storage";
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -110,8 +111,9 @@ export default function Jadwal() {
                 </tbody>
               </table>
             </div>
-            <p className="muted">Retinoid malam Senin/Rabu/Jumat, exfoliant malam terpisah, benzoyl peroxide dan vitamin C pagi. Urutan produk mengikuti urutan rak, sunscreen terakhir.</p>
+            <p className="muted">Hari dan waktu dipilih oleh pencarian backtracking yang memenuhi semua aturan: retinoid maksimal 3 malam dan tidak berurutan, exfoliant tidak di malam retinoid, benzoyl peroxide dan vitamin C pagi. Urutan produk mengikuti urutan rak, sunscreen terakhir.{week.solver === "fallback" && " Tidak ada susunan yang bebas konflik untuk rakmu, jadi tata letak standar dipakai dan konfliknya tercantum di atas."}</p>
           </section>
+          <UvIcs week={week} />
         </>
       )}
     </main>

@@ -16,17 +16,28 @@ _SUFFIX = re.compile(r"\s*(,|\bdan\b)\s*(dengan pengecualian|bila digunakan|kecu
 
 def norm(s: str) -> str:
     s = re.sub(r"\s+", " ", str(s).lower().replace("\xa0", " "))
-    return re.sub(r"\(\s*\d+\s*\)|\(\*\d\)", "", s).strip(" .,;:*")
+    s = re.sub(r"\(\s*\d+\s*\)|\(\*\d\)", "", s)
+    s = re.sub(r"(?<=\w)[.\s]*\*.*$", "", s)  # footnote tail: "Linalool. *Plant Origin." -> "linalool"
+    return s.strip(" .,;:*")
+
+
+# Entries banned only in a context that skincare is not in (hair/eyebrow dye) or unless a condition holds (e.g. petrolatum with a known refining history).
+_CONDITIONAL = re.compile(r"kecuali bila|pewarna (rambut|alis|bulu mata)", re.I)
+_ALIAS_GROUP = re.compile(r"\s\(([^()]*)\)(?=\s|,|$)")  # ' (alias)' with a space; 'Tris(2-chloroethyl)' is nomenclature, not an alias
 
 
 def _aliases(name: str):
-    """'Tretinoin (retinoic acid dan garamnya)' -> {'tretinoin', 'retinoic acid'}."""
+    """'Tretinoin (retinoic acid dan garamnya)' -> {'tretinoin', 'retinoic acid'}.
+    Chemical names are never cut into pieces: 'X-yl]urea' must not yield the alias 'urea'."""
+    if _CONDITIONAL.search(name):
+        return set()
     out = set()
-    for part in re.split(r"[;()]", name):
-        part = norm(_SUFFIX.sub("", part))
-        part = re.sub(r"\s+dan (garam|senyawa)\w*$", "", part)
-        if len(part) > 2:
-            out.add(part)
+    for part in name.split(";"):
+        for piece in [_ALIAS_GROUP.sub("", part), *_ALIAS_GROUP.findall(part)]:
+            piece = norm(_SUFFIX.sub("", piece))
+            piece = re.sub(r"\s+dan (garam|senyawa)\w*$", "", piece)
+            if len(piece) > 2:
+                out.add(piece)
     return out
 
 
@@ -76,6 +87,14 @@ def vocabulary():
     return sorted(v)
 
 
+BANNED_FUZZY, BANNED_FUZZY_MIN_LEN = 90, 9
+
+
+@lru_cache(maxsize=1)
+def _banned_long():
+    return sorted(a for a in banned() if len(a) >= BANNED_FUZZY_MIN_LEN)
+
+
 @lru_cache(maxsize=1)
 def _vocab_set():
     return frozenset(vocabulary())
@@ -94,13 +113,14 @@ def _indel_ratio(a, b):
     return 100.0 * 2 * prev[-1] / (len(a) + len(b))
 
 
-def _best_fuzzy(n):
-    """Best vocabulary match with score >= FUZZY_MIN, first one wins ties (like rapidfuzz.process.extractOne)."""
+def _best_fuzzy(n, pool=None, cutoff=FUZZY_MIN):
+    """Best match in pool (default: the vocabulary) with score >= cutoff, first one wins ties (like rapidfuzz.process.extractOne)."""
+    pool = vocabulary() if pool is None else pool
     if process is not None:
-        hit = process.extractOne(n, vocabulary(), scorer=fuzz.ratio, score_cutoff=FUZZY_MIN)
+        hit = process.extractOne(n, pool, scorer=fuzz.ratio, score_cutoff=cutoff)
         return hit[0] if hit else None
-    best, best_s = None, FUZZY_MIN - 1e-9
-    for c in vocabulary():
+    best, best_s = None, cutoff - 1e-9
+    for c in pool:
         la, lb = len(n), len(c)
         if min(la, lb) * 2 * 100 < FUZZY_MIN * (la + lb):  # LCS <= min length: cheap length filter
             continue
@@ -145,5 +165,11 @@ def _normalise(raw: str):
         return n, "exact"
     if n in _vocab_set():
         return n, "exact" if n == norm(raw) else "alias"
+    # A typo of a banned name must still stop the product (OCR drops letters). The ban list wins only when it is at least as close as
+    # the best vocabulary name, so a typo of a legitimate lookalike (benzophenone-3) is not read as a banned substance.
     hit = _best_fuzzy(n)
+    if len(n) >= BANNED_FUZZY_MIN_LEN:
+        ban_hit = _best_fuzzy(n, _banned_long(), BANNED_FUZZY)
+        if ban_hit and (not hit or _indel_ratio(n, ban_hit) >= _indel_ratio(n, hit)):
+            return ban_hit, "fuzzy"
     return (hit, "fuzzy") if hit else (n, "unknown")

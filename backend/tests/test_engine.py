@@ -92,3 +92,17 @@ def test_parenthesised_inci_synonym_is_normalised_and_hits_fragrance_allergy():
 def test_fragrance_label_variants_all_count_as_fragrance():
     for name in ["Fragrance/Parfum", "Natural Fragrance", "Parfum of Vanilla"]:
         assert analyze(["Water", name], Profile(allergies=["fragrance"]))["verdict"] == "Hindari", name
+
+
+def test_common_ingredients_are_not_banned_by_name_fragments():
+    # Regression: 'urea', 'petrolatum', 'benzoic acid' were treated as banned because long banned names were cut into pieces.
+    for n in ("Urea", "Petrolatum", "Benzoic Acid", "Ethanol", "Coumarin"):
+        assert analyze(SAFE + [n], Profile())["verdict"] != "Hindari", n
+
+
+def test_typo_of_banned_name_still_stops_the_product():
+    assert analyze(SAFE + ["Diazomethne"], Profile())["verdict"] == "Hindari"
+
+
+def test_footnote_tail_does_not_hide_an_allergen():
+    assert analyze(SAFE + ["Linalool. *Plant Origin."], Profile(allergies=["linalool"]))["verdict"] == "Hindari"

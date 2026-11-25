@@ -13,6 +13,7 @@ const CLASS: Record<string, string> = {
 
 export default function Cek() {
   const [text, setText] = useState("");
+  const [bpom, setBpom] = useState<string | null>(null);
   const [tags, setTags] = useState<string[]>([]);
   const [parsed, setParsed] = useState<ParseResult | null>(null);
   const [res, setRes] = useState<Compat | null>(null);
@@ -68,7 +69,13 @@ export default function Cek() {
             placeholder="Aqua, Glycerin, Niacinamide, Parfum"
           />
         </label>
-        <LabelScanner onText={setText} />
+        <LabelScanner onText={setText} onBpom={setBpom} />
+        {bpom && (
+          <p className="muted">
+            Nomor notifikasi BPOM terbaca: <strong>{bpom}</strong>. Cek keasliannya di{" "}
+            <a href="https://cekbpom.pom.go.id/" target="_blank" rel="noreferrer">cekbpom.pom.go.id</a> (salin nomor ini). Aplikasi tidak memeriksanya otomatis.
+          </p>
+        )}
         <button className="btn btn-primary" disabled={!text.trim() || busy} onClick={run}>
           {busy ? "Menghitung..." : "Analisis"}
         </button>
@@ -95,7 +102,7 @@ export default function Cek() {
             </section>
           )}
           {parsed && (
-            <details className="card">
+            <details className="card" open={parsed.unknown > 0}>
               <summary style={{ cursor: "pointer", fontWeight: 600 }}>
                 Bahan terbaca ({parsed.items.length}, tidak dikenal {parsed.unknown})
               </summary>
@@ -106,7 +113,7 @@ export default function Cek() {
                       <tr key={k}>
                         <td>{i.raw}</td>
                         <td>{i.inci}</td>
-                        <td className="muted">{i.match}</td>
+                        <td className="muted">{i.match === "unknown" ? "tidak dikenal: periksa ejaan" : i.match}</td>
                       </tr>
                     ))}
                   </tbody>

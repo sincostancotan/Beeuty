@@ -92,3 +92,24 @@ def test_examples_respect_allergy_and_never_contain_strong_actives():
 def test_mild_acne_keeps_treatment_but_moderate_blocks_it():
     assert any(s["type"] == "treatment" for s in starter("oily", ["breakout"], acne_level=0)["steps"]["PM"])
     assert all(s["type"] != "treatment" for s in starter("oily", ["breakout"], acne_level=1)["steps"]["PM"])
+
+
+def test_csp_moves_exfoliant_off_retinoid_night_when_preferred_day_clashes():
+    # Retinol on Mon/Wed/Fri plus an AHA: AHA must land on a non-retinoid night and the solver must report csp.
+    w = build_week([RET, AHA, SUN])
+    assert w["solver"] == "csp" and not w["warnings"]
+
+
+def test_csp_solution_has_no_clash_in_any_cell():
+    w = build_week([RET, AHA, BP, SUN, CLN])
+    assert w["solver"] == "csp" and not [x for x in w["warnings"] if x["day"] is not None]
+
+
+def test_csp_falls_back_and_warns_when_no_layout_exists():
+    w = build_week([RET, {**RET, "name": "Retinal 2"}])
+    assert w["solver"] == "fallback" and any("retinoid" in x["problem"] for x in w["warnings"])
+
+
+def test_csp_two_different_exfoliants_have_no_warning():
+    w = build_week([AHA, {**AHA, "name": "BHA", "ingredients": ["Water", "Salicylic Acid"]}, SUN])
+    assert w["solver"] == "csp" and not w["warnings"]

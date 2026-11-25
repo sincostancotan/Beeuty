@@ -13,6 +13,7 @@ const FULL = [
   ["/pemula", "Pemula"],
   ["/rak", "Rak"],
   ["/jadwal", "Jadwal"],
+  ["/model", "Model"],
 ] as const;
 const TABS = [
   ["/foto", "Foto"],

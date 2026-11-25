@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
 import { photoQuality } from "@/lib/face";
 import { DET_METRICS, type Lesion, detectLesions, gradeFromCount } from "@/lib/lesions";
 import { cropFace, detectFace } from "@/lib/landmarks";
 import type { Region } from "@/lib/landmarks";
 import { REGIONS, type SkinMetrics, skinMetrics } from "@/lib/skin";
-import { loadProfile, loadSkinBase, saveProfile, saveScan, saveSkinBase } from "@/lib/storage";
+import { loadProfile, loadScans, loadSkinBase, saveProfile, saveScan, saveSkinBase, type Scan } from "@/lib/storage";
+import Trend from "@/components/Trend";
 
 const GRADES = ["ringan", "sedang", "berat", "sangat berat"];
 type Result = {
@@ -54,6 +55,9 @@ export default function Foto() {
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<Result | null>(null);
   const [saved, setSaved] = useState(false);
+  const [scans, setScans] = useState<Scan[]>([]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only exists after mount
+  useEffect(() => setScans(loadScans()), []);
 
   async function analyse(file: Blob) {
     setBusy(true);
@@ -105,7 +109,8 @@ export default function Foto() {
     const p = loadProfile();
     // acne_level: null = no lesions found; otherwise the Hayashi grade 0..3 (0 = mild)
     saveProfile({ ...p, acne_level: res.total === 0 ? null : res.grade, red_flag: redFlag === true ? true : p.red_flag });
-    saveScan({ date: new Date().toISOString().slice(0, 10), level: res.total === 0 ? null : res.grade, confidence: null, shine: res.metrics.tzoneShine });
+    saveScan({ date: new Date().toISOString().slice(0, 10), total: res.total, level: res.total === 0 ? null : res.grade, tzoneShine: res.metrics.tzoneShine, cheekShine: res.metrics.cheekShine, cheekRedness: res.metrics.cheekRedness });
+    setScans(loadScans());
     setSaved(true);
   }
 
@@ -139,6 +144,15 @@ export default function Foto() {
         {status && <p className="muted" role="status">{status}</p>}
       </section>
 
+      {scans.length >= 2 && (
+        <section className="card">
+          <h2>Perkembangan</h2>
+          <Trend label="Jumlah jerawat" unit="" points={scans.map((s) => ({ date: s.date, v: s.total }))} />
+          <Trend label="Kilap zona T" unit="%" points={scans.map((s) => ({ date: s.date, v: s.tzoneShine }))} />
+          <Trend label="Kemerahan pipi" unit="" points={scans.map((s) => ({ date: s.date, v: s.cheekRedness }))} />
+          <p className="muted">Bandingkan hanya bila cahaya dan jarak fotonya mirip. Data tersimpan di perangkat ini saja.</p>
+        </section>
+      )}
       {res && (
         <>
           {res.issues.length > 0 && (
@@ -166,7 +180,7 @@ export default function Foto() {
             {res.grade >= 1 && !few && <p>Jerawat tingkat sedang atau lebih: sebaiknya temui dokter spesialis kulit. Rutinitas pemula tidak akan menyertakan treatment.</p>}
             <p className="muted">
               Pada data uji ACNE04 ({DET_METRICS.n.test} foto klinis), tingkat yang diturunkan dari hitungan ini tepat {Math.round(DET_METRICS.test_acc * 100)}% dan
-              meleset paling jauh satu tingkat pada {Math.round(DET_METRICS.test_within_one_grade * 100)}% foto. Detektor menemukan sekitar {Math.round(DET_METRICS["test_recall@0.5"] * 100)}% jerawat
+              meleset paling jauh satu tingkat pada {(DET_METRICS.test_within_one_grade * 100).toFixed(1)}% foto. Detektor menemukan sekitar {Math.round(DET_METRICS["test_recall@0.5"] * 100)}% jerawat
               yang ditandai dokter, jadi jumlah sebenarnya bisa lebih banyak. Foto selfie bisa menurunkan akurasi. Bukan diagnosis medis.
             </p>
           </section>

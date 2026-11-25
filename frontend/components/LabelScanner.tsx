@@ -1,22 +1,43 @@
 "use client";
 import { useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
-import { extractIngredients } from "@/lib/ocr";
+import { cleanTokens, extractBpom, extractIngredients, legibility } from "@/lib/ocr";
 
-async function prepare(file: Blob, maxSide = 1800): Promise<HTMLCanvasElement> {
+/** Scale so the long side is at least 1600 px (small label text), then return a grayscale canvas; `binarise` applies an Otsu threshold. */
+async function prepare(file: Blob, binarise: boolean): Promise<HTMLCanvasElement> {
   const bmp = await createImageBitmap(file);
-  const k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const k = Math.min(2.5, Math.max(1600 / Math.max(bmp.width, bmp.height), Math.min(1, 2400 / Math.max(bmp.width, bmp.height))));
   const c = document.createElement("canvas");
   c.width = Math.round(bmp.width * k);
   c.height = Math.round(bmp.height * k);
-  const ctx = c.getContext("2d")!;
-  ctx.filter = "grayscale(1) contrast(1.4)"; // helps small label text
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.filter = "grayscale(1) contrast(1.4)";
   ctx.drawImage(bmp, 0, 0, c.width, c.height);
+  if (binarise) {
+    const img = ctx.getImageData(0, 0, c.width, c.height);
+    const hist = new Array(256).fill(0);
+    for (let i = 0; i < img.data.length; i += 4) hist[img.data[i]]++;
+    const total = c.width * c.height;
+    let sum = 0;
+    for (let t = 0; t < 256; t++) sum += t * hist[t];
+    let wB = 0, sumB = 0, best = 0, thr = 128;
+    for (let t = 0; t < 256; t++) {
+      wB += hist[t];
+      if (!wB) continue;
+      const wF = total - wB;
+      if (!wF) break;
+      sumB += t * hist[t];
+      const v = wB * wF * (sumB / wB - (sum - sumB) / wF) ** 2; // between-class variance (Otsu 1979)
+      if (v > best) { best = v; thr = t; }
+    }
+    for (let i = 0; i < img.data.length; i += 4) img.data[i] = img.data[i + 1] = img.data[i + 2] = img.data[i] > thr ? 255 : 0;
+    ctx.putImageData(img, 0, 0);
+  }
   return c;
 }
 
 /** Photo of a product label -> ingredient text, via Tesseract.js running in the browser (the photo is never uploaded). */
-export default function LabelScanner({ onText }: { onText: (text: string) => void }) {
+export default function LabelScanner({ onText, onBpom }: { onText: (text: string) => void; onBpom?: (no: string | null) => void }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -24,14 +45,21 @@ export default function LabelScanner({ onText }: { onText: (text: string) => voi
     setBusy(true);
     setStatus("Menyiapkan pembaca teks...");
     try {
-      const canvas = await prepare(file);
       const { createWorker } = await import("tesseract.js");
       const worker = await createWorker("eng", 1, {
         logger: (m) => m.status === "recognizing text" && setStatus(`Membaca label... ${Math.round(m.progress * 100)}%`),
       });
-      const { data } = await worker.recognize(canvas);
+      // Pass 1: grayscale + contrast. Pass 2 (Otsu black/white) only when pass 1 looks garbled; keep the more legible one.
+      const first = (await worker.recognize(await prepare(file, false))).data.text;
+      let raw = first;
+      if (legibility(cleanTokens(extractIngredients(first))) < 12) {
+        setStatus("Mencoba pembacaan kedua dengan kontras tinggi...");
+        const second = (await worker.recognize(await prepare(file, true))).data.text;
+        if (legibility(cleanTokens(extractIngredients(second))) > legibility(cleanTokens(extractIngredients(first)))) raw = second;
+      }
       await worker.terminate();
-      const text = extractIngredients(data.text);
+      onBpom?.(extractBpom(first) ?? extractBpom(raw));
+      const text = cleanTokens(extractIngredients(raw)).join(", ");
       if (text.length < 10) {
         setStatus("Teks bahan tidak terbaca. Coba foto lebih dekat, terang, dan tegak lurus, atau ketik manual.");
       } else {

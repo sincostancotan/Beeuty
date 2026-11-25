@@ -63,5 +63,6 @@ export type Slot = { name: string; classes: string[]; sunscreen: boolean };
 export type Week = {
   days: { day: string; AM: Slot[]; PM: Slot[] }[];
   warnings: { day: string | null; slot: string; products: string[]; problem: string; status: string; source: string }[];
+  solver?: "csp" | "fallback";
 };
 export const schedule = (shelf: Product[]) => post<Week>("/schedule", { shelf });

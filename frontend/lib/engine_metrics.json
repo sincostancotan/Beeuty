@@ -1,0 +1,54 @@
+{
+ "n_cases": 73,
+ "accuracy": 0.959,
+ "hindari_precision": 1.0,
+ "hindari_recall": 0.94,
+ "confusion_hindari": {
+  "tp": 47,
+  "fp": 0,
+  "fn": 3,
+  "tn": 19
+ },
+ "per_category": {
+  "banned_exact": "12/12",
+  "banned_typo": "5/8",
+  "allergy_exact": "8/8",
+  "allergy_fragrance": "8/8",
+  "pregnancy_retinoid": "6/6",
+  "pregnancy_unknown": "3/3",
+  "red_flag": "4/4",
+  "derm_treatment": "4/4",
+  "limit_salicylic": "4/4",
+  "limit_aha_total": "4/4",
+  "negative_control": "12/12"
+ },
+ "failures": [
+  {
+   "id": "c016",
+   "category": "banned_typo",
+   "expected": "Hindari",
+   "got": "Cocok",
+   "note": "typo of Arecoline"
+  },
+  {
+   "id": "c017",
+   "category": "banned_typo",
+   "expected": "Hindari",
+   "got": "Cocok",
+   "note": "typo of Antimony"
+  },
+  {
+   "id": "c018",
+   "category": "banned_typo",
+   "expected": "Hindari",
+   "got": "Cocok",
+   "note": "typo of Brucine"
+  }
+ ],
+ "normalisation_typo": {
+  "n": 400,
+  "exact_match_only": 0.037,
+  "with_fuzzy": 0.995,
+  "note": "one-character delete/substitute/swap on random INCI names (8-30 chars) from knowledge/inci_vocab.txt"
+ }
+}

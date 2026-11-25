@@ -48,12 +48,10 @@ export const saveChecks = (c: Record<string, string[]>) => write("sm.checks", c)
 export const loadShelf = () => read<Product[]>("sm.shelf", []);
 export const saveShelf = (s: Product[]) => write("sm.shelf", s);
 
-// Face scan: last result and the user's own first shine reading (baseline for "more shiny than usual").
-export type Scan = { date: string; level: number | null; confidence: number | null; shine: number };
-export const loadScan = () => read<Scan | null>("sm.scan", null);
-export const saveScan = (s: Scan) => write("sm.scan", s);
-export const loadShineBase = () => read<number | null>("sm.shineBase", null);
-export const saveShineBase = (v: number) => write("sm.shineBase", v);
+// Face scan history (newest last, max 60): lesion count, Hayashi grade (null = none found) and shine/redness readings, for the progress chart.
+export type Scan = { date: string; total: number; level: number | null; tzoneShine: number; cheekShine: number; cheekRedness: number };
+export const loadScans = () => read<Scan[]>("sm.scans", []);
+export const saveScan = (s: Scan) => write("sm.scans", [...loadScans().filter((x) => x.date !== s.date), s].slice(-60)); // one entry per day
 
 // Per-region skin baseline from the user's first face scan (shine and redness are compared with it, never read as absolute values).
 export type SkinBase = { tzoneShine: number; cheekShine: number; cheekRedness: number };
