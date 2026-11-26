@@ -2,30 +2,26 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CameraIcon } from "@/components/Icons";
 import ThemeToggle from "@/components/ThemeToggle";
 import { engineReady, onEngineReady, warmup } from "@/lib/engine";
 
 const FULL = [
   ["/", "Beranda"],
-  ["/profil", "Profil"],
-  ["/kuis", "Kuis"],
-  ["/foto", "Foto"],
+  ["/produk", "Katalog"],
   ["/cek", "Cek"],
   ["/pemula", "Pemula"],
   ["/rak", "Rak"],
   ["/jadwal", "Jadwal"],
+  ["/profil", "Profil"],
   ["/model", "Model"],
 ] as const;
 const TABS = [
-  ["/foto", "Foto"],
   ["/cek", "Cek"],
-  ["/pemula", "Pemula"],
   ["/rak", "Rak"],
+  ["/scan", "Scan"],
   ["/jadwal", "Jadwal"],
-] as const;
-const SHORT = [
   ["/profil", "Profil"],
-  ["/kuis", "Kuis"],
 ] as const;
 
 export default function Nav() {
@@ -43,13 +39,17 @@ export default function Nav() {
         <nav className="full" aria-label="Menu utama">
           {FULL.map(([h, l]) => <Link key={h} href={h} className="l" aria-current={cur(h)}>{l}</Link>)}
         </nav>
-        <nav className="short" style={{ display: "flex" }} aria-label="Profil dan kuis">
-          {SHORT.map(([h, l]) => <Link key={h} href={h} className="l" aria-current={cur(h)}>{l}</Link>)}
-        </nav>
+        <Link href="/scan" className="scan-btn" aria-current={cur("/scan")}><CameraIcon size={18} /> Scan</Link>
         <ThemeToggle />
       </header>
       <nav className="tabbar" aria-label="Menu utama (HP)">
-        {TABS.map(([h, l]) => <Link key={h} href={h} aria-current={cur(h)}>{l}</Link>)}
+        {TABS.map(([h, l]) =>
+          h === "/scan" ? (
+            <Link key={h} href={h} className="fab" aria-current={cur(h)} aria-label="Scan dengan kamera"><CameraIcon size={26} /><span>{l}</span></Link>
+          ) : (
+            <Link key={h} href={h} aria-current={cur(h)}>{l}</Link>
+          ),
+        )}
       </nav>
     </>
   );

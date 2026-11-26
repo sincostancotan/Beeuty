@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
+import { CameraIcon } from "@/components/Icons";
 import HeroPhoto from "@/components/HeroPhoto";
 import HeroStory from "@/components/HeroStory";
 import MagneticButton from "@/components/MagneticButton";
@@ -24,7 +25,7 @@ const STEPS = [
 ] as const;
 
 const TILES = [
-  ["/cek", "Produk ini cocok?", "Tempel atau foto bahannya, dapat jawaban beserta alasannya."],
+  ["/scan", "Scan label produk", "Arahkan kamera ke daftar bahan, dapat verdict dan alasannya dalam hitungan detik."],
   ["/rak", "Rakku bentrok?", "Retinol dan vitamin C boleh satu rak? Cek di sini."],
   ["/foto", "Kulitku hari ini", "Foto selfie, hitung jerawat, dan pantau perkembangannya."],
 ] as const;
@@ -57,7 +58,7 @@ export default function Home() {
                 <p className="lead">Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
                 <div className="btn-row">
                   <MagneticButton href="/profil">Mulai dari profil <span aria-hidden>→</span></MagneticButton>
-                  <Link href="/cek" className="btn">Cek produk</Link>
+                  <Link href="/scan" className="btn"><CameraIcon size={18} /> Scan label</Link>
                 </div>
               </div>
             </div>

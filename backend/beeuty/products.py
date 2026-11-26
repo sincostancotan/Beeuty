@@ -52,3 +52,44 @@ def find(step_type, profile: Profile, budget="bebas", k=3, must_contain=None):
         ok.append((-(r["score"] or 0), c["price_usd"], c))
     ok.sort(key=lambda x: x[:2])
     return [{"brand": c["brand"], "name": c["name"], "price_usd": c["price_usd"], "score": -s, "ingredients": c["ingredients"]} for s, _, c in ok[:k]]
+
+
+TYPE_ORDER = ["cleanser", "moisturizer", "sunscreen", "treatment"]
+
+
+@lru_cache(maxsize=1)
+def _bounds():
+    """Price tercile bounds per type and budget, the same relative rule find() uses."""
+    out = {}
+    for t, lst in _all().items():
+        prices = sorted(c["price_usd"] for c in lst)
+        out[t] = {b: (prices[int(lo * (len(prices) - 1))], prices[int(hi * (len(prices) - 1))]) for b, (lo, hi) in BUDGET.items()}
+    return out
+
+
+def search(q="", step_type="all", budget="bebas", profile=None, cursor=0, limit=12, hide_unfit=True):
+    """Browse the seed catalogue (PRD F1 'cari di database', P1). Filters first, then the rule engine runs only on the products shown,
+    walking from `cursor` until `limit` products are collected; 'Hindari' products are skipped when hide_unfit. Returns the next cursor."""
+    profile = profile or Profile()
+    toks = [t for t in q.lower().split() if t]
+    bounds = _bounds()
+    cands = []
+    for t in TYPE_ORDER:
+        if step_type not in ("all", t):
+            continue
+        lo, hi = bounds.get(t, {}).get(budget) or (0, float("inf"))
+        for c in _all().get(t, []):
+            hay = f'{c["brand"]} {c["name"]}'.lower()
+            if lo <= c["price_usd"] <= hi and all(tok in hay for tok in toks):
+                cands.append({**c, "type": t})
+    cands.sort(key=lambda c: (c["brand"].lower(), c["name"].lower()))
+    items, i = [], max(0, int(cursor))
+    while i < len(cands) and len(items) < limit:
+        c = cands[i]
+        i += 1
+        r = analyze(c["ingredients"], profile)
+        if hide_unfit and r["verdict"] == "Hindari":
+            continue
+        items.append({"id": c["id"], "type": c["type"], "brand": c["brand"], "name": c["name"], "price_usd": c["price_usd"], "verdict": r["verdict"], "score": r.get("score"),
+                      "reasons": (r.get("hard_rules") or r.get("reasons") or [])[:2], "unknown_count": r.get("unknown_count", 0), "ingredients": c["ingredients"]})
+    return {"items": items, "next": i, "done": i >= len(cands), "matches": len(cands), "red_flag": profile.red_flag}

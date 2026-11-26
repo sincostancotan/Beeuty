@@ -1,5 +1,8 @@
 // DEMO ONLY: health data lives in this browser's localStorage. Replace with Supabase (RLS) before real users.
 import type { Product, Profile } from "./api";
+import type { Times } from "./calendar";
+import { DEFAULT_TIMES } from "./calendar";
+import { localIso } from "./dates";
 
 export const emptyProfile: Profile = {
   allergies: [],
@@ -34,7 +37,7 @@ export const saveSkin = (s: Skin) => write("sm.skin", s);
 
 // Daily check-in: tags are only valid on the day they were saved.
 export const IRRITATION_TAGS = ["perih", "panas", "gatal", "kemerahan"] as const;
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localIso(new Date());
 export const loadCheckin = (): string[] => {
   const c = read<{ date: string; tags: string[] }>("sm.checkin", { date: "", tags: [] });
   return c.date === today() ? c.tags : [];
@@ -57,3 +60,18 @@ export const saveScan = (s: Scan) => write("sm.scans", [...loadScans().filter((x
 export type SkinBase = { tzoneShine: number; cheekShine: number; cheekRedness: number };
 export const loadSkinBase = () => read<SkinBase | null>("sm.skinBase", null);
 export const saveSkinBase = (v: SkinBase) => write("sm.skinBase", v);
+
+// Times of day for the morning and night routine, used by the calendar and the exported reminders.
+export const loadTimes = (): Times => ({ ...DEFAULT_TIMES, ...read<Partial<Times>>("sm.times", {}) });
+export const saveTimes = (t: Times) => write("sm.times", t);
+
+/** Remove everything Beeuty stored in this browser (profile, quiz, shelf, checklist, scans). The theme choice is kept. */
+export function clearAll() {
+  try {
+    Object.keys(localStorage).filter((k) => k.startsWith("sm.")).forEach((k) => localStorage.removeItem(k));
+  } catch {}
+}
+
+// Set when the user presses Save on the health form, so an empty allergy list still counts as "filled in".
+export const isProfileSaved = () => read<boolean>("sm.profileSaved", false);
+export const markProfileSaved = () => write("sm.profileSaved", true);

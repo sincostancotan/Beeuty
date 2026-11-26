@@ -1,31 +1,11 @@
 "use client";
 import { useState } from "react";
-import type { Week } from "@/lib/api";
 
-const BYDAY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 const uvBand = (v: number) => (v < 3 ? "rendah" : v < 6 ? "sedang" : v < 8 ? "tinggi" : v < 11 ? "sangat tinggi" : "ekstrem"); // WHO UV index categories
 const dayName = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("id-ID", { weekday: "short" });
-const stamp = (d: Date, h: number) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(h).padStart(2, "0")}0000`;
 
-/** Weekly reminders as a calendar file: one repeating event per weekday and slot, listing that day's products. */
-function icsFile(week: Week) {
-  const now = new Date();
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Beeuty//Jadwal//ID", "CALSCALE:GREGORIAN"];
-  week.days.forEach((d, i) => {
-    const start = new Date(now);
-    start.setDate(now.getDate() + ((i + 1 - ((now.getDay() + 6) % 7 + 1) + 7) % 7));
-    (["AM", "PM"] as const).forEach((s) => {
-      if (!d[s].length) return;
-      const text = d[s].map((x) => x.name).join(", ").replace(/[,;\\]/g, (c) => "\\" + c); // iCalendar text escaping
-      lines.push("BEGIN:VEVENT", `UID:beeuty-${i}-${s}@local`, `DTSTAMP:${stamp(now, now.getHours())}`, `DTSTART:${stamp(start, s === "AM" ? 7 : 21)}`,
-        "DURATION:PT15M", `RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[i]}`, `SUMMARY:Skincare ${s === "AM" ? "pagi" : "malam"}`, `DESCRIPTION:${text}`, "END:VEVENT");
-    });
-  });
-  lines.push("END:VCALENDAR");
-  return lines.join("\r\n");
-}
-
-export default function UvIcs({ week }: { week: Week }) {
+/** 7-day UV forecast for the user's rounded location (Open-Meteo), fetched only when the button is pressed. */
+export default function UvIcs() {
   const [uv, setUv] = useState<{ date: string; v: number }[] | null>(null);
   const [msg, setMsg] = useState("");
 
@@ -49,16 +29,9 @@ export default function UvIcs({ week }: { week: Week }) {
     );
   }
 
-  function download() {
-    const url = URL.createObjectURL(new Blob([icsFile(week)], { type: "text/calendar" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: "beeuty-jadwal.ics" });
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
   return (
     <section className="card">
-      <h2>Indeks UV dan pengingat</h2>
+      <h2>Indeks UV 7 hari</h2>
       {uv ? (
         <>
           <div className="table-wrap">
@@ -72,10 +45,7 @@ export default function UvIcs({ week }: { week: Week }) {
       ) : (
         <p className="muted">Ambil perkiraan UV 7 hari untuk lokasimu. Koordinat dibulatkan (sekitar 10 km) dan dikirim ke Open-Meteo hanya saat kamu menekan tombol.</p>
       )}
-      <div className="btn-row">
-        {!uv && <button className="btn" onClick={loadUv}>Lihat indeks UV</button>}
-        <button className="btn" onClick={download}>Unduh pengingat (.ics)</button>
-      </div>
+      {!uv && <div className="btn-row"><button className="btn" onClick={loadUv}>Lihat indeks UV</button></div>}
       {msg && <p className="muted" role="status">{msg}</p>}
     </section>
   );

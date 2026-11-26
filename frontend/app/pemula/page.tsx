@@ -4,7 +4,7 @@ import NextStep from "@/components/NextStep";
 import ProfileBanner from "@/components/ProfileBanner";
 import { useEffect, useState } from "react";
 import { starter, type Example, type Starter, type Step } from "@/lib/api";
-import { loadProfile, loadShelf, loadSkin, saveShelf, type Skin } from "@/lib/storage";
+import { loadProfile, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
 
 const CONCERNS = [
   ["breakout", "Jerawat ringan"],
@@ -32,6 +32,7 @@ function Steps({ title, steps }: { title: string; steps: Step[] }) {
             <b>{s.name}</b> <span className="muted">({s.texture})</span>
             {s.look_for.length > 0 && <div>Cari: {s.look_for.join(", ")}</div>}
             {s.avoid.length > 0 && <div className="muted">Hindari dulu: {s.avoid.join(", ")}</div>}
+            <div style={{ marginTop: "0.25rem" }}><Link href={`/produk?jenis=${s.type}`}>Lihat semua pilihan {s.name.toLowerCase()} di katalog</Link></div>
             {s.examples && s.examples.length > 0 && (
               <div className="muted" style={{ marginTop: "0.25rem" }}>
                 Contoh dari data seed:
@@ -117,6 +118,11 @@ export default function Pemula() {
         <div className="verdict v-bad" role="status">
           <div className="title">Temui dokter kulit</div>
           <p>{res.notes[0]}</p>
+          <p className="muted">Karena itu rutinitas dan contoh produk tidak ditampilkan. Kamu tetap bisa menjelajah katalog sebagai daftar produk saja.</p>
+          <div className="btn-row" style={{ marginTop: "0.5rem" }}>
+            <Link href="/produk" className="btn btn-primary">Lihat katalog produk</Link>
+            <button className="btn" onClick={() => { saveProfile({ ...loadProfile(), red_flag: false }); setRes(null); }}>Kondisi itu sudah tidak ada</button>
+          </div>
         </div>
       )}
       {res?.status === "ok" && (
@@ -134,7 +140,7 @@ export default function Pemula() {
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
           <p className="muted">Contoh produk berasal dari data seed Sephora (AS, harga USD, tanpa data halal) hanya untuk demo, bukan rekomendasi merek. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
-          <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/jadwal", label: "Lihat jadwal" }]} />
+          <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/produk", label: "Jelajahi katalog" }]} />
         </>
       )}
     </main>

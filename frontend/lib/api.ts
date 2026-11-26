@@ -70,3 +70,7 @@ export const schedule = (shelf: Product[]) => post<Week>("/schedule", { shelf })
 export type Alternative = { brand: string; name: string; price_usd: number; similarity: number; verdict: string; score: number | null; shared: string[]; ingredients: string[] };
 export type Alternatives = { type: string | null; avoided?: string[]; items: Alternative[]; note?: string };
 export const alternatives = (ingredients: string[], profile: Profile, k = 5) => post<Alternatives>("/analyses/alternatives", { ingredients, profile, k });
+
+export type CatalogItem = { id: number; type: string; brand: string; name: string; price_usd: number; verdict: string; score: number | null; reasons: string[]; unknown_count: number; ingredients: string[] };
+export type Catalog = { items: CatalogItem[]; next: number; done: boolean; matches: number; red_flag: boolean };
+export const catalog = (body: { q: string; type: string; budget: string; cursor: number; limit?: number; hide_unfit: boolean; profile: Profile }) => post<Catalog>("/products/search", { limit: 12, ...body });

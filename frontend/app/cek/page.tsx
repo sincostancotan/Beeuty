@@ -24,10 +24,27 @@ export default function Cek() {
   const [alt, setAlt] = useState<Alternatives | null>(null);
   const [altBusy, setAltBusy] = useState(false);
   const [prodName, setProdName] = useState("");
+  const [autoCam, setAutoCam] = useState(false);
   const [shelved, setShelved] = useState<string | null>(null);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only readable after mount
   useEffect(() => setTags(loadCheckin()), []);
+
+  /* eslint-disable react-hooks/set-state-in-effect -- URL and sessionStorage are only readable after mount */
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("kamera") === "1") {
+      setAutoCam(true);
+      document.getElementById("scanner")?.scrollIntoView({ block: "center" });
+    }
+    try {
+      const pre = sessionStorage.getItem("beeuty.prefill"); // set by the catalogue's "Cek detail"
+      if (pre) {
+        setText(pre);
+        sessionStorage.removeItem("beeuty.prefill");
+      }
+    } catch {}
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   const toggle = (t: string) => {
     const next = tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t];
@@ -87,7 +104,7 @@ export default function Cek() {
         <p className="muted">Kosongkan bila kulit terasa baik. Pilihan ini berlaku hari ini saja.</p>
       </section>
 
-      <section className="card">
+      <section className="card" id="scanner">
         <label className="field">
           <span>Daftar bahan (INCI)</span>
           <textarea
@@ -97,7 +114,7 @@ export default function Cek() {
             placeholder="Aqua, Glycerin, Niacinamide, Parfum"
           />
         </label>
-        <LabelScanner onText={setText} onBpom={setBpom} />
+        <LabelScanner onText={setText} onBpom={setBpom} autoOpen={autoCam} />
         {bpom && (
           <p className="muted">
             Nomor notifikasi BPOM terbaca: <strong>{bpom}</strong>. Cek keasliannya di{" "}

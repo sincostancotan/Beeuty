@@ -37,7 +37,7 @@ async function prepare(file: Blob, binarise: boolean): Promise<HTMLCanvasElement
 }
 
 /** Photo of a product label -> ingredient text, via Tesseract.js running in the browser (the photo is never uploaded). */
-export default function LabelScanner({ onText, onBpom }: { onText: (text: string) => void; onBpom?: (no: string | null) => void }) {
+export default function LabelScanner({ onText, onBpom, autoOpen }: { onText: (text: string) => void; onBpom?: (no: string | null) => void; autoOpen?: boolean }) {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -74,7 +74,7 @@ export default function LabelScanner({ onText, onBpom }: { onText: (text: string
 
   return (
     <div>
-      <CameraCapture facing="environment" disabled={busy} onCapture={(b) => void run(b)} />
+      <CameraCapture facing="environment" disabled={busy} autoOpen={autoOpen} onCapture={(b) => void run(b)} />
       {busy && <p className="muted">Memproses...</p>}
       {status && <p className="muted" role="status" style={{ marginTop: "0.5rem" }}>{status}</p>}
       <p className="muted" style={{ marginTop: "0.25rem" }}>Foto diproses di perangkatmu dan tidak diunggah.</p>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { HERO_PHOTO } from "@/lib/heroPhoto";
 
-const LINKS = [["/", "Beranda"], ["/profil", "Profil"], ["/kuis", "Kuis"], ["/foto", "Foto"], ["/cek", "Cek"], ["/pemula", "Pemula"], ["/rak", "Rak"], ["/jadwal", "Jadwal"], ["/model", "Model"]] as const;
+const LINKS = [["/", "Beranda"], ["/produk", "Katalog"], ["/scan", "Scan"], ["/cek", "Cek"], ["/pemula", "Pemula"], ["/rak", "Rak"], ["/jadwal", "Jadwal"], ["/profil", "Profil"], ["/model", "Model"]] as const;
 
 /** Same footer on every page: big wordmark in the text colour (dark on light, light on dark) over a tinted panel. */
 export default function Footer() {

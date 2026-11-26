@@ -52,7 +52,13 @@ def alternatives(body):
     return similar.alternatives(body["ingredients"], Profile(**(body.get("profile") or {})), body.get("k", 5))
 
 
+def catalog(body):
+    return products.search(body.get("q", ""), body.get("type", "all"), body.get("budget", "bebas"), Profile(**(body.get("profile") or {})),
+                           body.get("cursor", 0), min(int(body.get("limit", 12)), 30), body.get("hide_unfit", True))
+
+
 ROUTES = {
+    "/products/search": catalog,
     "/analyses/alternatives": alternatives,
     "/health": health,
     "/ingredients/parse": parse,

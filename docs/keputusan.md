@@ -195,3 +195,16 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 
 ### H5. HTML tidak di-cache, aset tetap immutable (26 Nov 2026)
 HTML di Firebase Hosting bawaannya `max-age=3600`. Setelah deploy desain baru, browser yang masih memegang HTML lama menampilkan tampilan lama selama sekitar satu jam, karena HTML lama menunjuk ke berkas CSS lama yang tersimpan sebagai immutable. Sekarang semua halaman HTML memakai `Cache-Control: no-cache` (tetap divalidasi lewat ETag), sedangkan `/_next/static/**`, `/models/**`, dan `/pyodide/**` tetap immutable.
+
+### I1. Jadwal sebagai kalender, tersambung ke Google Calendar lewat tautan (26 Nov 2026)
+Jadwal ditampilkan sebagai kalender bulanan (PRD F4: "kalender mingguan, slot AM dan PM per hari"). Pengguna mengatur jam pagi dan malam (bawaan 07:00 dan 21:00, tersimpan di perangkat). Hari yang isi slotnya identik digabung menjadi satu acara berulang, sehingga rak biasa menghasilkan 2 sampai 4 acara. Penyambungan memakai tautan template Google Calendar (`action=TEMPLATE` dengan `recur=RRULE:...`) dan unduhan .ics, **bukan** Google Calendar API. Alasannya: tanpa login atau OAuth, gratis, datanya hanya dikirim ke Google saat tombol ditekan. Konsekuensinya satu klik per acara dan tidak ada sinkronisasi otomatis. Perbaikan kecil: tanggal lokal (`localIso`) menggantikan `toISOString()` yang memakai UTC dan menampilkan tanggal kemarin di pagi hari WIB.
+
+### I2. Katalog produk dan pemula yang terblokir tanda bahaya (26 Nov 2026)
+PRD memuat contoh produk di F3, pencarian database di F1, dan database produk sebagai P1. Sebelumnya contoh produk hanya muncul setelah rutinitas disusun, dan hilang bila profil menyimpan tanda bahaya. Sekarang ada halaman `/produk` (620 produk seed, pencarian, filter jenis dan anggaran, verdict per produk dari mesin aturan, tombol Ke rak dan Cek detail). Mesin hanya dijalankan pada produk yang tampil (penomoran berbasis kursor). **Aturan keselamatan PRD tetap berlaku:** bila tanda bahaya dicentang, rutinitas dan verdict tidak diberikan dan katalog hanya menjadi daftar produk tanpa verdict dengan peringatan dokter. Pengguna bisa menghapus tanda itu lewat tombol "Kondisi itu sudah tidak ada". Data tetap produk Sephora AS (USD, tanpa halal dan BPOM).
+
+### I3. Kamera menjadi pintu masuk utama (26 Nov 2026)
+Tab bar HP memiliki tombol kamera bulat di tengah menuju `/scan` (pilih Scan label produk atau Foto wajah). Di desktop ada tombol Scan berwarna di navigasi, dan tombol kedua di hero menjadi Scan label. `/cek?kamera=1` langsung membuka kamera.
+
+### I4. Profil menjadi dashboard (26 Nov 2026)
+Profil menampilkan daftar langkah awal dengan kemajuan, jadwal hari ini yang bisa dicentang, ringkasan kulit dan foto terakhir, isi rak, data kesehatan, dan pintasan. Formulir data kesehatan dipindah ke bagian "Ubah data". Ditambahkan tombol "Hapus semua data saya" (kebutuhan UU PDP di PRD bagian 10).
+

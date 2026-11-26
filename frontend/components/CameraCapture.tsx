@@ -1,18 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-type Props = { facing: "user" | "environment"; onCapture: (img: Blob) => void; disabled?: boolean };
+type Props = { facing: "user" | "environment"; onCapture: (img: Blob) => void; disabled?: boolean; autoOpen?: boolean };
 
 // Live camera with a guide frame, plus "upload photo" fallback. Frames stay on the device.
 // The label guide covers the middle band; only that band is captured so OCR sees less background.
 const LABEL_BAND = { top: 0.25, side: 0.06 };
 
-export default function CameraCapture({ facing, onCapture, disabled }: Props) {
+export default function CameraCapture({ facing, onCapture, disabled, autoOpen }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [err, setErr] = useState("");
   const [hasCam, setHasCam] = useState(false);
+  const auto = useRef(false);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- navigator only exists after mount
   useEffect(() => setHasCam(!!navigator.mediaDevices?.getUserMedia), []);
@@ -32,6 +33,14 @@ export default function CameraCapture({ facing, onCapture, disabled }: Props) {
       setErr("Kamera tidak bisa dibuka (izin ditolak atau tidak ada kamera). Pakai unggah foto.");
     }
   }
+
+  useEffect(() => {
+    if (autoOpen && hasCam && !auto.current) {
+      auto.current = true; // open once when arriving from the Scan page
+      void open();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- open() only reads props that cannot change here
+  }, [autoOpen, hasCam]);
 
   function snap() {
     const v = video.current;

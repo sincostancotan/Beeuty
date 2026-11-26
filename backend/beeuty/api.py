@@ -97,6 +97,21 @@ class AlternativesIn(BaseModel):
     k: int = Field(5, ge=1, le=10)
 
 
+class CatalogIn(BaseModel):
+    q: str = Field("", max_length=80)
+    type: str = Field("all", pattern="^(all|cleanser|moisturizer|sunscreen|treatment)$")
+    budget: str = Field("bebas", pattern="^(bebas|sedang|hemat)$")
+    cursor: int = Field(0, ge=0)
+    limit: int = Field(12, ge=1, le=30)
+    hide_unfit: bool = True
+    profile: ProfileIn = ProfileIn()
+
+
+@app.post("/products/search")
+def catalog(body: CatalogIn):
+    return services.catalog(body.model_dump())
+
+
 @app.post("/analyses/alternatives")
 def alternatives(body: AlternativesIn):
     return services.alternatives(body.model_dump())
