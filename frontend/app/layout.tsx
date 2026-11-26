@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Outfit } from "next/font/google";
 import "./globals.css";
 import Nav from "./nav";
+import Footer from "@/components/Footer";
 import PointerFx from "@/components/PointerFx";
 
 // Runs before first paint: light is the default, the saved choice wins.
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PointerFx />
         <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   );

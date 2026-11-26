@@ -5,7 +5,6 @@ import HeroScan from "@/components/HeroScan";
 import Reveal from "@/components/Reveal";
 import RuleTabs from "@/components/RuleTabs";
 import Summary from "@/components/Summary";
-import { HERO_PHOTO } from "@/lib/heroPhoto";
 
 const HEAD: [string, boolean][] = [["Kenali", false], ["bahan,", false], ["rawat", false], ["dengan", false], ["yakin.", true]];
 
@@ -155,13 +154,6 @@ export default function Home() {
         </section>
       </Reveal>
 
-      <footer className="foot">
-        <p className="muted">Beeuty (BINUS Beauty) membantu membaca daftar bahan skincare. Hasilnya informasi edukatif, bukan diagnosis medis.</p>
-        <p className="muted credit" style={{ marginTop: "0.5rem" }}>
-          Foto hero oleh <a href={HERO_PHOTO.authorUrl} target="_blank" rel="noreferrer">{HERO_PHOTO.author}</a> di <a href={HERO_PHOTO.unsplashUrl} target="_blank" rel="noreferrer">Unsplash</a>.
-        </p>
-        <div className="wordmark" aria-hidden>Beeuty</div>
-      </footer>
     </main>
   );
 }

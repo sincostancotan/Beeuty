@@ -18,7 +18,9 @@ Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 ## Tema, grid, dan gerak (26 Nov 2026)
 - **Tema:** terang adalah bawaan, tidak lagi mengikuti pengaturan OS (alasannya: warna dasar hijau muda harus terlihat dulu). Tombol persegi membulat di navigasi mengganti ke gelap dan pilihannya disimpan di `localStorage` (`beeuty.theme`). Skrip kecil di `<head>` memasang tema sebelum cat pertama supaya tidak berkedip.
 - **Grid di latar** (`.bg-grid`): kotak membulat tipis di seluruh halaman. Di sekitar kursor, kotaknya menyala lebih terang dan ada cahaya lembut. Hero dibuat semitransparan agar grid ikut terlihat di sana.
-- **Grid di kartu:** saat kartu di-hover, kotak yang lebih kecil muncul hanya di sekitar kursor, di belakang teks.
+- **Hover kartu:** satu titik cahaya hijau segar (`--spot`, #6FBF3F terang / #A8E07A gelap) mengikuti kursor di dalam kartu. Sengaja berbeda dari grid latar supaya dua efek tidak terbaca sama.
+- **Kartu vs latar:** kartu putih kehijauan (`#FDFFFA`), garis `#BDD0AA`, dan bayangan tipis (`--lift`) agar terpisah jelas dari latar hijau muda.
+- **Footer** (`components/Footer.tsx`) sama di semua halaman: panel hijau sage dengan wordmark Beeuty berwarna teks (gelap di terang, terang di gelap), tautan pintasan, disclaimer, dan kredit foto.
 - **Judul hero:** tiap kata naik dari balik topeng (satu kali, tanpa blur).
 - Posisi kursor diteruskan ke CSS lewat `components/PointerFx.tsx` (hanya mouse, dimatikan bila `prefers-reduced-motion`). Di layar sentuh grid tetap statis.
 - Idenya dari referensi pengguna (grid menyala di situs motionsites): hanya konsep grid dan cahaya yang dipakai. Warna, tipografi, dan komponen tetap milik Beeuty.
