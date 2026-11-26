@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import { engineReady, onEngineReady, warmup } from "@/lib/engine";
 
 const FULL = [
@@ -45,6 +46,7 @@ export default function Nav() {
         <nav className="short" style={{ display: "flex" }} aria-label="Profil dan kuis">
           {SHORT.map(([h, l]) => <Link key={h} href={h} className="l" aria-current={cur(h)}>{l}</Link>)}
         </nav>
+        <ThemeToggle />
       </header>
       <nav className="tabbar" aria-label="Menu utama (HP)">
         {TABS.map(([h, l]) => <Link key={h} href={h} aria-current={cur(h)}>{l}</Link>)}

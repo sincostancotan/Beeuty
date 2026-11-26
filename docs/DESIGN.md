@@ -15,6 +15,14 @@ Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 - **Parallax:** pointer di perangkat dengan mouse, scroll di layar sentuh. Hanya `transform`.
 - **Alur:** kartu "Langkah berikutnya" (`components/NextStep.tsx`) di akhir tiap halaman, strip "Ringkasan kamu" untuk pengguna kembali (`components/Summary.tsx`), banner profil (`components/ProfileBanner.tsx`), dan tombol "Simpan ke rak" di hasil Cek.
 
+## Tema, grid, dan gerak (26 Nov 2026)
+- **Tema:** terang adalah bawaan, tidak lagi mengikuti pengaturan OS (alasannya: warna dasar hijau muda harus terlihat dulu). Tombol persegi membulat di navigasi mengganti ke gelap dan pilihannya disimpan di `localStorage` (`beeuty.theme`). Skrip kecil di `<head>` memasang tema sebelum cat pertama supaya tidak berkedip.
+- **Grid di latar** (`.bg-grid`): kotak membulat tipis di seluruh halaman. Di sekitar kursor, kotaknya menyala lebih terang dan ada cahaya lembut. Hero dibuat semitransparan agar grid ikut terlihat di sana.
+- **Grid di kartu:** saat kartu di-hover, kotak yang lebih kecil muncul hanya di sekitar kursor, di belakang teks.
+- **Judul hero:** tiap kata naik dari balik topeng (satu kali, tanpa blur).
+- Posisi kursor diteruskan ke CSS lewat `components/PointerFx.tsx` (hanya mouse, dimatikan bila `prefers-reduced-motion`). Di layar sentuh grid tetap statis.
+- Idenya dari referensi pengguna (grid menyala di situs motionsites): hanya konsep grid dan cahaya yang dipakai. Warna, tipografi, dan komponen tetap milik Beeuty.
+
 ## Yang diuji
 - Tidak ada scroll horizontal di 360, 390, 768, 1024, dan 1440 px pada 9 halaman.
 - Mode terang dan gelap, serta `prefers-reduced-motion`.

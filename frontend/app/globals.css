@@ -19,14 +19,16 @@
   --hero-from: #f1f6e8; --hero-mid: #e7f0da; --hero-to: #dbe9cb;
   --art-glass-1: #ffffff; --art-glass-2: #e9ece0; --art-liquid: #dfe7d0; --art-stone-1: #efe9da; --art-stone-2: #ddd4bf;
   --art-leaf-1: #8fa37a; --art-leaf-2: #a9b993; --art-leaf-3: #75895f; --art-bloom: #ffffff;
+  color-scheme: light;
+  --grid-line: rgba(94, 107, 77, 0.09); --grid-hot: rgba(94, 107, 77, 0.55); --grid-glow: rgba(255, 255, 255, 0.8);
   --ok-bg: #e4eedd; --ok-bd: #4b7a55;
   --warn-bg: #f6ebcb; --warn-bd: #a87a22;
   --orange-bg: #f7e3d0; --orange-bd: #b5622e;
   --bad-bg: #f6dedb; --bad-bd: #a8403a;
   --neutral-bg: #ede9de; --neutral-bd: #7a746a;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+  color-scheme: dark;
     --bg: #1e201b;
     --surface: #272a23;
     --text: #efeadf;
@@ -42,12 +44,12 @@
     --hero-from: #262a22; --hero-mid: #2d3427; --hero-to: #36402f;
     --art-glass-1: #4a5042; --art-glass-2: #353a2f; --art-liquid: #5a6a4a; --art-stone-1: #3b4034; --art-stone-2: #2f3429;
     --art-leaf-1: #7f9569; --art-leaf-2: #98ad82; --art-leaf-3: #6a7e56; --art-bloom: #e9e5d8;
+    --grid-line: rgba(185, 196, 165, 0.08); --grid-hot: rgba(185, 196, 165, 0.5); --grid-glow: rgba(185, 196, 165, 0.14);
     --ok-bg: #16301f; --ok-bd: #6fbf85;
     --warn-bg: #33290d; --warn-bd: #ecc94b;
     --orange-bg: #38210f; --orange-bd: #ed8936;
     --bad-bg: #3a1a17; --bad-bd: #f08a80;
     --neutral-bg: #2a2d25; --neutral-bd: #8a8378;
-  }
 }
 
 body { background: var(--bg); color: var(--text); font-family: var(--font-geist-sans), system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
@@ -113,7 +115,7 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 
 /* ---------- landing ---------- */
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 0.75rem; }
-.hero { position: relative; overflow: hidden; margin-top: 4.5rem; min-height: min(86dvh, 45rem); border-radius: 2rem; background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-mid) 60%, var(--hero-to) 100%); isolation: isolate; display: grid; align-items: center; }
+.hero { position: relative; overflow: hidden; margin-top: 4.5rem; min-height: min(86dvh, 45rem); border-radius: 2rem; background: linear-gradient(135deg, color-mix(in srgb, var(--hero-from) 74%, transparent) 0%, color-mix(in srgb, var(--hero-mid) 70%, transparent) 60%, color-mix(in srgb, var(--hero-to) 78%, transparent) 100%); isolation: isolate; display: grid; align-items: center; }
 .hero-inner { padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 1.75rem; align-items: center; }
 @media (min-width: 860px) { .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-self: stretch; } .hero-inner > :first-child { align-self: center; } }
 .hero-inner > * { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -146,7 +148,7 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .hero-visual[data-state="fail"] .hero-photo { display: none; }
 .hero-visual[data-state="fail"] .scan { margin: 0; width: 100%; max-width: 22rem; justify-self: end; }
 .hero:has(.hero-visual:not([data-state="fail"])) .hero-art { display: none; }
-@media (prefers-color-scheme: dark) { .hero-photo img { filter: brightness(0.74) saturate(0.85); } }
+:root[data-theme="dark"] .hero-photo img { filter: brightness(0.74) saturate(0.85); }
 .credit a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* scan demo card: pure CSS timeline, so it plays without JS and ends in its final state when motion is reduced */
@@ -235,6 +237,7 @@ a.step-link .arrow { width: 2rem; height: 2rem; align-self: center; }
   .reveal.in { opacity: 1; transform: none; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero h1 .w > span, .theme-toggle svg, .bg-grid::after { animation: none !important; transition: none !important; transform: none !important; }
   .hero-photo, .hero-photo img { transition: none !important; transform: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .tile.blobs::before, .tile.blobs::after, .hero-art svg, .hero-art g, .scan *, .scan-beam { animation: none !important; transition: none !important; }
@@ -255,3 +258,35 @@ a.step-link .arrow { width: 2rem; height: 2rem; align-self: center; }
 .cam .guide { position: absolute; pointer-events: none; border: 2px dashed #ffffffcc; box-shadow: 0 0 0 100vmax #00000059; }
 .cam .guide.oval { inset: 8% 22%; border-radius: 50%; }
 .cam .guide.rect { inset: 25% 6%; border-radius: 0.75rem; }
+
+/* ---------- grid that lights up under the pointer ---------- */
+:root {
+  --tile-lg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E");
+  --tile-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect x='1.5' y='1.5' width='25' height='25' rx='7' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E");
+}
+.bg-grid { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.bg-grid::before, .bg-grid::after { content: ""; position: absolute; inset: 0; -webkit-mask-size: 64px 64px; mask-size: 64px 64px; }
+.bg-grid::before { background: var(--grid-line); -webkit-mask-image: var(--tile-lg); mask-image: var(--tile-lg); }
+.bg-grid::after { background: var(--grid-hot); opacity: 0; transition: opacity 0.5s; -webkit-mask-image: var(--tile-lg), radial-gradient(circle 230px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%); mask-image: var(--tile-lg), radial-gradient(circle 230px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%); -webkit-mask-size: 64px 64px, 100% 100%; mask-size: 64px 64px, 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
+:root[data-pointer] .bg-grid { background: radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%), var(--grid-glow), transparent 70%); }
+:root[data-pointer] .bg-grid::after { opacity: 1; }
+
+/* the same grid inside cards, only around the pointer */
+.card, .next-step, .summary, .tile:not(.blobs) { position: relative; isolation: isolate; }
+.card::before, .next-step::before, .summary::before, .tile:not(.blobs)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s; background: var(--accent); -webkit-mask-image: var(--tile-sm), radial-gradient(circle 170px at var(--cx, 50%) var(--cy, 50%), #000 0%, transparent 100%); mask-image: var(--tile-sm), radial-gradient(circle 170px at var(--cx, 50%) var(--cy, 50%), #000 0%, transparent 100%); -webkit-mask-size: 28px 28px, 100% 100%; mask-size: 28px 28px, 100% 100%; -webkit-mask-composite: source-in; mask-composite: intersect; }
+@media (hover: hover) { .card:hover::before, .next-step:hover::before, .summary:hover::before, .tile:not(.blobs):hover::before { opacity: 0.6; } }
+
+/* headline: each word rises out of a mask */
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hero h1 .w > span { display: inline-block; animation: up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.12s + var(--i) * 80ms); }
+@keyframes up { from { transform: translateY(105%); } to { transform: none; } }
+
+/* theme switch: rounded square, shows the current mode */
+.theme-toggle { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 0.85rem; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; transition: background 0.2s, transform 0.3s; }
+.theme-toggle:hover { background: var(--sage); }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg { grid-area: 1 / 1; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s; }
+.theme-toggle .moon { opacity: 0; transform: rotate(-70deg) scale(0.5); }
+:root[data-theme="dark"] .theme-toggle .sun { opacity: 0; transform: rotate(70deg) scale(0.5); }
+:root[data-theme="dark"] .theme-toggle .moon { opacity: 1; transform: none; }
+@media (max-width: 520px) { .topnav .brand .muted { display: none; } }

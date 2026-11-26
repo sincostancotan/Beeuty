@@ -7,6 +7,8 @@ import RuleTabs from "@/components/RuleTabs";
 import Summary from "@/components/Summary";
 import { HERO_PHOTO } from "@/lib/heroPhoto";
 
+const HEAD: [string, boolean][] = [["Kenali", false], ["bahan,", false], ["rawat", false], ["dengan", false], ["yakin.", true]];
+
 const HOW = [
   ["Kenalan dulu", "Jawab dua pertanyaan tentang kulitmu dan catat alergimu. Semuanya tersimpan di perangkatmu saja."],
   ["Masukkan bahan", "Foto label kemasan atau tempel daftar bahannya. Salah ketik dirapikan otomatis, bahan yang asing ditandai, bukan diabaikan."],
@@ -43,7 +45,11 @@ export default function Home() {
           <div>
             <p className="eyebrow">Analisis kecocokan skincare</p>
             <h1 id="hero-title" style={{ marginTop: "0.75rem" }}>
-              Kenali bahan, rawat dengan <span className="em">yakin.</span>
+              {HEAD.map(([w, em], i) => (
+                <span key={w}>
+                  <span className="w"><span className={em ? "em" : undefined} style={{ ["--i" as string]: i }}>{w}</span></span>{" "}
+                </span>
+              ))}
             </h1>
             <p className="lead">Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
             <div className="btn-row">
