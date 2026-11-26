@@ -4,8 +4,8 @@ const BASE = "https://images.unsplash.com/photo-1785581778868-79100f7fe56c?ixid=
 const UTM = "utm_source=beeuty&utm_medium=referral";
 
 export const HERO_PHOTO = {
-  src: `${BASE}&w=1000`,
-  srcSet: `${BASE}&w=640 640w, ${BASE}&w=1000 1000w`,
+  src: `${BASE}&w=1800`,
+  srcSet: `${BASE}&w=640 640w, ${BASE}&w=1800 1800w`,
   alt: "Krim wajah, serum dropper, daun eukaliptus, dan bunga krem di atas meja marmer",
   author: "Henry Davidson",
   authorUrl: `https://unsplash.com/@henrydavisonny?${UTM}`,

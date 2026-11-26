@@ -1,6 +1,8 @@
 import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
 import HeroPhoto from "@/components/HeroPhoto";
+import HeroStory from "@/components/HeroStory";
+import MagneticButton from "@/components/MagneticButton";
 import HeroScan from "@/components/HeroScan";
 import Reveal from "@/components/Reveal";
 import RuleTabs from "@/components/RuleTabs";
@@ -37,29 +39,34 @@ function Arrow() {
 
 export default function Home() {
   return (
-    <main className="wrap">
-      <section className="hero" aria-labelledby="hero-title">
-        <HeroArt />
-        <div className="hero-inner">
-          <div>
-            <p className="eyebrow">Analisis kecocokan skincare</p>
-            <h1 id="hero-title" style={{ marginTop: "0.75rem" }}>
-              {HEAD.map(([w, em], i) => (
-                <span key={w}>
-                  <span className="w"><span className={em ? "em" : undefined} style={{ ["--i" as string]: i }}>{w}</span></span>{" "}
-                </span>
-              ))}
-            </h1>
-            <p className="lead">Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
-            <div className="btn-row">
-              <Link href="/profil" className="btn btn-primary">Mulai dari profil <span aria-hidden>→</span></Link>
-              <Link href="/cek" className="btn">Cek produk</Link>
+    <main>
+      <HeroStory>
+        <div className="hero">
+          <HeroArt />
+          <div className="hero-inner">
+            <div>
+              <div className="intro">
+                <p className="eyebrow">Analisis kecocokan skincare</p>
+                <h1 id="hero-title" style={{ marginTop: "0.75rem" }}>
+                  {HEAD.map(([w, em], i) => (
+                    <span key={w}>
+                      <span className="w"><span className={em ? "em" : undefined} style={{ ["--i" as string]: i }}>{w}</span></span>{" "}
+                    </span>
+                  ))}
+                </h1>
+                <p className="lead">Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
+                <div className="btn-row">
+                  <MagneticButton href="/profil">Mulai dari profil <span aria-hidden>→</span></MagneticButton>
+                  <Link href="/cek" className="btn">Cek produk</Link>
+                </div>
+              </div>
             </div>
+            <HeroPhoto><HeroScan /></HeroPhoto>
           </div>
-          <HeroPhoto><HeroScan /></HeroPhoto>
         </div>
-      </section>
+      </HeroStory>
 
+      <div className="wrap">
       <Summary />
 
       <section className="section">
@@ -154,6 +161,7 @@ export default function Home() {
         </section>
       </Reveal>
 
+      </div>
     </main>
   );
 }

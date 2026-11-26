@@ -25,6 +25,15 @@ Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 - Posisi kursor diteruskan ke CSS lewat `components/PointerFx.tsx` (hanya mouse, dimatikan bila `prefers-reduced-motion`). Di layar sentuh grid tetap statis.
 - Idenya dari referensi pengguna (grid menyala di situs motionsites): hanya konsep grid dan cahaya yang dipakai. Warna, tipografi, dan komponen tetap milik Beeuty.
 
+## Hero sinematik saat scroll (26 Nov 2026)
+- **Cara kerja** (`components/HeroStory.tsx`): hero dibuat setinggi 280 dvh dengan panggung yang menempel (`position: sticky`). Posisi scroll `p` (0 sampai 1) diterjemahkan menjadi tiga variabel CSS `--e1`, `--e2`, `--e3`. Tahap 1: foto membesar penuh layar (transform `translate` dan `scale`, tanpa mengubah layout). Tahap 2: laser memindai dan penanda bahan muncul saat laser melewatinya. Tahap 3: stempel "HINDARI", judul kedua, dan tombol.
+- **Ukuran** dibaca sekali per perubahan layout (dengan transform dimatikan sesaat lewat `data-measure`), bukan tiap frame. Saat scroll hanya `transform`, `translate`, `scale`, dan `opacity` yang berubah.
+- **Hanya aktif** bila layar ≥ 860 px, perangkat memakai mouse, dan pengguna tidak meminta gerak dikurangi. Selain itu hero tampil statis seperti sebelumnya. Tanpa JavaScript juga statis. Jika foto gagal dimuat, tinggi tambahan dan semua lapisan dimatikan.
+- **Tilt 3D dan kilau** pada foto dan kartu hasil (`HeroPhoto.tsx`), otomatis mati begitu foto mulai membesar. **Tombol magnetik** dengan ripple (`MagneticButton.tsx`) mendekat hingga 8 px ke kursor.
+- **Kejujuran:** foto adalah foto stok dengan label karangan, jadi penanda diberi keterangan "Ilustrasi: daftar bahan contoh, bukan produk di foto". Isi kartu dan stempel Hindari tetap keluaran nyata mesin.
+- **Mode gelap kartu:** latar `#151712`, kartu `#2F362A`, garis `#66735A`, ditambah sorotan atas. Pembaruan sebelumnya tidak pernah terpasang karena pola penggantian salah indentasi; sekarang diverifikasi di layar.
+- Diuji: 1440, 1280, 1024, 860 (aktif) dan 768, 390 (statis), terang dan gelap, tanpa overflow horizontal.
+
 ## Yang diuji
 - Tidak ada scroll horizontal di 360, 390, 768, 1024, dan 1440 px pada 9 halaman.
 - Mode terang dan gelap, serta `prefers-reduced-motion`.
