@@ -4,25 +4,25 @@
    Light: base #EEF4E6, surface #F8FBF4, sage #DBE8CD, button #C6D8B5. Accent is a darker sage so text on it passes WCAG AA.
    Type: Outfit for headings, Geist for body. No italic or serif anywhere. */
 :root {
-  --bg: #eef4e6;
-  --surface: #fdfffa;
+  --bg: #e4eed6;
+  --surface: #ffffff;
   --text: #4a433b;
   --muted: #6e675d;
-  --border: #bdd0aa;
-  --primary: #bcd2a8;
+  --border: #9fba86;
+  --primary: #b2cc98;
   --primary-fg: #3f3a33;
   --accent: #5e6b4d;
-  --sage: #d2e4c1;
-  --sage-2: #bcd2a8;
+  --sage: #c9deb3;
+  --sage-2: #b2cc98;
   --ring: #5e6b4d66;
-  --nav-bg: #fdfffac4;
-  --hero-from: #f1f6e8; --hero-mid: #e7f0da; --hero-to: #dbe9cb;
+  --nav-bg: #ffffffcc;
+  --hero-from: #eef5e3; --hero-mid: #e2edd2; --hero-to: #d3e5bf;
   --art-glass-1: #ffffff; --art-glass-2: #e9ece0; --art-liquid: #dfe7d0; --art-stone-1: #efe9da; --art-stone-2: #ddd4bf;
   --art-leaf-1: #8fa37a; --art-leaf-2: #a9b993; --art-leaf-3: #75895f; --art-bloom: #ffffff;
   color-scheme: light;
-  --lift: 0 1px 2px rgba(63, 74, 50, 0.12), 0 14px 28px -20px rgba(63, 74, 50, 0.45);
+  --lift: 0 1px 2px rgba(48, 62, 36, 0.18), 0 18px 32px -18px rgba(48, 62, 36, 0.5);
   --spot: color-mix(in srgb, #6fbf3f 42%, transparent);
-  --grid-line: rgba(94, 107, 77, 0.09); --grid-hot: rgba(94, 107, 77, 0.55); --grid-glow: rgba(255, 255, 255, 0.8);
+  --grid-line: rgba(94, 107, 77, 0.11); --grid-hot: rgba(94, 107, 77, 0.55); --grid-glow: rgba(255, 255, 255, 0.8);
   --ok-bg: #e4eedd; --ok-bd: #4b7a55;
   --warn-bg: #f6ebcb; --warn-bd: #a87a22;
   --orange-bg: #f7e3d0; --orange-bd: #b5622e;
@@ -301,3 +301,6 @@ a.step-link .arrow { width: 2rem; height: 2rem; align-self: center; }
 :root[data-theme="dark"] .theme-toggle .sun { opacity: 0; transform: rotate(70deg) scale(0.5); }
 :root[data-theme="dark"] .theme-toggle .moon { opacity: 1; transform: none; }
 @media (max-width: 520px) { .topnav .brand .muted { display: none; } }
+
+/* muted text sits on tinted sage panels too, so it must stay readable there */
+.tile.sage .muted, .next-step p, .site-foot .muted { color: color-mix(in srgb, var(--text) 84%, transparent); }
