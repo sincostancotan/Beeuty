@@ -16,7 +16,7 @@
   --sage-2: #b2cc98;
   --ring: #5e6b4d66;
   --nav-bg: #ffffffcc;
-  --hero-from: #eef5e3; --hero-mid: #e2edd2; --hero-to: #d3e5bf;
+  --hero-from: #d9eac6; --hero-mid: #cde2b6; --hero-to: #bdd7a1;
   --art-glass-1: #ffffff; --art-glass-2: #e9ece0; --art-liquid: #dfe7d0; --art-stone-1: #efe9da; --art-stone-2: #ddd4bf;
   --art-leaf-1: #8fa37a; --art-leaf-2: #a9b993; --art-leaf-3: #75895f; --art-bloom: #ffffff;
   color-scheme: light;
@@ -44,7 +44,7 @@
     --sage-2: #4a5640;
     --ring: #b9c4a566;
     --nav-bg: #272a23c4;
-    --hero-from: #262a22; --hero-mid: #2d3427; --hero-to: #36402f;
+    --hero-from: #2c3527; --hero-mid: #333f2d; --hero-to: #415139;
     --art-glass-1: #4a5042; --art-glass-2: #353a2f; --art-liquid: #5a6a4a; --art-stone-1: #3b4034; --art-stone-2: #2f3429;
     --art-leaf-1: #7f9569; --art-leaf-2: #98ad82; --art-leaf-3: #6a7e56; --art-bloom: #e9e5d8;
     --spot: color-mix(in srgb, #a8e07a 30%, transparent);
@@ -119,7 +119,7 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 
 /* ---------- landing ---------- */
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 0.75rem; }
-.hero { position: relative; overflow: hidden; margin-top: 4.5rem; min-height: min(86dvh, 45rem); border-radius: 2rem; background: linear-gradient(135deg, color-mix(in srgb, var(--hero-from) 74%, transparent) 0%, color-mix(in srgb, var(--hero-mid) 70%, transparent) 60%, color-mix(in srgb, var(--hero-to) 78%, transparent) 100%); isolation: isolate; display: grid; align-items: center; }
+.hero { position: relative; overflow: hidden; margin-top: 4.5rem; min-height: min(86dvh, 45rem); border-radius: 2rem; background: linear-gradient(135deg, color-mix(in srgb, var(--hero-from) 92%, transparent) 0%, color-mix(in srgb, var(--hero-mid) 92%, transparent) 60%, color-mix(in srgb, var(--hero-to) 94%, transparent) 100%); border: 1px solid var(--border); box-shadow: var(--lift); isolation: isolate; display: grid; align-items: center; }
 .hero-inner { padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; gap: 1.75rem; align-items: center; }
 @media (min-width: 860px) { .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-self: stretch; } .hero-inner > :first-child { align-self: center; } }
 .hero-inner > * { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -304,3 +304,5 @@ a.step-link .arrow { width: 2rem; height: 2rem; align-self: center; }
 
 /* muted text sits on tinted sage panels too, so it must stay readable there */
 .tile.sage .muted, .next-step p, .site-foot .muted { color: color-mix(in srgb, var(--text) 84%, transparent); }
+
+.hero .eyebrow { color: color-mix(in srgb, var(--text) 80%, transparent); }
