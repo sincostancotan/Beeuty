@@ -208,3 +208,12 @@ Tab bar HP memiliki tombol kamera bulat di tengah menuju `/scan` (pilih Scan lab
 ### I4. Profil menjadi dashboard (26 Nov 2026)
 Profil menampilkan daftar langkah awal dengan kemajuan, jadwal hari ini yang bisa dicentang, ringkasan kulit dan foto terakhir, isi rak, data kesehatan, dan pintasan. Formulir data kesehatan dipindah ke bagian "Ubah data". Ditambahkan tombol "Hapus semua data saya" (kebutuhan UU PDP di PRD bagian 10).
 
+
+### J1. Evaluasi dan perbaikan OCR pada foto label asli (27 Nov 2026)
+28 foto dari 21 produk (kriteria: gelap, melengkung, kilap, tanggal kedaluwarsa menimpa daftar bahan). Kunci jawaban ditranskripsi dari daftar bahan yang tercetak (foto paling terbaca per kemasan); daftar parsial tidak ditebak. Metrik: recall bahan (mentah dan setelah koreksi mesin), presisi (hanya foto dengan daftar penuh), tingkat tidak dikenal; selang kepercayaan bootstrap atas foto (2000 kali, seed 42). **Tidak ada penyetelan pada data uji terpisah**: semua 28 foto dipakai untuk memilih varian, jadi angka bersifat optimistis. Pemilihan hanya memakai satu varian akhir yang sederhana, bukan hasil pencarian luas.
+- Produksi lama (grayscale + Otsu): recall 0,22 [0,11-0,33], tidak dikenal 0,74, foto dengan recall >= 80%: 4%.
+- Produksi baru (normalisasi cahaya, luruskan kemiringan, skala 3200 px, dua pembacaan bila polaritas teks meragukan, pilih yang paling terbaca): recall 0,41 [0,27-0,54], presisi 0,44, tidak dikenal 0,52, recall >= 80%: 22%.
+- Terbaik pada kemasan terbalik (teks terang di latar gelap), miring, dan kilap. Gagal pada foto sangat gelap, huruf kecil, dan kemasan melengkung.
+- **Hasil negatif:** deteksi blok teks (potong paragraf lalu baca terpisah) gagal menemukan paragraf bahan (kotak menutup tangan dan kemasan), tidak dipakai. Pemilihan varian otomatis berdasarkan jumlah bahan dikenal mendekati batas atas (0,45 vs 0,45) tetapi butuh pencocokan fuzzy yang terlalu lambat di browser, jadi produksi memakai ukuran keterbacaan tanpa kamus.
+- Kunci jawaban: foto 1 tidak berisi daftar (kontrol negatif), 4 foto daftar parsial.
+Skrip dan data: `eval/ocr/`.

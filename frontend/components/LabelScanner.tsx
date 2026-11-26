@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
+import { recognisePass, renderPasses, VARIANTS } from "@/lib/ocrpipeline";
 import { cleanTokens, extractBpom, extractIngredients, legibility } from "@/lib/ocr";
 
 /** Scale so the long side is at least 1600 px (small label text), then return a grayscale canvas; `binarise` applies an Otsu threshold. */
@@ -49,13 +50,20 @@ export default function LabelScanner({ onText, onBpom, autoOpen }: { onText: (te
       const worker = await createWorker("eng", 1, {
         logger: (m) => m.status === "recognizing text" && setStatus(`Membaca label... ${Math.round(m.progress * 100)}%`),
       });
-      // Pass 1: grayscale + contrast. Pass 2 (Otsu black/white) only when pass 1 looks garbled; keep the more legible one.
-      const first = (await worker.recognize(await prepare(file, false))).data.text;
-      let raw = first;
-      if (legibility(cleanTokens(extractIngredients(first))) < 12) {
+      // Main reading: illumination-normalised, straightened, 3200 px (lab variant L). When the photo does not say whether print is dark or light, both readings run.
+      // Keep the most legible; fall back to the old grayscale/Otsu passes only when none of them is.
+      const v = VARIANTS.find((x) => x.name === "L_skew3200_bothpol")!;
+      const score = (t: string) => legibility(cleanTokens(extractIngredients(t)));
+      const reads: string[] = [];
+      for (const pass of await renderPasses(file, v)) reads.push(await recognisePass(worker as never, pass, v));
+      let raw = reads.reduce((best, t) => (score(t) > score(best) ? t : best), reads[0] ?? "");
+      const first = raw;
+      if (score(raw) < 12) {
         setStatus("Mencoba pembacaan kedua dengan kontras tinggi...");
-        const second = (await worker.recognize(await prepare(file, true))).data.text;
-        if (legibility(cleanTokens(extractIngredients(second))) > legibility(cleanTokens(extractIngredients(first)))) raw = second;
+        for (const bin of [false, true]) {
+          const t = (await worker.recognize(await prepare(file, bin))).data.text;
+          if (score(t) > score(raw)) raw = t;
+        }
       }
       await worker.terminate();
       onBpom?.(extractBpom(first) ?? extractBpom(raw));

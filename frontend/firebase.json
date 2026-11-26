@@ -8,7 +8,8 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
-      "models/acne_det.onnx"
+      "models/acne_det.onnx",
+      "ocrlab/**"
     ],
     "headers": [
       {

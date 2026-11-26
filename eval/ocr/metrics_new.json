@@ -1,0 +1,1223 @@
+{
+ "n_images": 28,
+ "n_with_key": 27,
+ "n_products": 21,
+ "overall": {
+  "recall_raw": {
+   "mean": 0.379,
+   "ci95": [
+    0.254,
+    0.501
+   ],
+   "n_images": 27
+  },
+  "recall_engine": {
+   "mean": 0.405,
+   "ci95": [
+    0.273,
+    0.539
+   ],
+   "n_images": 27
+  },
+  "precision_full_only": {
+   "mean": 0.442,
+   "ci95": [
+    0.288,
+    0.593
+   ],
+   "n_images": 23
+  },
+  "unknown_rate": {
+   "mean": 0.516,
+   "ci95": [
+    0.383,
+    0.651
+   ],
+   "n_images": 25
+  },
+  "micro_recall_engine": 0.431,
+  "usable_ge_50": 0.519,
+  "usable_ge_80": 0.222
+ },
+ "clean_photos": {
+  "recall_raw": {
+   "mean": 0.85,
+   "ci95": [
+    0.85,
+    0.85
+   ],
+   "n_images": 1
+  },
+  "recall_engine": {
+   "mean": 0.9,
+   "ci95": [
+    0.9,
+    0.9
+   ],
+   "n_images": 1
+  },
+  "precision_full_only": {
+   "mean": 0.923,
+   "ci95": [
+    0.923,
+    0.923
+   ],
+   "n_images": 1
+  },
+  "unknown_rate": {
+   "mean": 0.103,
+   "ci95": [
+    0.103,
+    0.103
+   ],
+   "n_images": 1
+  },
+  "micro_recall_engine": 0.9,
+  "usable_ge_50": 1.0,
+  "usable_ge_80": 1.0
+ },
+ "by_condition": {
+  "dark": {
+   "recall_raw": {
+    "mean": 0.231,
+    "ci95": [
+     0.0,
+     0.459
+    ],
+    "n_images": 8
+   },
+   "recall_engine": {
+    "mean": 0.246,
+    "ci95": [
+     0.062,
+     0.487
+    ],
+    "n_images": 8
+   },
+   "precision_full_only": {
+    "mean": 0.278,
+    "ci95": [
+     0.073,
+     0.528
+    ],
+    "n_images": 8
+   },
+   "unknown_rate": {
+    "mean": 0.691,
+    "ci95": [
+     0.42,
+     0.922
+    ],
+    "n_images": 7
+   },
+   "micro_recall_engine": 0.281,
+   "usable_ge_50": 0.375,
+   "usable_ge_80": 0.0
+  },
+  "curved": {
+   "recall_raw": {
+    "mean": 0.338,
+    "ci95": [
+     0.194,
+     0.474
+    ],
+    "n_images": 13
+   },
+   "recall_engine": {
+    "mean": 0.364,
+    "ci95": [
+     0.206,
+     0.514
+    ],
+    "n_images": 13
+   },
+   "precision_full_only": {
+    "mean": 0.342,
+    "ci95": [
+     0.161,
+     0.534
+    ],
+    "n_images": 10
+   },
+   "unknown_rate": {
+    "mean": 0.592,
+    "ci95": [
+     0.42,
+     0.762
+    ],
+    "n_images": 13
+   },
+   "micro_recall_engine": 0.383,
+   "usable_ge_50": 0.462,
+   "usable_ge_80": 0.154
+  },
+  "glare": {
+   "recall_raw": {
+    "mean": 0.478,
+    "ci95": [
+     0.295,
+     0.649
+    ],
+    "n_images": 8
+   },
+   "recall_engine": {
+    "mean": 0.533,
+    "ci95": [
+     0.357,
+     0.706
+    ],
+    "n_images": 8
+   },
+   "precision_full_only": {
+    "mean": 0.562,
+    "ci95": [
+     0.38,
+     0.734
+    ],
+    "n_images": 7
+   },
+   "unknown_rate": {
+    "mean": 0.404,
+    "ci95": [
+     0.244,
+     0.583
+    ],
+    "n_images": 8
+   },
+   "micro_recall_engine": 0.531,
+   "usable_ge_50": 0.75,
+   "usable_ge_80": 0.375
+  },
+  "exp_overlap": {
+   "recall_raw": {
+    "mean": 0.314,
+    "ci95": [
+     0.167,
+     0.462
+    ],
+    "n_images": 2
+   },
+   "recall_engine": {
+    "mean": 0.333,
+    "ci95": [
+     0.167,
+     0.5
+    ],
+    "n_images": 2
+   },
+   "precision_full_only": {
+    "mean": 0.2,
+    "ci95": [
+     0.2,
+     0.2
+    ],
+    "n_images": 1
+   },
+   "unknown_rate": {
+    "mean": 0.589,
+    "ci95": [
+     0.278,
+     0.9
+    ],
+    "n_images": 2
+   },
+   "micro_recall_engine": 0.395,
+   "usable_ge_50": 0.5,
+   "usable_ge_80": 0.0
+  },
+  "tilted": {
+   "recall_raw": {
+    "mean": 0.338,
+    "ci95": [
+     0.151,
+     0.539
+    ],
+    "n_images": 9
+   },
+   "recall_engine": {
+    "mean": 0.364,
+    "ci95": [
+     0.164,
+     0.569
+    ],
+    "n_images": 9
+   },
+   "precision_full_only": {
+    "mean": 0.367,
+    "ci95": [
+     0.129,
+     0.623
+    ],
+    "n_images": 7
+   },
+   "unknown_rate": {
+    "mean": 0.609,
+    "ci95": [
+     0.403,
+     0.81
+    ],
+    "n_images": 9
+   },
+   "micro_recall_engine": 0.327,
+   "usable_ge_50": 0.444,
+   "usable_ge_80": 0.111
+  },
+  "small": {
+   "recall_raw": {
+    "mean": 0.238,
+    "ci95": [
+     0.072,
+     0.415
+    ],
+    "n_images": 5
+   },
+   "recall_engine": {
+    "mean": 0.26,
+    "ci95": [
+     0.07,
+     0.45
+    ],
+    "n_images": 5
+   },
+   "precision_full_only": {
+    "mean": 0.167,
+    "ci95": [
+     0.0,
+     0.333
+    ],
+    "n_images": 2
+   },
+   "unknown_rate": {
+    "mean": 0.625,
+    "ci95": [
+     0.469,
+     0.801
+    ],
+    "n_images": 4
+   },
+   "micro_recall_engine": 0.224,
+   "usable_ge_50": 0.2,
+   "usable_ge_80": 0.0
+  },
+  "reverse": {
+   "recall_raw": {
+    "mean": 0.673,
+    "ci95": [
+     0.57,
+     0.771
+    ],
+    "n_images": 6
+   },
+   "recall_engine": {
+    "mean": 0.712,
+    "ci95": [
+     0.612,
+     0.799
+    ],
+    "n_images": 6
+   },
+   "precision_full_only": {
+    "mean": 0.74,
+    "ci95": [
+     0.626,
+     0.856
+    ],
+    "n_images": 6
+   },
+   "unknown_rate": {
+    "mean": 0.267,
+    "ci95": [
+     0.165,
+     0.369
+    ],
+    "n_images": 6
+   },
+   "micro_recall_engine": 0.707,
+   "usable_ge_50": 1.0,
+   "usable_ge_80": 0.333
+  },
+  "blur": {
+   "recall_raw": {
+    "mean": 0.578,
+    "ci95": [
+     0.462,
+     0.804
+    ],
+    "n_images": 3
+   },
+   "recall_engine": {
+    "mean": 0.613,
+    "ci95": [
+     0.5,
+     0.804
+    ],
+    "n_images": 3
+   },
+   "precision_full_only": {
+    "mean": 0.925,
+    "ci95": [
+     0.925,
+     0.925
+    ],
+    "n_images": 1
+   },
+   "unknown_rate": {
+    "mean": 0.283,
+    "ci95": [
+     0.05,
+     0.522
+    ],
+    "n_images": 3
+   },
+   "micro_recall_engine": 0.667,
+   "usable_ge_50": 1.0,
+   "usable_ge_80": 0.333
+  },
+  "lowc": {
+   "recall_raw": {
+    "mean": 0.036,
+    "ci95": [
+     0.0,
+     0.059
+    ],
+    "n_images": 3
+   },
+   "recall_engine": {
+    "mean": 0.036,
+    "ci95": [
+     0.0,
+     0.059
+    ],
+    "n_images": 3
+   },
+   "precision_full_only": {
+    "mean": 0.071,
+    "ci95": [
+     0.0,
+     0.143
+    ],
+    "n_images": 2
+   },
+   "unknown_rate": {
+    "mean": 0.805,
+    "ci95": [
+     0.714,
+     0.895
+    ],
+    "n_images": 2
+   },
+   "micro_recall_engine": 0.038,
+   "usable_ge_50": 0.0,
+   "usable_ge_80": 0.0
+  }
+ },
+ "no_list_photo": [
+  {
+   "file": "img1.jpeg",
+   "tokens_read": 1,
+   "unknown_rate": 1.0
+  }
+ ],
+ "median_seconds": 11,
+ "per_image": [
+  {
+   "file": "img1.jpeg",
+   "product": "glowfx_serum_front",
+   "tags": [
+    "no_list"
+   ],
+   "scope": "none",
+   "n_gt": 0,
+   "n_ocr": 1,
+   "seconds": 7,
+   "recall_raw": null,
+   "recall_engine": null,
+   "precision": null,
+   "unknown_rate": 1.0,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": []
+  },
+  {
+   "file": "img2.jpeg",
+   "product": "skin1004_hyalucica_sun",
+   "tags": [
+    "glare",
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 42,
+   "n_ocr": 16,
+   "seconds": 11,
+   "recall_raw": 0.0,
+   "recall_engine": 0.047619047619047616,
+   "precision": 0.125,
+   "unknown_rate": 0.8125,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Water",
+    "Dibutyl Adipate",
+    "Propanediol",
+    "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+    "Polymethylsilsesquioxane",
+    "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol",
+    "Niacinamide",
+    "Coco-Caprylate/Caprate",
+    "Caprylyl Methicone",
+    "Glycerin",
+    "1,2-Hexanediol",
+    "Butylene Glycol"
+   ]
+  },
+  {
+   "file": "img3.jpeg",
+   "product": "skin1004_soothing_cream",
+   "tags": [
+    "dark"
+   ],
+   "scope": "full",
+   "n_gt": 40,
+   "n_ocr": 10,
+   "seconds": 17,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": 1.0,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Water",
+    "Glycerin",
+    "Propanediol",
+    "Dipropylene Glycol",
+    "Cyclopentasiloxane",
+    "Centella Asiatica Extract",
+    "1,2-Hexanediol",
+    "Cyclohexasiloxane",
+    "Trehalose",
+    "Caprylyl Methicone",
+    "C12-14 Pareth-12",
+    "Carbomer"
+   ]
+  },
+  {
+   "file": "img4.jpeg",
+   "product": "lrp_cicaplast_baume",
+   "tags": [
+    "dark",
+    "curved",
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 33,
+   "n_ocr": 4,
+   "seconds": 11,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": 1.0,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua/Water/Eau",
+    "Hydrogenated Polyisobutene",
+    "Dimethicone",
+    "Glycerin",
+    "Butyrospermum Parkii Butter/Shea Butter",
+    "Panthenol",
+    "Zea Mays Starch/Corn Starch",
+    "Propanediol",
+    "Butylene Glycol",
+    "Cetyl PEG/PPG-10/1 Dimethicone",
+    "Trihydroxystearin",
+    "Centella Asiatica Leaf Extract"
+   ]
+  },
+  {
+   "file": "img5.jpeg",
+   "product": "skin1004_soothing_cream",
+   "tags": [
+    "dark",
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 40,
+   "n_ocr": 1,
+   "seconds": 11,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": 1.0,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Water",
+    "Glycerin",
+    "Propanediol",
+    "Dipropylene Glycol",
+    "Cyclopentasiloxane",
+    "Centella Asiatica Extract",
+    "1,2-Hexanediol",
+    "Cyclohexasiloxane",
+    "Trehalose",
+    "Caprylyl Methicone",
+    "C12-14 Pareth-12",
+    "Carbomer"
+   ]
+  },
+  {
+   "file": "img6.jpeg",
+   "product": "skin1004_soothing_cream",
+   "tags": [
+    "dark"
+   ],
+   "scope": "full",
+   "n_gt": 40,
+   "n_ocr": 0,
+   "seconds": 10,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": null,
+   "status": "Teks bahan tidak terbaca. Coba",
+   "missed": [
+    "Water",
+    "Glycerin",
+    "Propanediol",
+    "Dipropylene Glycol",
+    "Cyclopentasiloxane",
+    "Centella Asiatica Extract",
+    "1,2-Hexanediol",
+    "Cyclohexasiloxane",
+    "Trehalose",
+    "Caprylyl Methicone",
+    "C12-14 Pareth-12",
+    "Carbomer"
+   ]
+  },
+  {
+   "file": "img7.jpeg",
+   "product": "skin1004_soothing_cream",
+   "tags": [
+    "dark",
+    "glare",
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 40,
+   "n_ocr": 31,
+   "seconds": 14,
+   "recall_raw": 0.425,
+   "recall_engine": 0.5,
+   "precision": 0.5806451612903226,
+   "unknown_rate": 0.45161290322580644,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Dipropylene Glycol",
+    "Cyclopentasiloxane",
+    "Centella Asiatica Extract",
+    "1,2-Hexanediol",
+    "Cyclohexasiloxane",
+    "Trehalose",
+    "C12-14 Pareth-12",
+    "Carbomer",
+    "Tromethamine",
+    "Xanthan Gum",
+    "Zingiber Officinale (Ginger) Root Extract",
+    "Mentha Piperita (Peppermint) Leaf Extract"
+   ]
+  },
+  {
+   "file": "img9.jpeg",
+   "product": "squalane_box",
+   "tags": [
+    "small",
+    "lowc"
+   ],
+   "scope": "full",
+   "n_gt": 24,
+   "n_ocr": 0,
+   "seconds": 8,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": null,
+   "status": "Teks bahan tidak terbaca. Coba",
+   "missed": [
+    "Aqua",
+    "Methylpropanediol",
+    "Squalane",
+    "Coco-Caprylate/Caprate",
+    "Cetearyl Olivate",
+    "Dimethicone",
+    "Bisabolol",
+    "Panthenol",
+    "Ectoin",
+    "Sodium Hyaluronate",
+    "Tocopherol",
+    "Portulaca Oleracea Extract"
+   ]
+  },
+  {
+   "file": "img10.jpeg",
+   "product": "skin1004_hyalucica_sun",
+   "tags": [
+    "glare"
+   ],
+   "scope": "full",
+   "n_gt": 42,
+   "n_ocr": 41,
+   "seconds": 14,
+   "recall_raw": 0.7142857142857143,
+   "recall_engine": 0.8333333333333334,
+   "precision": 0.8292682926829268,
+   "unknown_rate": 0.12195121951219512,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Behenyl Alcohol",
+    "Polyglyceryl-3 Methylglucose Distearate",
+    "Decyl Glucoside",
+    "Tromethamine",
+    "Polyacrylate Crosspolymer-6",
+    "Centella Asiatica Extract",
+    "Sodium Hyaluronate"
+   ]
+  },
+  {
+   "file": "img11.jpeg",
+   "product": "skin1004_soothing_cream",
+   "tags": [],
+   "scope": "full",
+   "n_gt": 40,
+   "n_ocr": 39,
+   "seconds": 10,
+   "recall_raw": 0.85,
+   "recall_engine": 0.9,
+   "precision": 0.9230769230769231,
+   "unknown_rate": 0.10256410256410256,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Carbomer",
+    "Theobroma Cacao (Cocoa) Seed Extract",
+    "Leuconostoc/Radish Root Ferment Filtrate",
+    "Beta-Glucan"
+   ]
+  },
+  {
+   "file": "img12.jpeg",
+   "product": "rice_ferment_box",
+   "tags": [
+    "small",
+    "lowc"
+   ],
+   "scope": "partial",
+   "n_gt": 20,
+   "n_ocr": 38,
+   "seconds": 10,
+   "recall_raw": 0.05,
+   "recall_engine": 0.05,
+   "precision": null,
+   "unknown_rate": 0.8947368421052632,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Oryza Sativa (Rice) Bran Water",
+    "Aqua",
+    "Trehalose",
+    "2,3-Butanediol",
+    "Niacinamide",
+    "Betaine",
+    "Phenoxyethanol",
+    "Styrene/Acrylates Copolymer",
+    "Aspergillus/Saccharomyces/Rice Ferment Filtrate",
+    "Propylene Glycol",
+    "Citric Acid",
+    "Chlorphenesin"
+   ]
+  },
+  {
+   "file": "img13.jpeg",
+   "product": "lrp_cicaplast_baume",
+   "tags": [
+    "curved"
+   ],
+   "scope": "full",
+   "n_gt": 33,
+   "n_ocr": 9,
+   "seconds": 18,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": 1.0,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua/Water/Eau",
+    "Hydrogenated Polyisobutene",
+    "Dimethicone",
+    "Glycerin",
+    "Butyrospermum Parkii Butter/Shea Butter",
+    "Panthenol",
+    "Zea Mays Starch/Corn Starch",
+    "Propanediol",
+    "Butylene Glycol",
+    "Cetyl PEG/PPG-10/1 Dimethicone",
+    "Trihydroxystearin",
+    "Centella Asiatica Leaf Extract"
+   ]
+  },
+  {
+   "file": "img14.jpeg",
+   "product": "glowfx_serum_back",
+   "tags": [
+    "reverse"
+   ],
+   "scope": "full",
+   "n_gt": 47,
+   "n_ocr": 41,
+   "seconds": 10,
+   "recall_raw": 0.851063829787234,
+   "recall_engine": 0.851063829787234,
+   "precision": 0.975609756097561,
+   "unknown_rate": 0.07317073170731707,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Hyaluronic Acid",
+    "Hydrolyzed Hyaluronic Acid",
+    "Hydrolyzed Sodium Hyaluronate",
+    "Hydroxypropyltrimonium Hyaluronate",
+    "Potassium Hyaluronate",
+    "Sodium Acetylated Hyaluronate",
+    "Sodium Hyaluronate Crosspolymer"
+   ]
+  },
+  {
+   "file": "img15.jpeg",
+   "product": "simple_toner",
+   "tags": [
+    "curved",
+    "exp_overlap",
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 12,
+   "n_ocr": 10,
+   "seconds": 10,
+   "recall_raw": 0.16666666666666666,
+   "recall_engine": 0.16666666666666666,
+   "precision": 0.2,
+   "unknown_rate": 0.9,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Hydrogenated Starch Hydrolysate",
+    "Sodium PCA",
+    "Allantoin",
+    "Phenoxyethanol",
+    "Disodium EDTA",
+    "Propylene Glycol",
+    "Hamamelis Virginiana Leaf Water",
+    "Panthenol",
+    "Decyl Glucoside"
+   ]
+  },
+  {
+   "file": "img16.jpeg",
+   "product": "elformula_peel",
+   "tags": [
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 43,
+   "n_ocr": 34,
+   "seconds": 11,
+   "recall_raw": 0.5581395348837209,
+   "recall_engine": 0.5581395348837209,
+   "precision": 0.7058823529411765,
+   "unknown_rate": 0.29411764705882354,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Sodium Hydroxide",
+    "Pentylene Glycol",
+    "Gluconolactone",
+    "Glycerin",
+    "Xanthan Gum",
+    "1,2-Hexanediol",
+    "Ethylhexylglycerin",
+    "Sodium Phytate",
+    "Camellia Sinensis Leaf Extract",
+    "Aspartic Acid",
+    "Rosmarinus Officinalis (Rosemary) Leaf Extract",
+    "Chamomilla Recutita (Matricaria) Flower Extract"
+   ]
+  },
+  {
+   "file": "img17.jpeg",
+   "product": "acnaway_mugwort_mask",
+   "tags": [
+    "curved",
+    "tilted",
+    "small"
+   ],
+   "scope": "partial",
+   "n_gt": 15,
+   "n_ocr": 12,
+   "seconds": 11,
+   "recall_raw": 0.4666666666666667,
+   "recall_engine": 0.4666666666666667,
+   "precision": null,
+   "unknown_rate": 0.4166666666666667,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Betaine",
+    "PEG/PPG-17/6 Copolymer",
+    "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+    "PPG-5-Ceteth-20",
+    "Aloe Barbadensis Leaf",
+    "Niacinamide",
+    "Dipotassium Glycyrrhizate",
+    "1,2-Hexanediol"
+   ]
+  },
+  {
+   "file": "img18.jpeg",
+   "product": "acnaway_mugwort_mask",
+   "tags": [
+    "curved",
+    "tilted",
+    "small",
+    "blur"
+   ],
+   "scope": "partial",
+   "n_gt": 15,
+   "n_ocr": 23,
+   "seconds": 10,
+   "recall_raw": 0.4666666666666667,
+   "recall_engine": 0.5333333333333333,
+   "precision": null,
+   "unknown_rate": 0.5217391304347826,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Butylene Glycol",
+    "Betaine",
+    "PPG-5-Ceteth-20",
+    "Hydroxyacetophenone",
+    "Aloe Barbadensis Leaf",
+    "Niacinamide"
+   ]
+  },
+  {
+   "file": "img19.jpeg",
+   "product": "skin1004_ampoule_foam",
+   "tags": [
+    "tilted"
+   ],
+   "scope": "full",
+   "n_gt": 23,
+   "n_ocr": 24,
+   "seconds": 14,
+   "recall_raw": 0.9565217391304348,
+   "recall_engine": 1.0,
+   "precision": 0.9583333333333334,
+   "unknown_rate": 0.08333333333333333,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": []
+  },
+  {
+   "file": "img20.jpeg",
+   "product": "glad2glow_gel",
+   "tags": [
+    "curved",
+    "exp_overlap",
+    "glare",
+    "blur"
+   ],
+   "scope": "partial",
+   "n_gt": 26,
+   "n_ocr": 18,
+   "seconds": 14,
+   "recall_raw": 0.46153846153846156,
+   "recall_engine": 0.5,
+   "precision": null,
+   "unknown_rate": 0.2777777777777778,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Centella Asiatica Leaf Extract",
+    "Methyl Gluceth-10",
+    "Butylene Glycol",
+    "1,2-Hexanediol",
+    "Allantoin",
+    "Asiaticoside",
+    "Hamamelis Virginiana (Witch Hazel) Extract",
+    "Centella Asiatica Extract",
+    "Panthenol",
+    "Ectoin",
+    "Pandanus Amaryllifolius Leaf Extract"
+   ]
+  },
+  {
+   "file": "img21.jpeg",
+   "product": "nose_herbal_serum",
+   "tags": [
+    "dark",
+    "reverse"
+   ],
+   "scope": "full",
+   "n_gt": 36,
+   "n_ocr": 32,
+   "seconds": 7,
+   "recall_raw": 0.75,
+   "recall_engine": 0.75,
+   "precision": 0.8125,
+   "unknown_rate": 0.21875,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Hydroxyethylcellulose",
+    "Phenoxyethanol",
+    "Disodium EDTA",
+    "Polylysine",
+    "Citric Acid",
+    "Potassium Sorbate",
+    "Sodium Benzoate",
+    "Sodium Nitrate"
+   ]
+  },
+  {
+   "file": "img22.jpeg",
+   "product": "cica_cream_box",
+   "tags": [
+    "dark",
+    "reverse"
+   ],
+   "scope": "full",
+   "n_gt": 49,
+   "n_ocr": 42,
+   "seconds": 11,
+   "recall_raw": 0.673469387755102,
+   "recall_engine": 0.7142857142857143,
+   "precision": 0.8333333333333334,
+   "unknown_rate": 0.16666666666666666,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Pentylene Glycol",
+    "Stearic Acid",
+    "Camellia Sinensis Leaf Extract",
+    "Amylopectin",
+    "Centella Asiatica Extract",
+    "Dipropylene Glycol",
+    "Cholesterol",
+    "Phenoxyethanol",
+    "Centella Asiatica Leaf Extract",
+    "Centella Asiatica Root Extract",
+    "Madecassoside",
+    "Madecassic Acid"
+   ]
+  },
+  {
+   "file": "img23.jpeg",
+   "product": "paragon_aloe_gel",
+   "tags": [
+    "curved",
+    "glare",
+    "small"
+   ],
+   "scope": "full",
+   "n_gt": 24,
+   "n_ocr": 18,
+   "seconds": 10,
+   "recall_raw": 0.20833333333333334,
+   "recall_engine": 0.25,
+   "precision": 0.3333333333333333,
+   "unknown_rate": 0.6666666666666666,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aloe Barbadensis Leaf Extract",
+    "Aqua",
+    "Pentylene Glycol",
+    "Carbomer",
+    "Polygonum Cuspidatum Root Extract",
+    "Scutellaria Baicalensis Root Extract",
+    "Camellia Sinensis Leaf Extract",
+    "Chamomilla Recutita (Matricaria) Flower Extract",
+    "Rosmarinus Officinalis (Rosemary) Leaf Extract",
+    "Butylene Glycol",
+    "Allantoin",
+    "Sodium Benzoate"
+   ]
+  },
+  {
+   "file": "img24.jpeg",
+   "product": "penta_gel_jar",
+   "tags": [
+    "curved",
+    "lowc"
+   ],
+   "scope": "full",
+   "n_gt": 34,
+   "n_ocr": 14,
+   "seconds": 14,
+   "recall_raw": 0.058823529411764705,
+   "recall_engine": 0.058823529411764705,
+   "precision": 0.14285714285714285,
+   "unknown_rate": 0.7142857142857143,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Water",
+    "Butylene Glycol",
+    "Niacinamide",
+    "Methylpropanediol",
+    "1,2-Hexanediol",
+    "Caffeine",
+    "Phenoxyethanol",
+    "Hydroxyacetophenone",
+    "PEG-60 Hydrogenated Castor Oil",
+    "Sodium Citrate",
+    "Octyldodeceth-16",
+    "Disodium EDTA"
+   ]
+  },
+  {
+   "file": "img25.jpeg",
+   "product": "cica_sun_matte",
+   "tags": [
+    "curved",
+    "glare",
+    "reverse"
+   ],
+   "scope": "full",
+   "n_gt": 16,
+   "n_ocr": 24,
+   "seconds": 10,
+   "recall_raw": 0.75,
+   "recall_engine": 0.8125,
+   "precision": 0.5416666666666666,
+   "unknown_rate": 0.4166666666666667,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Centella Asiatica Extract",
+    "Trehalose",
+    "1,2-Hexanediol"
+   ]
+  },
+  {
+   "file": "img26.jpeg",
+   "product": "viva_milk_cleanser",
+   "tags": [
+    "curved",
+    "dark"
+   ],
+   "scope": "full",
+   "n_gt": 14,
+   "n_ocr": 5,
+   "seconds": 8,
+   "recall_raw": 0.0,
+   "recall_engine": 0.0,
+   "precision": 0.0,
+   "unknown_rate": 1.0,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Mineral Oil",
+    "Stearic Acid",
+    "Cetyl Alcohol",
+    "Triethanolamine",
+    "Pachyrrhizus Erosus Root Extract",
+    "Methylparaben",
+    "Perfume",
+    "Propylparaben",
+    "Polysorbate 80",
+    "Propylene Glycol",
+    "Sunflower (Helianthus Annuus) Seed Oil"
+   ]
+  },
+  {
+   "file": "img27.jpeg",
+   "product": "penta_pad_jar",
+   "tags": [
+    "curved",
+    "reverse"
+   ],
+   "scope": "full",
+   "n_gt": 38,
+   "n_ocr": 34,
+   "seconds": 7,
+   "recall_raw": 0.5526315789473685,
+   "recall_engine": 0.631578947368421,
+   "precision": 0.6764705882352942,
+   "unknown_rate": 0.29411764705882354,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Betaine",
+    "Sodium Citrate",
+    "Allantoin",
+    "Caprylyl Glycol",
+    "Disodium EDTA",
+    "Saccharomyces Ferment",
+    "Asiaticoside",
+    "Asiatic Acid",
+    "Centella Asiatica Leaf Water",
+    "Lactobionic Acid",
+    "Helianthus Annuus (Sunflower) Seed Oil",
+    "Glycolic Acid"
+   ]
+  },
+  {
+   "file": "img29.jpeg",
+   "product": "sun_orange_tube",
+   "tags": [
+    "curved",
+    "glare",
+    "blur"
+   ],
+   "scope": "full",
+   "n_gt": 46,
+   "n_ocr": 40,
+   "seconds": 7,
+   "recall_raw": 0.8043478260869565,
+   "recall_engine": 0.8043478260869565,
+   "precision": 0.925,
+   "unknown_rate": 0.05,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Ethylhexyl Methoxycinnamate",
+    "Niacinamide",
+    "Cetearyl Olivate",
+    "Butyl Methoxydibenzoylmethane",
+    "Phenoxyethanol",
+    "PPG-3 Benzyl Ether Myristate",
+    "Fragrance",
+    "Glutathione"
+   ]
+  },
+  {
+   "file": "img30.jpeg",
+   "product": "nose_herbal_toner",
+   "tags": [
+    "curved",
+    "glare",
+    "reverse"
+   ],
+   "scope": "full",
+   "n_gt": 39,
+   "n_ocr": 30,
+   "seconds": 11,
+   "recall_raw": 0.46153846153846156,
+   "recall_engine": 0.5128205128205128,
+   "precision": 0.6,
+   "unknown_rate": 0.43333333333333335,
+   "status": "Selesai. Periksa dan perbaiki ",
+   "missed": [
+    "Aqua",
+    "Tranexamic Acid",
+    "Camellia Sinensis Leaf Extract",
+    "Salicylic Acid",
+    "Dextrin",
+    "Phenoxyethanol",
+    "Sodium Hydroxide",
+    "Citrus Junos Seed Extract",
+    "Actinidia Chinensis Seed Extract",
+    "Garcinia Mangostana Peel Extract",
+    "1,2-Hexanediol",
+    "Citric Acid"
+   ]
+  }
+ ]
+}

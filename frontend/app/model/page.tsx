@@ -83,7 +83,7 @@ export default function Model() {
       <section className="card">
         <h2>Yang belum diukur</h2>
         <ul className="list">
-          <li>Akurasi OCR pada foto label asli (baru ada tes pada teks sintetis dan perbaikan nama bahan).</li>
+          <li>Akurasi OCR pada foto label: sudah diuji pada 28 foto (21 produk) dengan kunci jawaban dari daftar bahan yang tercetak. Rata-rata 41% bahan terbaca benar (selang kepercayaan 95%: 27 sampai 54%), dan 22% foto terbaca 80% atau lebih. Foto sangat gelap, huruf kecil, dan kemasan melengkung masih sering gagal, jadi hasil OCR selalu perlu diperiksa di kotak teks. Sampel kecil dan sebagian kunci jawaban hanya sebagian daftar.</li>
           <li>Kilap dan kemerahan kulit: perkiraan sederhana dari warna piksel, belum divalidasi secara klinis.</li>
           <li>Hasil pada foto selfie (bukan foto klinis ACNE04).</li>
         </ul>
