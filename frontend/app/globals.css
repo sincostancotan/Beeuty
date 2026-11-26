@@ -1,22 +1,22 @@
 @import "tailwindcss";
 
-/* Design: cream and sage palette from referensiDesign1/2.jpeg (docs/PRD-desain.md).
-   Light: cream #F7F4EB, soft cream #FAFAF8, sage #DDE6D2, sage gray #C9D1BC. Accent is a darker sage so text on it passes WCAG AA.
+/* Design: sage palette from referensiDesign1/2.jpeg (docs/PRD-desain.md), base changed to light green on request.
+   Light: base #EEF4E6, surface #F8FBF4, sage #DBE8CD, button #C6D8B5. Accent is a darker sage so text on it passes WCAG AA.
    Type: Outfit for headings, Geist for body. No italic or serif anywhere. */
 :root {
-  --bg: #f7f4eb;
-  --surface: #fafaf8;
+  --bg: #eef4e6;
+  --surface: #f8fbf4;
   --text: #4a433b;
   --muted: #6e675d;
-  --border: #e6e1d4;
-  --primary: #c9d1bc;
+  --border: #d8e3cb;
+  --primary: #c6d8b5;
   --primary-fg: #3f3a33;
   --accent: #5e6b4d;
-  --sage: #dde6d2;
-  --sage-2: #c9d1bc;
+  --sage: #dbe8cd;
+  --sage-2: #c6d8b5;
   --ring: #5e6b4d66;
-  --nav-bg: #fafaf8c4;
-  --hero-from: #f5efe0; --hero-mid: #eaeadb; --hero-to: #dde6d2;
+  --nav-bg: #f8fbf4c4;
+  --hero-from: #f1f6e8; --hero-mid: #e7f0da; --hero-to: #dbe9cb;
   --art-glass-1: #ffffff; --art-glass-2: #e9ece0; --art-liquid: #dfe7d0; --art-stone-1: #efe9da; --art-stone-2: #ddd4bf;
   --art-leaf-1: #8fa37a; --art-leaf-2: #a9b993; --art-leaf-3: #75895f; --art-bloom: #ffffff;
   --ok-bg: #e4eedd; --ok-bd: #4b7a55;
