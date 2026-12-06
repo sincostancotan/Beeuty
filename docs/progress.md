@@ -1,6 +1,6 @@
 # Progress Beeuty
 
-Target selesai: 30 Nov 2026. Update terakhir: 18 Nov 2026.
+Target selesai: 20 Des 2026 (diundur dari 30 Nov). Update terakhir: 18 Nov 2026.
 
 ## Training (Kaggle, akun `triplethree`) - selesai 17 Nov 2026
 
