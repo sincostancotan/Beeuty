@@ -1,0 +1,67 @@
+# Beeuty: Analisis Kecocokan Bahan Skincare Berbasis Aturan dan Kecerdasan Buatan di Browser
+
+> DRAF untuk disunting tim. Format: proposal PKM (latar belakang, rumusan masalah, solusi, hasil, pembahasan, kesimpulan). Semua angka berasal dari `docs/keputusan.md`, `docs/progress.md`, dan `eval/ocr/`. Bagian bertanda **[ISI]** harus diisi tim; draf ini tidak boleh dikumpulkan tanpa ditinjau dan diverifikasi anggota tim (aturan penggunaan GenAI mata kuliah).
+
+**Mata kuliah:** COMP6892051 Artificial Intelligence, semester 3. **Topik SDG:** SDG-3 Good Health and Well-being. **Tim:** [ISI nama dan NIM].
+
+## 1. Latar belakang
+
+Pengguna skincare di Indonesia membeli produk dengan daftar bahan (INCI) yang sulit dibaca. Bahan yang dilarang BPOM, alergen pewangi, atau kombinasi bahan aktif yang saling mengiritasi tidak mudah dikenali konsumen. Akibatnya risiko iritasi dan pemakaian produk tidak aman meningkat. Beeuty dibuat untuk membantu membaca daftar bahan secara edukatif, bukan sebagai diagnosis medis. [ISI: data pendukung dengan sumber resmi; belum ada angka prevalensi yang kami verifikasi.]
+
+## 2. Rumusan masalah
+
+1. Bagaimana menilai kecocokan sebuah produk dengan profil kulit pengguna dari daftar bahannya, dengan hasil yang bisa dijelaskan dan ditelusuri ke sumber resmi?
+2. Bagaimana mendeteksi konflik antar produk dalam satu rutinitas dan menyusun jadwal pemakaian?
+3. Seberapa baik teknik AI (klasifikasi gambar, OCR, model teks) dapat membantu, dan di mana teknik itu gagal?
+
+## 3. Solusi yang diusulkan
+
+Sistem hibrida: **mesin aturan deterministik** sebagai penentu verdict, dan **model AI** sebagai pembantu yang dievaluasi secara jujur.
+
+- **Mesin aturan** (Python, jalan di browser lewat Pyodide): bahan dilarang BPOM (Peraturan BPOM 25/2025, Lampiran V, 1.701 entri, pencocokan persis), alergen pewangi (Annex III Reg. (EC) 1223/2009, 81 entri), alergi dan kehamilan sebagai aturan keras, skor posisi INCI, matriks interaksi (hanya aturan bersumber yang menentukan status), pemula (F3), dan jadwal (F4). Normalisasi ejaan bahan memakai pencocokan fuzzy (RapidFuzz); pencocokan larangan tetap persis agar tidak menuduh bahan aman.
+- **Model C (tingkat jerawat dari foto):** ViT dan ConvNeXt dilatih pada ACNE04 dengan split resmi; model terpilih lewat validasi, dijalankan di browser (ONNX int8).
+- **Model B (jenis kulit dari foto):** dicoba, tidak mengalahkan baseline; diganti kuis.
+- **Model F (bahan ke jenis kulit):** TF-IDF + regresi logistik sebagai sinyal lemah.
+- **OCR label:** Tesseract.js di browser dengan prapemrosesan (normalisasi cahaya, pelurusan kemiringan, skala 3200 px, pemilihan polaritas teks).
+- **Privasi:** semua analisis di browser; foto tidak diunggah; data profil di localStorage; tersedia tombol hapus semua data.
+
+Implementasi: Next.js 16 (ekspor statis) di Firebase Hosting gratis, https://beeuty.web.app.
+
+## 4. Hasil
+
+| Komponen | Hasil | Catatan |
+| --- | --- | --- |
+| C: tingkat jerawat | macro-F1 0,740, akurasi 0,767 (n = 292, split resmi fold 0) | Lolos target F1 ≥ 0,70. Dilatih pada foto ACNE04; bukan foto selfie, belum divalidasi klinis |
+| B: jenis kulit dari foto | ConvNeXt-tiny + crop wajah: acc 0,487, F1 0,478 (CI 0,38–0,57; n = 117 setelah dedup) | Tidak mengalahkan baseline publik; baseline itu bocor (dilatih ulang dengan resep sama: 0,27). Hasil negatif terdokumentasi |
+| F: kecocokan bahan | ROC-AUC 0,694 ± 0,038, p = 0,02 (uji permutasi); DistilBERT 0,628 | Label lemah; bobot 0,3, tidak menentukan verdict |
+| OCR label | Recall bahan 0,22 → 0,41 setelah prapemrosesan baru (28 foto, 21 produk; CI 95% 0,27–0,54) | Kunci jawaban dari daftar tercetak; 4 foto kunci parsial; varian dipilih pada foto yang sama (optimistis) |
+| Rule engine | 46 tes otomatis lulus | Bukan evaluasi dengan label ahli |
+
+Pengujian yang **belum** dilakukan: kesepakatan verdict dengan penasihat farmasi atau dermatologi (target PRD ≥ 80%, 50 kasus), kuis jenis kulit dengan penilaian ahli, 50 foto label lokal (baru 28), fairness warna kulit pada model C, pengujian pengguna, uji di HP, Safari, dan Firefox. [ISI bila sempat dilakukan.]
+
+## 5. Pembahasan
+
+- **Hasil negatif dilaporkan apa adanya.** Model jenis kulit tidak dipakai karena baseline publik bocor dan model kami tidak lebih baik; keputusan ini membuat sistem lebih jujur daripada memasang model dengan skor yang tampak bagus.
+- **Mengapa aturan, bukan model, menentukan verdict:** label data produk lemah (90–97% positif), sedangkan larangan BPOM dan alergi pengguna tidak boleh tertutup skor tinggi. Aturan bisa ditelusuri ke sumber dan diuji.
+- **OCR:** gagal pada foto sangat gelap, huruf kecil, dan kemasan melengkung. Deteksi blok teks dicoba dan gagal, sehingga tidak dipakai. Hasil OCR selalu ditampilkan dalam kotak teks agar pengguna dapat memperbaikinya.
+- **Etika (LO 6):** aplikasi tidak mendiagnosis; kehamilan hanya dari jawaban eksplisit; data kesehatan tidak keluar dari perangkat; aturan tanpa sumber (`needs_review`) hanya menjadi informasi, tidak pernah menentukan konflik; model jerawat dilatih pada data berlisensi akademik, sehingga penggunaan di luar akademik perlu izin penulis dataset.
+- **Keterbatasan:** katalog contoh berasal dari produk pasar AS; batas kadar BPOM hanya dicek bila pengguna mengisi persentase; bobot skor masih hipotesis dan belum disetel dengan label ahli; sebagian sumber (kuis jenis kulit) bukan peer-reviewed.
+
+## 6. Kesimpulan
+
+Beeuty berhasil menjadi MVP yang berjalan penuh di browser dan gratis, dengan verdict yang dapat ditelusuri ke sumber resmi. Model AI membantu pada deteksi tingkat jerawat dan OCR, tetapi masih terbatas; keterbatasan itu dilaporkan dengan angka. Langkah berikut: validasi verdict dengan penasihat ahli, lebih banyak foto label, dan sumber peer-reviewed untuk aturan interaksi yang belum bersumber.
+
+## Daftar pustaka (semua sudah dibuka dan diverifikasi; lihat `docs/sumber-referensi.md`)
+
+1. Badan Pengawas Obat dan Makanan. Peraturan BPOM Nomor 25 Tahun 2025 (Lampiran I dan V). Berkas: `data/regulasi/peraturan-bpom-25-2025.pdf`. [ISI: judul resmi dan tautan.]
+2. European Commission. Regulation (EU) 2023/1545 amending Regulation (EC) No 1223/2009 on fragrance allergen labelling. https://eur-lex.europa.eu/eli/reg/2023/1545
+3. Martin B, dkk. Interaksi tretinoin dan benzoyl peroxide. Br J Dermatol, 1998. PMID 9990414. [ISI: judul lengkap dan penulis dari PubMed.]
+4. ACNE04: Wu X, dkk. Label Distribution Learning untuk penilaian jerawat, ICCV 2019. https://github.com/xpwu95/LDL (lisensi akademik).
+5. American Academy of Dermatology. How to apply sunscreen. https://www.aad.org/dermatology-a-to-z/health-and-beauty/general-skin-care/sun-protection/how-to-apply-sunscreen
+6. Cleveland Clinic. Understanding Skin Types. https://health.clevelandclinic.org/understanding-skin-types (sumber sekunder, bukan peer-reviewed).
+7. Smith R. Tesseract OCR engine (lewat Tesseract.js 7.0.0, Apache-2.0). https://github.com/naptha/tesseract.js [ISI: rujukan paper Tesseract bila dipakai.]
+
+## Lampiran (dikerjakan tim, bukan oleh draf ini)
+
+- **Formulir kontribusi** per anggota: harus diisi dan disetujui semua anggota.
+- **Deklarasi penggunaan GenAI:** harus jujur. Proyek ini memakai asisten AI untuk menulis dan memperbaiki kode, mengusulkan arsitektur, membuat draf dokumen, serta menjalankan evaluasi OCR; tim memverifikasi, menyunting, dan bertanggung jawab atas hasilnya. Batas aturan: AI maksimal 50% proses kerja dan tidak boleh menggantikan analisis masalah, formulasi masalah AI, desain solusi, keputusan, evaluasi, dan pemikiran kritis tim. Tim perlu menilai sendiri apakah proporsinya memenuhi batas itu.
