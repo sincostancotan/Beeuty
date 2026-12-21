@@ -15,7 +15,7 @@ def parse(body):
     """Text -> normalised INCI list. OCR output must go through here and be confirmed by the user."""
     text = re.sub(r"^\s*(ingredients?|komposisi)\s*:?", "", body["text"], flags=re.I).replace("\n", " ")
     items = []
-    for r in (t.strip() for t in text.split(",") if t.strip()):
+    for r in kb.split_inci(text):
         inci, how = kb.normalise(r)
         items.append({"raw": r, "inci": inci, "match": how})
     return {"items": items, "unknown": sum(i["match"] == "unknown" for i in items)}
@@ -39,7 +39,7 @@ def starter_routine(body):
         for step in out["steps"]["AM"] + out["steps"]["PM"]:
             must = "salicylic acid" if step["type"] == "treatment" else None
             if step["type"] not in cache:
-                cache[step["type"]] = products.find(step["type"], prof, budget, 3, must)
+                cache[step["type"]] = products.find(step["type"], prof, budget, 3, must, args.get("skin_type"))
             step["examples"] = cache[step["type"]]
     return out
 
@@ -54,7 +54,8 @@ def alternatives(body):
 
 def catalog(body):
     return products.search(body.get("q", ""), body.get("type", "all"), body.get("budget", "bebas"), Profile(**(body.get("profile") or {})),
-                           body.get("cursor", 0), min(int(body.get("limit", 12)), 30), body.get("hide_unfit", True))
+                           body.get("cursor", 0), min(int(body.get("limit", 12)), 30), body.get("hide_unfit", True),
+                           body.get("market", "all"))
 
 
 ROUTES = {

@@ -80,7 +80,13 @@ export default function Foto() {
         return;
       }
       const { canvas: crop, ox, oy } = cropFace(src, face);
-      const issues = photoQuality(crop).issues;
+      const q = photoQuality(crop, Math.max(face.box.w, face.box.h));
+      if (q.block) {
+        setStatus(q.block);
+        setBusy(false);
+        return;
+      }
+      const issues = q.warn;
       if (!face.frontal) issues.push("Wajah tidak menghadap lurus ke depan. Hasil per area bisa kurang tepat.");
       setStatus("Mengunduh model deteksi jerawat (sekali saja, 37 MB)...");
       const lesions = await detectLesions(crop, (mb) => setStatus(`Mengunduh model... ${mb.toFixed(0)} MB`));

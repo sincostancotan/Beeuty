@@ -1,14 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { catalog, type CatalogItem } from "@/lib/api";
+import { catalog, formatPrice, NO_INCI, type CatalogItem } from "@/lib/api";
 import ProfileBanner from "@/components/ProfileBanner";
-import { loadProfile, loadShelf, saveProfile, saveShelf } from "@/lib/storage";
+import { loadProfile, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
 
-const TYPES = [["all", "Semua"], ["cleanser", "Pembersih"], ["moisturizer", "Pelembap"], ["sunscreen", "Sunscreen"], ["treatment", "Treatment"]] as const;
-const TYPE_LABEL: Record<string, string> = { cleanser: "Pembersih", moisturizer: "Pelembap", sunscreen: "Sunscreen", treatment: "Treatment" };
-const SLOT = { cleanser: "both", moisturizer: "both", sunscreen: "AM", treatment: "PM" } as const;
+const TYPES = [["all", "Semua"], ["cleanser", "Pembersih"], ["toner", "Toner"], ["moisturizer", "Pelembap"], ["sunscreen", "Sunscreen"], ["treatment", "Treatment"], ["mask", "Masker"]] as const;
+const TYPE_LABEL: Record<string, string> = { cleanser: "Pembersih", toner: "Toner", moisturizer: "Pelembap", sunscreen: "Sunscreen", treatment: "Treatment", mask: "Masker" };
+const SLOT = { cleanser: "both", toner: "both", moisturizer: "both", sunscreen: "AM", treatment: "PM", mask: "PM" } as const;
 const BUDGETS = [["bebas", "Semua harga"], ["hemat", "Hemat"], ["sedang", "Menengah"]] as const;
+const MARKETS = [["all", "Semua"], ["ID", "Indonesia"], ["US", "Amerika"]] as const;
+const SKIN_ID: Record<Skin["type"], string> = { oily: "berminyak", dry: "kering", normal: "normal", combination: "kombinasi" };
 const VCLASS: Record<string, string> = { Cocok: "v-ok", "Cocok dengan catatan": "v-warn", "Kurang disarankan saat ini": "v-orange", Hindari: "v-bad" };
 
 export default function Produk() {
@@ -16,6 +18,8 @@ export default function Produk() {
   const [dq, setDq] = useState("");
   const [type, setType] = useState("all");
   const [budget, setBudget] = useState("bebas");
+  const [market, setMarket] = useState("all");
+  const [skin, setSkin] = useState<Skin["type"] | null>(null);
   const [hide, setHide] = useState(true);
   const [items, setItems] = useState<CatalogItem[]>([]);
   const [cursor, setCursor] = useState(0);
@@ -34,6 +38,7 @@ export default function Produk() {
     if (u.get("q")) setQ(u.get("q")!);
     setInShelf(loadShelf().map((p) => p.name));
     setRedFlag(loadProfile().red_flag);
+    setSkin(loadSkin()?.type ?? null);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
   useEffect(() => {
@@ -47,7 +52,7 @@ export default function Produk() {
     setErr("");
     try {
       const profile = loadProfile();
-      const r = await catalog({ q: dq, type, budget, cursor: from, hide_unfit: hide && !profile.red_flag, profile });
+      const r = await catalog({ q: dq, type, budget, market, cursor: from, hide_unfit: hide && !profile.red_flag, profile });
       if (id !== req.current) return;
       setItems((prev) => (replace ? r.items : [...prev, ...r.items]));
       setCursor(r.next);
@@ -58,7 +63,7 @@ export default function Produk() {
       if (id === req.current) setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi.");
     }
     if (id === req.current) setBusy(false);
-  }, [dq, type, budget, hide]);
+  }, [dq, type, budget, market, hide]);
   useEffect(() => {
     void load(0, true); // eslint-disable-line react-hooks/set-state-in-effect -- refetch whenever a filter changes
   }, [load]);
@@ -102,13 +107,16 @@ export default function Produk() {
         <div className="chips" role="group" aria-label="Anggaran">
           {BUDGETS.map(([v, l]) => <button key={v} className="chip" aria-pressed={budget === v} onClick={() => setBudget(v)}>{l}</button>)}
         </div>
+        <div className="chips" role="group" aria-label="Asal produk">
+          {MARKETS.map(([v, l]) => <button key={v} className="chip" aria-pressed={market === v} onClick={() => setMarket(v)}>{l}</button>)}
+        </div>
         {!redFlag && (
           <label className="check">
             <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} />
             <span>Sembunyikan produk yang tidak cocok untukku (alergi, kehamilan, bahan terlarang)</span>
           </label>
         )}
-        <p className="muted">Anggaran relatif terhadap harga di dalam jenis produknya, bukan nilai rupiah.</p>
+        <p className="muted">Anggaran relatif terhadap harga di dalam jenis produk dan asal produknya (rupiah dan dolar tidak dibandingkan langsung).</p>
       </section>
 
       {err && <p role="alert" style={{ color: "var(--bad-bd)" }}>{err}</p>}
@@ -119,22 +127,44 @@ export default function Produk() {
       <div className="prod-list">
         {items.map((i) => {
           const name = fullName(i);
+          const noInci = i.verdict === NO_INCI;
+          const stat = skin ? i.fd?.[skin] : undefined;
           return (
             <article key={i.id} className="card prod">
-              <p className="eyebrow">{i.brand} · {TYPE_LABEL[i.type] ?? i.type}</p>
+              <p className="eyebrow">{i.brand} · {TYPE_LABEL[i.type] ?? i.type} · {i.market === "ID" ? "Indonesia" : "AS"}</p>
               <h3>{i.name}</h3>
               <p className="prod-meta">
-                <span className="muted">US${i.price_usd}</span>
-                {i.verdict !== "Tidak ada verdict" && <span className={`vbadge ${VCLASS[i.verdict] ?? ""}`}>{i.verdict}{i.score !== null ? ` · ${i.score}` : ""}</span>}
+                <span className="muted">{formatPrice(i)}</span>
+                {noInci ? <span className="vbadge">Bahan belum tersedia, tidak bisa dicek</span>
+                  : i.verdict !== "Tidak ada verdict" && <span className={`vbadge ${VCLASS[i.verdict] ?? ""}`}>{i.verdict}{i.score !== null ? ` · ${i.score}` : ""}</span>}
               </p>
+              {(i.bpom || i.rating != null) && (
+                <p className="muted">
+                  {i.bpom && <>BPOM {i.bpom}{i.bpom_registry ? " (tercatat di registry pihak ketiga, belum dicek ke cekbpom)" : " (belum dicek ke cekbpom)"}</>}
+                  {i.bpom && i.rating != null && " · "}
+                  {i.rating != null && <>Rating Sociolla {i.rating}{i.reviews ? ` dari ${i.reviews} ulasan` : ""}</>}
+                </p>
+              )}
+              {stat && stat.n >= 10 && skin && (
+                <p className="muted">{Math.round(stat.rec * 100)}% pengulas kulit {SKIN_ID[skin]} merekomendasikan (n={stat.n}, Female Daily/Sociolla)</p>
+              )}
+              {i.for_skin && <p className="muted">Untuk kulit {i.for_skin.toLowerCase()}{i.concern ? `, masalah: ${i.concern.toLowerCase()}` : ""} (label dataset)</p>}
               {i.reasons.length > 0 && <p className="muted">{i.reasons[0]}</p>}
-              <details>
-                <summary className="muted" style={{ cursor: "pointer" }}>Daftar bahan ({i.ingredients.length})</summary>
-                <p className="muted" style={{ marginTop: "0.4rem" }}>{i.ingredients.join(", ")}</p>
-              </details>
+              {!noInci && (
+                <details>
+                  <summary className="muted" style={{ cursor: "pointer" }}>Daftar bahan ({i.ingredients.length})</summary>
+                  <p className="muted" style={{ marginTop: "0.4rem" }}>{i.ingredients.join(", ")}</p>
+                </details>
+              )}
               <div className="btn-row">
-                <button className="btn btn-primary" disabled={inShelf.includes(name)} onClick={() => addToShelf(i)}>{inShelf.includes(name) ? "Di rak" : "Ke rak"}</button>
-                <Link href="/cek" className="btn" onClick={() => { try { sessionStorage.setItem("beeuty.prefill", i.ingredients.join(", ")); } catch {} }}>Cek detail</Link>
+                {noInci ? (
+                  i.url && <a className="btn" href={i.url} target="_blank" rel="noopener noreferrer">Lihat di Sociolla</a>
+                ) : (
+                  <>
+                    <button className="btn btn-primary" disabled={inShelf.includes(name)} onClick={() => addToShelf(i)}>{inShelf.includes(name) ? "Di rak" : "Ke rak"}</button>
+                    <Link href="/cek" className="btn" onClick={() => { try { sessionStorage.setItem("beeuty.prefill", i.ingredients.join(", ")); } catch {} }}>Cek detail</Link>
+                  </>
+                )}
               </div>
             </article>
           );
@@ -145,7 +175,7 @@ export default function Produk() {
       {!busy && !done && items.length > 0 && <div className="btn-row"><button className="btn" onClick={() => void load(cursor, false)}>Muat lebih banyak</button></div>}
       {!busy && items.length > 0 && <p className="muted">{done ? "Semua hasil sudah tampil." : `Dari sekitar ${matches} produk yang cocok dengan filter.`}</p>}
 
-      <p className="muted">Data contoh: 620 produk Sephora (pasar AS), harga dalam USD, bukan produk Indonesia, dan tanpa data halal atau nomor BPOM. Verdict hanya membaca daftar bahan dan bukan rekomendasi medis.</p>
+      <p className="muted">Sumber data (dataset publik di Kaggle dan GitHub): 91 produk Sociolla dengan daftar bahan dan nomor BPOM, sekitar 2.800 produk katalog Sociolla tanpa daftar bahan, 185 produk dataset skincare Kaggle, dan 620 produk Sephora AS. Statistik pengulas diringkas dari ulasan Female Daily dan Sociolla; teks ulasan tidak ditampilkan. Tidak ada data halal. Verdict hanya membaca daftar bahan dan bukan rekomendasi medis.</p>
     </main>
   );
 }

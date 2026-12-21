@@ -1,1 +1,120 @@
-{"A_base": {"raw": "", "text": "", "ms": 853, "angle": 0, "polarity": -1, "pscore": 0}, "B_otsu": {"raw": "", "text": "", "ms": 565, "angle": 0, "polarity": -1, "pscore": 0}, "C_prep": {"raw": "", "text": "", "ms": 2383, "angle": 0, "polarity": -1, "pscore": -0.5240355094602264}, "D_skew": {"raw": "", "text": "", "ms": 2851, "angle": -32, "polarity": -1, "pscore": -0.5240355094602264}, "E_skew3200": {"raw": "", "text": "", "ms": 4255, "angle": -32, "polarity": -1, "pscore": -0.5229770008212211}, "F_skew_psm6_wl": {"raw": "San,\n. Sm j\n Fo) H 35 ii i\n dH\nI S. SIs 2 droff\n     M by . is Fades\n i il iA\n        HO) I of Bel iit\nIE  8 hy iiy me\nfret E + Hi JH\nFig iT i i Ul\nies 25 ay\nKd IN Ji\nhe, 9 Su  J /\nJ 0 fe  if 5\na S   i  J\nili 2)   if  F\nify 7  iy\n'     /\noy\n", "text": "San, SIs 2 droff M by . is Fades i il iA HO) I of Bel iit IE 8 hy iiy me fret E + Hi JH Fig iT i i Ul ies 25 ay Kd IN Ji he, 9 Su J / J 0 fe if 5 a S i J ili 2) if F ify 7 iy ' / oy", "ms": 4780, "angle": -32, "polarity": -1, "pscore": -0.5240355094602264}, "G_skew_bin": {"raw": "", "text": "", "ms": 2274, "angle": -32, "polarity": -1, "pscore": -0.5240355094602264}, "H_skew_psm4": {"raw": "", "text": "", "ms": 2897, "angle": -32, "polarity": -1, "pscore": -0.5240355094602264}, "__done": true, "L_skew3200_bothpol": {"raw": "Si  IN .    LJ\n/      v LJ\n\na INAVIOS\n. I0XOHQAN\n\nJI By PN\nY        1:\nJIS HOARE CUS\nL J     °     hit\n1   acm.  oi\n- Bueye     4    egos   0 0\n\n1\n\nTAUNG-1-10-m13;\nLIV] « 31 N90)\nWNSINOWW\n\n=e\n\n5  -\n\nor\n\nA o [=]\n0 NOOO AY Ou\nAR GLY» 7)\nCian]  1980\n\nWILL /\nR00 Uhr Ais\n\n* NOD 130 Ol\nof\n\nss, coma\nO\n(Vozriso0n\n\"W201 00\nMITE AS\nse\n\n", "text": "LJ / v LJ a INAVIOS, I0XOHQAN JI By PN Y 1 JIS HOARE CUS L J hit 1 acm. oi - Bueye 4 egos 0 0 1 TAUNG-1-10-m13, LIV 31 N90) WNSINOWW e 5 or A o 0 NOOO AY Ou AR GLY 7) Cian 1980 WILL / R00 Uhr Ais NOD 130 Ol of ss, coma O (Vozriso0n W201 00 MITE AS se", "ms": 4575, "angle": -24, "polarity": -1, "pscore": -0.5229770008212211}}
+{
+ "A_base": {
+  "raw": "",
+  "text": "",
+  "ms": 853,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "B_otsu": {
+  "raw": "",
+  "text": "",
+  "ms": 565,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "C_prep": {
+  "raw": "",
+  "text": "",
+  "ms": 2383,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": -0.5240355094602264
+ },
+ "D_skew": {
+  "raw": "",
+  "text": "",
+  "ms": 2851,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.5240355094602264
+ },
+ "E_skew3200": {
+  "raw": "",
+  "text": "",
+  "ms": 4255,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.5229770008212211
+ },
+ "F_skew_psm6_wl": {
+  "raw": "San,\n. Sm j\n Fo) H 35 ii i\n dH\nI S. SIs 2 droff\n     M by . is Fades\n i il iA\n        HO) I of Bel iit\nIE  8 hy iiy me\nfret E + Hi JH\nFig iT i i Ul\nies 25 ay\nKd IN Ji\nhe, 9 Su  J /\nJ 0 fe  if 5\na S   i  J\nili 2)   if  F\nify 7  iy\n'     /\noy\n",
+  "text": "San, SIs 2 droff M by . is Fades i il iA HO) I of Bel iit IE 8 hy iiy me fret E + Hi JH Fig iT i i Ul ies 25 ay Kd IN Ji he, 9 Su J / J 0 fe if 5 a S i J ili 2) if F ify 7 iy ' / oy",
+  "ms": 4780,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.5240355094602264
+ },
+ "G_skew_bin": {
+  "raw": "",
+  "text": "",
+  "ms": 2274,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.5240355094602264
+ },
+ "H_skew_psm4": {
+  "raw": "",
+  "text": "",
+  "ms": 2897,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.5240355094602264
+ },
+ "__done": true,
+ "L_skew3200_bothpol": {
+  "raw": "Si  IN .    LJ\n/      v LJ\n\na INAVIOS\n. I0XOHQAN\n\nJI By PN\nY        1:\nJIS HOARE CUS\nL J     °     hit\n1   acm.  oi\n- Bueye     4    egos   0 0\n\n1\n\nTAUNG-1-10-m13;\nLIV] « 31 N90)\nWNSINOWW\n\n=e\n\n5  -\n\nor\n\nA o [=]\n0 NOOO AY Ou\nAR GLY» 7)\nCian]  1980\n\nWILL /\nR00 Uhr Ais\n\n* NOD 130 Ol\nof\n\nss, coma\nO\n(Vozriso0n\n\"W201 00\nMITE AS\nse\n\n",
+  "text": "LJ / v LJ a INAVIOS, I0XOHQAN JI By PN Y 1 JIS HOARE CUS L J hit 1 acm. oi - Bueye 4 egos 0 0 1 TAUNG-1-10-m13, LIV 31 N90) WNSINOWW e 5 or A o 0 NOOO AY Ou AR GLY 7) Cian 1980 WILL / R00 Uhr Ais NOD 130 Ol of ss, coma O (Vozriso0n W201 00 MITE AS se",
+  "ms": 4575,
+  "angle": -24,
+  "polarity": -1,
+  "pscore": -0.5229770008212211
+ },
+ "R_pp_default": {
+  "text": "to tnepreviousversionwithacartonbox. dan juga Cicaplast Balm B5 T100ml FR-MB497901 ng Na Jakarta- -Indonesia RECOMMENDED? WHY AREWE 3 e100ml"
+ },
+ "R_pp_1600": {
+  "text": "to tnepreviousversionwithacartonbox. dan juga Cicaplast Balm B5 T100ml FR-MB497901 ng Na Jakarta- -Indonesia RECOMMENDED? WHY AREWE 3 e100ml"
+ },
+ "R_en": {
+  "text": "to tne previous version witn a carton box. dan juga Cicaplast Balm 65 T100ml FR -MB497901 ng va Jakarta- -Indonesia RECOMMENDED? WHYAREWE 3 e100ml"
+ },
+ "R_en_det": {
+  "text": "Didistribusi Jangan dan juga t 390307 diap Cicaplast Balm 65 T100ml FR -MB497901 to ne previouversonwit a carton bo. NC14250100034 AQUA/WATER/ C Jakarta- -Indonesia -free Scan.me. SNONNO RECOMMENDED? WHYAREWE Di5 e100ml"
+ },
+ "R_en_1600": {
+  "text": "to tne previous version witn a carton box. dan juga Cicaplast Balm 65 T100ml FR -MB497901 ng va Jakarta- -Indonesia RECOMMENDED? WHYAREWE 3 e100ml"
+ },
+ "L_skew3200_bothpol+fix": {
+  "text": "LJ / v LJ a INAVIOS, I0XOHQAN JI By PN Y 1 JIS HOARE CUS L J hit 1 acm. oi - Bueye 4 egos 0 0 1 TAUNG-1-10-m, 13, LIV 31 N90) WNSINOWW e 5 or A o 0 NOOO AY Ou AR GLY 7) Cian 1980 WILL / R00 Uhr Ais NOD 130 Ol of ss, coma O (Vozriso, 0n W201 00 MITE AS se"
+ },
+ "R_pp_default+fix": {
+  "text": "to tnepreviousversionwithacartonbox. dan juga Cicaplast Balm B5 T100ml FR-MB497901 ng Na Jakarta- -Indonesia RECOMMENDED? WHY AREWE 3 e, 100ml"
+ },
+ "R_en+fix": {
+  "text": "to tne previous version witn a carton box. dan juga Cicaplast Balm 65 T100ml FR -MB497901 ng va Jakarta- -Indonesia RECOMMENDED? WHYAREWE 3 e, 100ml"
+ },
+ "R_en_det+fix": {
+  "text": "Didistribusi Jangan dan juga t 390307 diap Cicaplast Balm 65 T100ml FR -MB497901 to ne previouversonwit a carton bo. NC14250100034 AQUA/WATER/ C Jakarta- -Indonesia -free Scan.me. SNONNO RECOMMENDED? WHYAREWE Di, 5 e, 100ml"
+ },
+ "R_en_det_prep": {
+  "text": "Didistribusi oleh : BPOm No. KEGUNAAN : Cicaplast Balm S5 T100ml FR - MB497901 LEAFEXTRACI to tne previous version witn a carton box. NC14250100034 PENTAERYTHRITYL A ETHYLENEDIAMINE ! LICA:ALUMINUM HYDROXIDE NGREDIENTSAQUA/WATER/EAUYDROGENATED POLYISOBUTENE. AMAYS STARCH/CORN STARCHPROP : 021-29886899 : 3-5. Post-tattoo suftaile  Jakarta - -Indonesia 7891 Scan me. RECOMMANDEI ON NOUS. RECOMMENDED? WHY ARE WE moi. FIL tnpat a N70051 nindaoea 270L 14700) Posay Distribution reservee aux depos e100 mla Laxrsooire Cart W12"
+ },
+ "R_en_det_prep+fix": {
+  "text": "Didistribusi oleh : BPOm No. KEGUNAAN : Cicaplast Balm S5 T100ml FR - MB497901 LEAFEXTRACI to tne previous version witn a carton box. NC14250100034 PENTAERYTHRITYL A ETHYLENEDIAMINE ! LICA:ALUMINUM HYDROXIDE NGREDIENTSAQUA/WATER/EAUYDROGENATED POLYISOBUTENE. AMAYS STARCH/CORN STARCHPROP : 021-29886899 : 3-5. Post-tattoo suftaile  Jakarta - -Indonesia 7891 Scan me. RECOMMANDEI ON NOUS. RECOMMENDED? WHY ARE WE moi. FIL tnpat a N70051 nindaoea 270L 14700) Posay Distribution reservee aux depos e, 100 mla Laxrsooire Cart W12"
+ },
+ "R_en_det_blk": {
+  "text": "dan juga t Cicaplast Balm 65 T100ml FR -MB497901 390307 Didistribusi AQUA/WATER/ Jangan to ne previouversonwit a carton bo. diap NC14250100034 C Jakarta- -Indonesia -free Scan.me. SNONNO RECOMMENDED? Di5 WHYAREWE e100ml"
+ },
+ "R_en_det_prep_blk": {
+  "text": "KEGUNAAN : Cicaplast Balm S5 T100ml FR - MB497901 Didistribusi oleh : AMAYS STARCH/CORN STARCHPROP BPOm No. to tne previous version witn a carton box. NGREDIENTSAQUA/WATER/EAUYDROGENATED POLYISOBUTENE. RECOMMENDED? Distribution reservee aux depos NC14250100034 : 021-29886899 : LEAFEXTRACI LICA:ALUMINUM HYDROXIDE A ETHYLENEDIAMINE ! PENTAERYTHRITYL Post-tattoo suftaile 3-5.  Jakarta - -Indonesia 7891 WHY ARE WE ON NOUS. Scan me. moi. RECOMMANDEI a 270L FIL e100 mla tnpat nindaoea N70051 14700) Posay Laxrsooire Cart W12"
+ },
+ "R_en_det_blk+fix": {
+  "text": "dan juga t Cicaplast Balm 65 T100ml FR -MB497901 390307 Didistribusi AQUA/WATER/ Jangan to ne previouversonwit a carton bo. diap NC14250100034 C Jakarta- -Indonesia -free Scan.me. SNONNO RECOMMENDED? Di, 5 WHYAREWE e, 100ml"
+ },
+ "R_en_det_prep_blk+fix": {
+  "text": "KEGUNAAN : Cicaplast Balm S5 T100ml FR - MB497901 Didistribusi oleh : AMAYS STARCH/CORN STARCHPROP BPOm No. to tne previous version witn a carton box. NGREDIENTSAQUA/WATER/EAUYDROGENATED POLYISOBUTENE. RECOMMENDED? Distribution reservee aux depos NC14250100034 : 021-29886899 : LEAFEXTRACI LICA:ALUMINUM HYDROXIDE A ETHYLENEDIAMINE ! PENTAERYTHRITYL Post-tattoo suftaile 3-5.  Jakarta - -Indonesia 7891 WHY ARE WE ON NOUS. Scan me. moi. RECOMMANDEI a 270L FIL e, 100 mla tnpat nindaoea N70051 14700) Posay Laxrsooire Cart W12"
+ }
+}

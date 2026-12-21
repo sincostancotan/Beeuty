@@ -1,1 +1,120 @@
-{"A_base": {"raw": "advil waa\npo\n", "text": "advil waa po", "ms": 509, "angle": 0, "polarity": -1, "pscore": 0}, "B_otsu": {"raw": "fark wn SRE\npr\n", "text": "fark wn SRE pr", "ms": 330, "angle": 0, "polarity": -1, "pscore": 0}, "C_prep": {"raw": "", "text": "", "ms": 959, "angle": 0, "polarity": -1, "pscore": -0.6074572968332774}, "D_skew": {"raw": "", "text": "", "ms": 1572, "angle": -32, "polarity": -1, "pscore": -0.6074572968332774}, "E_skew3200": {"raw": "", "text": "", "ms": 2645, "angle": -32, "polarity": -1, "pscore": -0.608275604441184}, "F_skew_psm6_wl": {"raw": "X\n-  Ii\nh   2,\n-\nff a\nAY  a\nj 4   3 A  Fa\ny   x   Fao\nhd  -  Pr.\n14  3  S8s fgs\ngF  Ss8 55 3\nTy  - 2 8 F-\n   s5e TE Fad 3\nSx% -  38 5 /-\nS   -  3\nBh          SS 8  S23  SS z/2\n           oS  cS SF Ss\nS    s\nSSP se gt  IE\n Xx  8 --  Hy -\n       S35  S 3  ax 3\nS23  SJ  3  o\nS2A  o o 33 NR\nSS 3s 2F 3\n     SEX 2  23  -\n) 3   Ta Ss  S Ny\n N     ERE  I -\n-     s 3 NS X  SZ\n9 3 8D  /-\nh 4    233 OP Sa a /Z\nS08 FF pr 8\n(   SEAN Fa 3 a S\nF has  So a 3\nFI  3   z\nF3f +2 f5 2\nS2S  s    sg\nFSO  - nll -\n.  i585 3 NIE\nS33  SO ao a\nSe   5   5\ns32  a A gs\nfy 5 5F\n23  S 3 sa 3  La\n  SE se a\n  J   IN  S 3 3\ni   FIN ss Ss S\n9  -  cs 8 S\nE33 7 47 as s\nfs ig Fa\n Sa Sx FF s\nSES g3 EZW\n-         g  TN. TF\n  gy S s\nFS  g8 S 3 FE\nXz    2  F\n8   3 LJ 3\nHi\nir J\n4      3\ni 3\n7  F. id\ny eo\nra. 4\n", "text": "ff a AY a j 4 3 A Fa y x Fao hd - Pr. 14 3 S8s fgs gF Ss8 55 3 Ty - 2 8 Fs5e TE Fad 3 Sx - 38 5 /S - 3 Bh SS 8 S23 SS z/2 oS cS SF Ss S s SSP se gt IE Xx 8 -- Hy S35 S 3 ax 3 S23 SJ 3 o S2A o o 33 NR SS 3s 2F 3 SEX 2 23 ) 3 Ta Ss S Ny N ERE I - s 3 NS X SZ 9 3 8D /h 4 233 OP Sa a /Z S08 FF pr 8 ( SEAN Fa 3 a S F has So a 3 FI 3 z F3f +2 f5 2 S2S s sg FSO - nll . i585 3 NIE S33 SO ao a Se 5 5 s32 a A gs fy 5 5F 23 S 3 sa 3 La SE se a J IN S 3 3 i FIN ss Ss S 9 - cs 8 S E33 7 47 as s fs ig Fa Sa Sx FF s SES g3 EZW - g TN", "ms": 4893, "angle": -32, "polarity": -1, "pscore": -0.6074572968332774}, "G_skew_bin": {"raw": "", "text": "", "ms": 1505, "angle": -32, "polarity": -1, "pscore": -0.6074572968332774}, "H_skew_psm4": {"raw": "", "text": "", "ms": 1959, "angle": -32, "polarity": -1, "pscore": -0.6074572968332774}, "__done": true, "L_skew3200_bothpol": {"raw": "MASK\n\nWORT GEL\n\ngwort Gel Mask diformulasikan dengan tiga\n\nAcnaway Mu                                                   b\nAhan Utama, jepery\nDIRECTIONS                                                                       I\n\nDieskan Acnaway Mugwort Gel Mask secara merata pada kulit k\nering,\n\nturang lebih 10-15 menit. Bilas dengan air dengan lembut. Gunakan Hindan LUT.\n      an               .\n\n3 a soma\nCAUTION                                  ——\n\nHanya untuk penggunaan luar, hindari kontak den\n;                                an\nperlanjut, konsultasikan dengan dokter. Jauhkan ori nghasen sat\n“an\n\nINGREDIENTS\nAqua, Butylene Glycol, Betaine PEG/PPG-17/6 Co\nb          2                       polymer, Acrylates/C10-30 Alkyl Acrylate\npPG-S-Ceteth-20, Hydroxyacetophenone, Camellia Sinensis Leaf, Aloe a        —_— -\nWacnamide, Bakuchiol, Caprylhydroxamic Acid, Ethylhexylglycenn, Dipotassium Po Ne Monge 1\nJ                      ie, |) feet\n\n", "text": "Aqua, Butylene Glycol, Betaine PEG/PPG-17/6 Co b 2 polymer, Acrylates/C10-30 Alkyl Acrylate pPG-S-Ceteth-20, Hydroxyacetophenone, Camellia Sinensis Leaf, Aloe a Wacnamide, Bakuchiol, Caprylhydroxamic Acid, Ethylhexylglycenn, Dipotassium Po Ne Monge 1 J ie, ) feet", "ms": 4249, "angle": -17, "polarity": -1, "pscore": -0.608275604441184}}
+{
+ "A_base": {
+  "raw": "advil waa\npo\n",
+  "text": "advil waa po",
+  "ms": 509,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "B_otsu": {
+  "raw": "fark wn SRE\npr\n",
+  "text": "fark wn SRE pr",
+  "ms": 330,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "C_prep": {
+  "raw": "",
+  "text": "",
+  "ms": 959,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": -0.6074572968332774
+ },
+ "D_skew": {
+  "raw": "",
+  "text": "",
+  "ms": 1572,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.6074572968332774
+ },
+ "E_skew3200": {
+  "raw": "",
+  "text": "",
+  "ms": 2645,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.608275604441184
+ },
+ "F_skew_psm6_wl": {
+  "raw": "X\n-  Ii\nh   2,\n-\nff a\nAY  a\nj 4   3 A  Fa\ny   x   Fao\nhd  -  Pr.\n14  3  S8s fgs\ngF  Ss8 55 3\nTy  - 2 8 F-\n   s5e TE Fad 3\nSx% -  38 5 /-\nS   -  3\nBh          SS 8  S23  SS z/2\n           oS  cS SF Ss\nS    s\nSSP se gt  IE\n Xx  8 --  Hy -\n       S35  S 3  ax 3\nS23  SJ  3  o\nS2A  o o 33 NR\nSS 3s 2F 3\n     SEX 2  23  -\n) 3   Ta Ss  S Ny\n N     ERE  I -\n-     s 3 NS X  SZ\n9 3 8D  /-\nh 4    233 OP Sa a /Z\nS08 FF pr 8\n(   SEAN Fa 3 a S\nF has  So a 3\nFI  3   z\nF3f +2 f5 2\nS2S  s    sg\nFSO  - nll -\n.  i585 3 NIE\nS33  SO ao a\nSe   5   5\ns32  a A gs\nfy 5 5F\n23  S 3 sa 3  La\n  SE se a\n  J   IN  S 3 3\ni   FIN ss Ss S\n9  -  cs 8 S\nE33 7 47 as s\nfs ig Fa\n Sa Sx FF s\nSES g3 EZW\n-         g  TN. TF\n  gy S s\nFS  g8 S 3 FE\nXz    2  F\n8   3 LJ 3\nHi\nir J\n4      3\ni 3\n7  F. id\ny eo\nra. 4\n",
+  "text": "ff a AY a j 4 3 A Fa y x Fao hd - Pr. 14 3 S8s fgs gF Ss8 55 3 Ty - 2 8 Fs5e TE Fad 3 Sx - 38 5 /S - 3 Bh SS 8 S23 SS z/2 oS cS SF Ss S s SSP se gt IE Xx 8 -- Hy S35 S 3 ax 3 S23 SJ 3 o S2A o o 33 NR SS 3s 2F 3 SEX 2 23 ) 3 Ta Ss S Ny N ERE I - s 3 NS X SZ 9 3 8D /h 4 233 OP Sa a /Z S08 FF pr 8 ( SEAN Fa 3 a S F has So a 3 FI 3 z F3f +2 f5 2 S2S s sg FSO - nll . i585 3 NIE S33 SO ao a Se 5 5 s32 a A gs fy 5 5F 23 S 3 sa 3 La SE se a J IN S 3 3 i FIN ss Ss S 9 - cs 8 S E33 7 47 as s fs ig Fa Sa Sx FF s SES g3 EZW - g TN",
+  "ms": 4893,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.6074572968332774
+ },
+ "G_skew_bin": {
+  "raw": "",
+  "text": "",
+  "ms": 1505,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.6074572968332774
+ },
+ "H_skew_psm4": {
+  "raw": "",
+  "text": "",
+  "ms": 1959,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.6074572968332774
+ },
+ "__done": true,
+ "L_skew3200_bothpol": {
+  "raw": "MASK\n\nWORT GEL\n\ngwort Gel Mask diformulasikan dengan tiga\n\nAcnaway Mu                                                   b\nAhan Utama, jepery\nDIRECTIONS                                                                       I\n\nDieskan Acnaway Mugwort Gel Mask secara merata pada kulit k\nering,\n\nturang lebih 10-15 menit. Bilas dengan air dengan lembut. Gunakan Hindan LUT.\n      an               .\n\n3 a soma\nCAUTION                                  ——\n\nHanya untuk penggunaan luar, hindari kontak den\n;                                an\nperlanjut, konsultasikan dengan dokter. Jauhkan ori nghasen sat\n“an\n\nINGREDIENTS\nAqua, Butylene Glycol, Betaine PEG/PPG-17/6 Co\nb          2                       polymer, Acrylates/C10-30 Alkyl Acrylate\npPG-S-Ceteth-20, Hydroxyacetophenone, Camellia Sinensis Leaf, Aloe a        —_— -\nWacnamide, Bakuchiol, Caprylhydroxamic Acid, Ethylhexylglycenn, Dipotassium Po Ne Monge 1\nJ                      ie, |) feet\n\n",
+  "text": "Aqua, Butylene Glycol, Betaine PEG/PPG-17/6 Co b 2 polymer, Acrylates/C10-30 Alkyl Acrylate pPG-S-Ceteth-20, Hydroxyacetophenone, Camellia Sinensis Leaf, Aloe a Wacnamide, Bakuchiol, Caprylhydroxamic Acid, Ethylhexylglycenn, Dipotassium Po Ne Monge 1 J ie, ) feet",
+  "ms": 4249,
+  "angle": -17,
+  "polarity": -1,
+  "pscore": -0.608275604441184
+ },
+ "R_pp_default": {
+  "text": "CAUTION DIRECTIONS MEGWORT GEL MASK INGREDIENTS"
+ },
+ "R_pp_1600": {
+  "text": "CAUTION DIRECTIONS MEGWORT GEL MASK INGREDIENTS"
+ },
+ "R_en": {
+  "text": "CAUTION DIRECTIONS MUGWORT GEL MASK INGREDIENTS"
+ },
+ "R_en_det": {
+  "text": "CAUTION DIRECTIONS INGREDIENTS"
+ },
+ "R_en_1600": {
+  "text": "CAUTION DIRECTIONS MUGWORT GEL MASK INGREDIENTS"
+ },
+ "L_skew3200_bothpol+fix": {
+  "text": "Aqua, Butylene Glycol, Betaine PEG/PPG-17/6 Co b 2 polymer, Acrylates/C10-30 Alkyl Acrylate pPG-S-Ceteth-20, Hydroxyacetophenone, Camellia Sinensis Leaf, Aloe a Wacnamide, Bakuchiol, Caprylhydroxamic Acid, Ethylhexylglycenn, Dipotassium Po Ne Monge 1 J ie, ) feet"
+ },
+ "R_pp_default+fix": {
+  "text": ""
+ },
+ "R_en+fix": {
+  "text": ""
+ },
+ "R_en_det+fix": {
+  "text": ""
+ },
+ "R_en_det_prep": {
+  "text": "CAUTION DIRECTIONS PP-5-Ceteth-20, Hydroxyacetophenone,( INGREDIENTS"
+ },
+ "R_en_det_prep+fix": {
+  "text": ""
+ },
+ "R_en_det_blk": {
+  "text": "DIRECTIONS INGREDIENTS CAUTION"
+ },
+ "R_en_det_prep_blk": {
+  "text": "CAUTION DIRECTIONS INGREDIENTS PP-5-Ceteth-20, Hydroxyacetophenone,("
+ },
+ "R_en_det_blk+fix": {
+  "text": "CAUTION"
+ },
+ "R_en_det_prep_blk+fix": {
+  "text": "PP-5-Ceteth-20, Hydroxyacetophenone,("
+ }
+}

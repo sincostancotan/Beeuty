@@ -73,8 +73,8 @@ def alternatives(ingredients, profile: Profile, k=5, step_type=None):
             continue
         mine_set = {kb.normalise(i)[0] for i in query}
         shared = [kb.normalise(i)[0] for i in p["ingredients"][:12] if kb.normalise(i)[0] in mine_set][:4]
-        out.append({"brand": p["brand"], "name": p["name"], "price_usd": p["price_usd"], "similarity": round(s, 3), "verdict": r["verdict"],
-                    "score": r["score"], "shared": shared, "ingredients": p["ingredients"]})
+        out.append({**products.public(p), "similarity": round(s, 3), "verdict": r["verdict"],
+                    "score": r["score"], "shared": shared})
         if len(out) == k:
             break
     return {"type": step_type, "avoided": flagged, "items": out}

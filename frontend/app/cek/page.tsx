@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { alternatives, compatibility, parseIngredients, type Alternatives, type Compat, type ParseResult, type Product } from "@/lib/api";
+import { alternatives, compatibility, formatPrice, parseIngredients, type Alternatives, type Compat, type ParseResult, type Product } from "@/lib/api";
 import LabelScanner from "@/components/LabelScanner";
 import NextStep from "@/components/NextStep";
 import ProfileBanner from "@/components/ProfileBanner";
@@ -87,6 +87,7 @@ export default function Cek() {
     setAltBusy(false);
   }
 
+  const info = Object.fromEntries((res?.ingredients ?? []).filter((i) => i.info).map((i) => [i.inci, i.info!]));
   return (
     <main className="page">
       <h1>Cek produk</h1>
@@ -155,13 +156,13 @@ export default function Cek() {
                 <ul className="list">
                   {alt.items.map((a, i) => (
                     <li key={i}>
-                      <b>{a.brand} {a.name}</b> ({a.verdict}, skor {a.score}, kemiripan {Math.round(a.similarity * 100)}%, USD {a.price_usd})
+                      <b>{a.brand} {a.name}</b> ({a.verdict}, skor {a.score}, kemiripan {Math.round(a.similarity * 100)}%, {formatPrice(a)})
                       {a.shared.length > 0 && <span className="muted"> Bahan sama: {a.shared.join(", ")}.</span>}
                     </li>
                   ))}
                 </ul>
               )}
-              <p className="muted">Kemiripan dihitung dari daftar bahan (TF-IDF dengan bobot urutan INCI), lalu setiap kandidat diperiksa mesin aturan yang sama. Basis data contoh: 620 produk Sephora (pasar AS), bukan produk Indonesia. Bukan rekomendasi medis.</p>
+              <p className="muted">Kemiripan dihitung dari daftar bahan (TF-IDF dengan bobot urutan INCI), lalu setiap kandidat diperiksa mesin aturan yang sama. Basis data contoh: 620 produk Sephora (AS) dan 91 produk Sociolla (Indonesia) yang punya daftar bahan. Bukan rekomendasi medis.</p>
             </section>
           )}
           {parsed && (
@@ -177,11 +178,16 @@ export default function Cek() {
                         <td>{i.raw}</td>
                         <td>{i.inci}</td>
                         <td className="muted">{i.match === "unknown" ? "tidak dikenal: periksa ejaan" : i.match}</td>
+                        <td>
+                          {(info[i.inci]?.fn ?? []).map((f) => <span key={f} className="chip chip-static">{f}</span>)}
+                          {(info[i.inci]?.warn ?? []).map((w) => <span key={w} className="chip chip-static chip-warn">{w}</span>)}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+              {Object.keys(info).length > 0 && <p className="muted">Fungsi dan label (Allergen, Irritant, dsb.) dari dataset Sociolla di Kaggle yang dilabel AI oleh pembuatnya. Hanya informasi: tidak memengaruhi verdict atau skor.</p>}
             </details>
           )}
           {res.verdict !== "Hindari" && res.verdict !== "Tidak ada verdict" && parsed && (

@@ -1,1 +1,120 @@
-{"A_base": {"raw": "", "text": "", "ms": 534, "angle": 0, "polarity": -1, "pscore": 0}, "B_otsu": {"raw": "", "text": "", "ms": 376, "angle": 0, "polarity": -1, "pscore": 0}, "C_prep": {"raw": "", "text": "", "ms": 1330, "angle": 0, "polarity": -1, "pscore": -0.549149954097486}, "D_skew": {"raw": "", "text": "", "ms": 2109, "angle": -32, "polarity": -1, "pscore": -0.549149954097486}, "E_skew3200": {"raw": "", "text": "", "ms": 4021, "angle": -32, "polarity": -1, "pscore": -0.548873455281799}, "F_skew_psm6_wl": {"raw": "                    2\naN 4 %      '\npo          LAN\n%  %,   % %, Z\nYh %\nis,\nAY\nad      )\n", "text": "2 aN 4 ' po LAN", "ms": 2769, "angle": -32, "polarity": -1, "pscore": -0.549149954097486}, "G_skew_bin": {"raw": "", "text": "", "ms": 1806, "angle": -32, "polarity": -1, "pscore": -0.549149954097486}, "H_skew_psm4": {"raw": "", "text": "", "ms": 2471, "angle": -32, "polarity": -1, "pscore": -0.549149954097486}, "__done": true, "L_skew3200_bothpol": {"raw": "GLOW fx\nGlow BOMB\n\nSerum - 19% Glow Booster\n\n3% Alpha Arbutin + 8% Niacinamide\n* 2% Tranexamic Acid + 5% Licorice Ext\n+ Genowhite\n\nwith 11 HA Mix + PGA\n\n20m\n\n", "text": "GLOW fx Glow BOMB Serum - 19 Glow Booster 3 Alpha Arbutin + 8 Niacinamide 2 Tranexamic Acid + 5 Licorice Ext + Genowhite with 11 HA Mix + PGA 20m", "ms": 3482, "angle": 19.5, "polarity": -1, "pscore": -0.548873455281799}}
+{
+ "A_base": {
+  "raw": "",
+  "text": "",
+  "ms": 534,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "B_otsu": {
+  "raw": "",
+  "text": "",
+  "ms": 376,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "C_prep": {
+  "raw": "",
+  "text": "",
+  "ms": 1330,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": -0.549149954097486
+ },
+ "D_skew": {
+  "raw": "",
+  "text": "",
+  "ms": 2109,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.549149954097486
+ },
+ "E_skew3200": {
+  "raw": "",
+  "text": "",
+  "ms": 4021,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.548873455281799
+ },
+ "F_skew_psm6_wl": {
+  "raw": "                    2\naN 4 %      '\npo          LAN\n%  %,   % %, Z\nYh %\nis,\nAY\nad      )\n",
+  "text": "2 aN 4 ' po LAN",
+  "ms": 2769,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.549149954097486
+ },
+ "G_skew_bin": {
+  "raw": "",
+  "text": "",
+  "ms": 1806,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.549149954097486
+ },
+ "H_skew_psm4": {
+  "raw": "",
+  "text": "",
+  "ms": 2471,
+  "angle": -32,
+  "polarity": -1,
+  "pscore": -0.549149954097486
+ },
+ "__done": true,
+ "L_skew3200_bothpol": {
+  "raw": "GLOW fx\nGlow BOMB\n\nSerum - 19% Glow Booster\n\n3% Alpha Arbutin + 8% Niacinamide\n* 2% Tranexamic Acid + 5% Licorice Ext\n+ Genowhite\n\nwith 11 HA Mix + PGA\n\n20m\n\n",
+  "text": "GLOW fx Glow BOMB Serum - 19 Glow Booster 3 Alpha Arbutin + 8 Niacinamide 2 Tranexamic Acid + 5 Licorice Ext + Genowhite with 11 HA Mix + PGA 20m",
+  "ms": 3482,
+  "angle": 19.5,
+  "polarity": -1,
+  "pscore": -0.548873455281799
+ },
+ "R_pp_default": {
+  "text": "GLOW fX 3%AlphaArbutin+8%Nlacinamide Serum·19% Glow Booster Glow BOMB with11HAMix+PGA +Genowhite e20ml"
+ },
+ "R_pp_1600": {
+  "text": "GLOW fX 3%AlphaArbutin+8%Nlacinamide Serum·19% Glow Booster Glow BOMB with11HAMix+PGA +Genowhite e20ml"
+ },
+ "R_en": {
+  "text": "GLOW fx 3% Alpha Arbutin +8% Niacinamide Serum .19%Glow Booster GloW BOMB with 11 HA Mix+PGA +Genowhite e20mL"
+ },
+ "R_en_det": {
+  "text": "GLOW fx Serum -19% Glow Booster GloW BOMB with 11HA Mix+PGA +Genowhite 3% Alpha Arbutin +8% Niacinamide e20mL"
+ },
+ "R_en_1600": {
+  "text": "GLOW fx 3% Alpha Arbutin +8% Niacinamide Serum .19%Glow Booster GloW BOMB with 11 HA Mix+PGA +Genowhite e20mL"
+ },
+ "L_skew3200_bothpol+fix": {
+  "text": "GLOW fx Glow BOMB Serum - 19 Glow Booster 3 Alpha Arbutin + 8 Niacinamide 2 Tranexamic Acid + 5 Licorice Ext + Genowhite with 11 HA Mix + PGA 20m"
+ },
+ "R_pp_default+fix": {
+  "text": "GLOW fX 3%Alpha, Arbutin+8%Nlacinamide Serum·19% Glow Booster Glow BOMB with, 11HAMix+PGA +Genowhite e, 20ml"
+ },
+ "R_en+fix": {
+  "text": "GLOW fx 3% Alpha Arbutin +8% Niacinamide Serum .19%Glow Booster GloW BOMB with 11 HA Mix+PGA +Genowhite e, 20mL"
+ },
+ "R_en_det+fix": {
+  "text": "GLOW fx Serum -19% Glow Booster GloW BOMB with 11HA Mix+PGA +Genowhite 3% Alpha Arbutin +8% Niacinamide e, 20mL"
+ },
+ "R_en_det_prep": {
+  "text": "GLOW fx Serum19%Glow Booster GloW BOMB with11HA Mix+PGA +Genowhite 3% Alpha Arbutin + 8% Nlacinamide e 20 mL"
+ },
+ "R_en_det_prep+fix": {
+  "text": "GLOW fx Serum, 19%Glow Booster GloW BOMB with, 11HA Mix+PGA +Genowhite 3% Alpha Arbutin + 8% Nlacinamide e 20 mL"
+ },
+ "R_en_det_blk": {
+  "text": "GLOW fx GloW BOMB 3% Alpha Arbutin +8% Niacinamide Serum -19% Glow Booster +Genowhite with 11HA Mix+PGA e20mL"
+ },
+ "R_en_det_prep_blk": {
+  "text": "GLOW fx GloW BOMB 3% Alpha Arbutin + 8% Nlacinamide Serum19%Glow Booster +Genowhite with11HA Mix+PGA e 20 mL"
+ },
+ "R_en_det_blk+fix": {
+  "text": "GLOW fx GloW BOMB 3% Alpha Arbutin +8% Niacinamide Serum -19% Glow Booster +Genowhite with 11HA Mix+PGA e, 20mL"
+ },
+ "R_en_det_prep_blk+fix": {
+  "text": "GLOW fx GloW BOMB 3% Alpha Arbutin + 8% Nlacinamide Serum, 19%Glow Booster +Genowhite with, 11HA Mix+PGA e 20 mL"
+ }
+}

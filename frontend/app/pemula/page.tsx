@@ -3,7 +3,7 @@ import Link from "next/link";
 import NextStep from "@/components/NextStep";
 import ProfileBanner from "@/components/ProfileBanner";
 import { useEffect, useState } from "react";
-import { starter, type Example, type Starter, type Step } from "@/lib/api";
+import { formatPrice, starter, type Example, type Starter, type Step } from "@/lib/api";
 import { loadProfile, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
 
 const CONCERNS = [
@@ -40,7 +40,7 @@ function Steps({ title, steps }: { title: string; steps: Step[] }) {
                   const id = `${ex.brand} ${ex.name}`;
                   return (
                     <div key={id} style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center" }}>
-                      <span>{ex.brand} {ex.name} (US${ex.price_usd})</span>
+                      <span>{ex.brand} {ex.name} ({formatPrice(ex)})</span>
                       <button className="btn" disabled={added.includes(id)} onClick={() => { addToShelf(s, ex); setAdded([...added, id]); }}>
                         {added.includes(id) ? "Di rak" : "Ke rak"}
                       </button>
@@ -139,7 +139,7 @@ export default function Pemula() {
             <h2>Tips</h2>
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
-          <p className="muted">Contoh produk berasal dari data seed Sephora (AS, harga USD, tanpa data halal) hanya untuk demo, bukan rekomendasi merek. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
+          <p className="muted">Contoh produk diambil dari dataset publik (Sociolla Indonesia lebih dulu, lalu Sephora AS) hanya untuk demo, bukan rekomendasi merek. Tidak ada data halal. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
           <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/produk", label: "Jelajahi katalog" }]} />
         </>
       )}

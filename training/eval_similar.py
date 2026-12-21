@@ -56,7 +56,7 @@ m = {"n_products": len(flat), "n_types": len(share),
      "precision_at_5_same_type": {k: round(sum(v) / len(v), 3) for k, v in res.items()},
      "type_accuracy_knn": round(type_ok / len(flat), 3), "majority_class_share": round(max(share.values()), 3),
      "coverage_ge3_alternatives_fragrance_free": round(sum(c >= 3 for c in alt_counts) / len(alt_counts), 3), "n_coverage_queries": len(queries),
-     "note": "leave-one-out on the Sephora seed (US market); the 'same type' label comes from the dataset, not from our rules"}
+     "note": "leave-one-out on every catalogue product with an INCI list (Sephora US + Sociolla ID); the 'same type' label comes from the datasets, not from our rules"}
 for dst in ("eval/similar_metrics.json", "frontend/lib/similar_metrics.json"):
     (ROOT / dst).write_text(json.dumps(m, indent=1), encoding="utf-8")
 print(json.dumps(m, indent=1))

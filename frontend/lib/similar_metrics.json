@@ -1,15 +1,15 @@
 {
- "n_products": 620,
- "n_types": 4,
+ "n_products": 711,
+ "n_types": 5,
  "precision_at_5_same_type": {
-  "tfidf_position": 0.513,
-  "tfidf_flat": 0.469,
-  "jaccard": 0.464,
-  "random": 0.253
+  "tfidf_position": 0.521,
+  "tfidf_flat": 0.457,
+  "jaccard": 0.476,
+  "random": 0.246
  },
- "type_accuracy_knn": 0.624,
- "majority_class_share": 0.311,
+ "type_accuracy_knn": 0.627,
+ "majority_class_share": 0.316,
  "coverage_ge3_alternatives_fragrance_free": 1.0,
  "n_coverage_queries": 60,
- "note": "leave-one-out on the Sephora seed (US market); the 'same type' label comes from the dataset, not from our rules"
+ "note": "leave-one-out on every catalogue product with an INCI list (Sephora US + Sociolla ID); the 'same type' label comes from the datasets, not from our rules"
 }

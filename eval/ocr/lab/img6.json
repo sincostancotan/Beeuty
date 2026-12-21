@@ -1,1 +1,128 @@
-{"A_base": {"raw": "", "text": "", "ms": 532, "angle": 0, "polarity": -1, "pscore": 0}, "B_otsu": {"raw": "", "text": "", "ms": 374, "angle": 0, "polarity": -1, "pscore": 0}, "C_prep": {"raw": "", "text": "", "ms": 1531, "angle": 0, "polarity": -1, "pscore": -0.05406500230687006}, "D_skew": {"raw": "B\n-    N\n\nFT\nll\n[1\n\ni!\n\nprem  wad\n\nha gy Se a wh\n\n             Hit | Hi        HE\n\\'t =,  Li           i   |         i  |\nHd A i            TTS  ihn ih hi\n5  2             :\n\nRT TR\n{Sy    rl   \\\nALS pL  i\\\n\n", "text": "B - N FT ll 1 i prem wad ha gy Se a wh Hit Hi HE 't, Li i i Hd A i TTS ihn ih hi 5 2 RT TR Sy rl ALS pL i", "ms": 3446, "angle": -1.5, "polarity": -1, "pscore": -0.05406500230687006}, "E_skew3200": {"raw": "iho\n\n", "text": "iho", "ms": 3176, "angle": -1.5, "polarity": -1, "pscore": -0.06254361696147077}, "F_skew_psm6_wl": {"raw": "-               -\nra  i La             ml\na    re        - mm         y\nmr   par l-           1\nwp   -  I                               Ee)\noo mp v               a     -\n-      LY\n-            J\ni fe ull ip    ar           a -\n-  -       19                                         1\nrer       - ac        -    -\n-     -              (\nEg, CA\n-      a                       .\n-     am\n- wo f   y,   .\nSADACARL AS CPN TELLS WAITANGI as\n cc       A Nw                   J\na   -     ) 2x STE        )       L     J a\nEO a I                       ou\nCEEEERENTY oa At Sg to SE         -     -\nhy Tq gr Or              -   ' all\n.           Tgme, A Co a Aw i Co           a\n-         lm pr CE Pay At ma\nRail\nRe rd  ee a Ct\nltl     gl\n-    -              -\nGort       et c Sigs, Wag          a\na   ol J\nSE a     ll             o -  -  '\ngy          EE NERSERE Ze\n- - Br\nJ  part SHINE04 Masaguocs Connie Sashice     Yo      mY\ner lemme ea E       -\npong ey                   .\npt ar  ea oa a Bama         -\ni      nn an Ua W                -\n     -\n          enh fy i TI, Way (Wa\nar        me oo pe Ta Tn Cee\n-          Fy gr tml 1 Dnp hw         J\n-              nm an Ah Tey -t\nnlf            a ee rent Eg           x        v anlll\noy   y a TEN Ree gg     L\nEo      To Ct Spb\npr       phorum en      as\nz        Ca          . E\nCe ama Sth Wb +4\npo Sire             .       .\nrr rm\nl\nEB    J\n", "text": "- ra i La ml a re - mm y mr par l- 1 wp - I Ee) oo mp v a - LY - J i fe ull ip ar a - - 19 1 rer - ac - - - ( Eg, SADACARL AS CPN TELLS WAITANGI as cc A Nw J a - ) 2x STE ) L J a EO a I ou CEEEERENTY oa At Sg to SE - hy Tq gr Or - ' all, Tgme, A Co a Aw i Co a - lm pr CE Pay At ma Rail Re rd ee a Ct ltl gl - - Gort et c Sigs, Wag a a ol J SE a ll o - - ' gy EE NERSERE Ze - - Br J part SHINE04 Masaguocs Connie Sashice Yo mY er lemme ea E pong ey . pt ar ea oa a Bama i nn an Ua W enh fy i TI, Way (Wa ar me oo pe Ta Tn Cee - Fy gr tml 1 Dnp hw J - nm an Ah Tey -t nlf a ee rent Eg x v anlll oy y a TEN Ree gg L Eo To Ct Spb pr phorum en as z Ca, E Ce ama Sth Wb +4 po Sire . . rr rm l EB J", "ms": 10229, "angle": -1.5, "polarity": -1, "pscore": -0.05406500230687006}, "G_skew_bin": {"raw": "", "text": "", "ms": 1558, "angle": -1.5, "polarity": -1, "pscore": -0.05406500230687006}, "H_skew_psm4": {"raw": "| w\"n-\n\nJ  ——\nee\nEdd\n\n", "text": "w nJ ee Edd", "ms": 2524, "angle": -1.5, "polarity": -1, "pscore": -0.05406500230687006}, "__done": true, "L_skew3200_bothpol": {"raw": "iho\n\n", "text": "iho", "ms": 3093, "angle": -1.5, "polarity": -1, "pscore": -0.06254361696147077}, "L_skew3200_bothpol~alt": {"raw": "TR\ni\n\ni!\n  gil?\n\n", "text": "TR i i gil", "ms": 4304, "angle": -1.5, "polarity": -1, "pscore": -0.06254361696147077}}
+{
+ "A_base": {
+  "raw": "",
+  "text": "",
+  "ms": 532,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "B_otsu": {
+  "raw": "",
+  "text": "",
+  "ms": 374,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": 0
+ },
+ "C_prep": {
+  "raw": "",
+  "text": "",
+  "ms": 1531,
+  "angle": 0,
+  "polarity": -1,
+  "pscore": -0.05406500230687006
+ },
+ "D_skew": {
+  "raw": "B\n-    N\n\nFT\nll\n[1\n\ni!\n\nprem  wad\n\nha gy Se a wh\n\n             Hit | Hi        HE\n\\'t =,  Li           i   |         i  |\nHd A i            TTS  ihn ih hi\n5  2             :\n\nRT TR\n{Sy    rl   \\\nALS pL  i\\\n\n",
+  "text": "B - N FT ll 1 i prem wad ha gy Se a wh Hit Hi HE 't, Li i i Hd A i TTS ihn ih hi 5 2 RT TR Sy rl ALS pL i",
+  "ms": 3446,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.05406500230687006
+ },
+ "E_skew3200": {
+  "raw": "iho\n\n",
+  "text": "iho",
+  "ms": 3176,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.06254361696147077
+ },
+ "F_skew_psm6_wl": {
+  "raw": "-               -\nra  i La             ml\na    re        - mm         y\nmr   par l-           1\nwp   -  I                               Ee)\noo mp v               a     -\n-      LY\n-            J\ni fe ull ip    ar           a -\n-  -       19                                         1\nrer       - ac        -    -\n-     -              (\nEg, CA\n-      a                       .\n-     am\n- wo f   y,   .\nSADACARL AS CPN TELLS WAITANGI as\n cc       A Nw                   J\na   -     ) 2x STE        )       L     J a\nEO a I                       ou\nCEEEERENTY oa At Sg to SE         -     -\nhy Tq gr Or              -   ' all\n.           Tgme, A Co a Aw i Co           a\n-         lm pr CE Pay At ma\nRail\nRe rd  ee a Ct\nltl     gl\n-    -              -\nGort       et c Sigs, Wag          a\na   ol J\nSE a     ll             o -  -  '\ngy          EE NERSERE Ze\n- - Br\nJ  part SHINE04 Masaguocs Connie Sashice     Yo      mY\ner lemme ea E       -\npong ey                   .\npt ar  ea oa a Bama         -\ni      nn an Ua W                -\n     -\n          enh fy i TI, Way (Wa\nar        me oo pe Ta Tn Cee\n-          Fy gr tml 1 Dnp hw         J\n-              nm an Ah Tey -t\nnlf            a ee rent Eg           x        v anlll\noy   y a TEN Ree gg     L\nEo      To Ct Spb\npr       phorum en      as\nz        Ca          . E\nCe ama Sth Wb +4\npo Sire             .       .\nrr rm\nl\nEB    J\n",
+  "text": "- ra i La ml a re - mm y mr par l- 1 wp - I Ee) oo mp v a - LY - J i fe ull ip ar a - - 19 1 rer - ac - - - ( Eg, SADACARL AS CPN TELLS WAITANGI as cc A Nw J a - ) 2x STE ) L J a EO a I ou CEEEERENTY oa At Sg to SE - hy Tq gr Or - ' all, Tgme, A Co a Aw i Co a - lm pr CE Pay At ma Rail Re rd ee a Ct ltl gl - - Gort et c Sigs, Wag a a ol J SE a ll o - - ' gy EE NERSERE Ze - - Br J part SHINE04 Masaguocs Connie Sashice Yo mY er lemme ea E pong ey . pt ar ea oa a Bama i nn an Ua W enh fy i TI, Way (Wa ar me oo pe Ta Tn Cee - Fy gr tml 1 Dnp hw J - nm an Ah Tey -t nlf a ee rent Eg x v anlll oy y a TEN Ree gg L Eo To Ct Spb pr phorum en as z Ca, E Ce ama Sth Wb +4 po Sire . . rr rm l EB J",
+  "ms": 10229,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.05406500230687006
+ },
+ "G_skew_bin": {
+  "raw": "",
+  "text": "",
+  "ms": 1558,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.05406500230687006
+ },
+ "H_skew_psm4": {
+  "raw": "| w\"n-\n\nJ  ——\nee\nEdd\n\n",
+  "text": "w nJ ee Edd",
+  "ms": 2524,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.05406500230687006
+ },
+ "__done": true,
+ "L_skew3200_bothpol": {
+  "raw": "iho\n\n",
+  "text": "iho",
+  "ms": 3093,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.06254361696147077
+ },
+ "L_skew3200_bothpol~alt": {
+  "raw": "TR\ni\n\ni!\n  gil?\n\n",
+  "text": "TR i i gil",
+  "ms": 4304,
+  "angle": -1.5,
+  "polarity": -1,
+  "pscore": -0.06254361696147077
+ },
+ "R_pp_default": {
+  "text": ""
+ },
+ "R_pp_1600": {
+  "text": ""
+ },
+ "R_en": {
+  "text": ""
+ },
+ "R_en_det": {
+  "text": ""
+ },
+ "R_en_1600": {
+  "text": ""
+ },
+ "L_skew3200_bothpol+fix": {
+  "text": "iho"
+ },
+ "R_pp_default+fix": {
+  "text": ""
+ },
+ "R_en+fix": {
+  "text": ""
+ },
+ "R_en_det+fix": {
+  "text": ""
+ },
+ "R_en_det_prep": {
+  "text": "SKiN10G4 Modagat I C*TitaJla Soothing Croam"
+ },
+ "R_en_det_prep+fix": {
+  "text": "SKiN10G4 Modagat I C*Tita, Jla Soothing Croam"
+ },
+ "R_en_det_blk": {
+  "text": ""
+ },
+ "R_en_det_prep_blk": {
+  "text": "SKiN10G4 Modagat I C*TitaJla Soothing Croam"
+ },
+ "R_en_det_blk+fix": {
+  "text": ""
+ },
+ "R_en_det_prep_blk+fix": {
+  "text": "SKiN10G4 Modagat I C*Tita, Jla Soothing Croam"
+ }
+}

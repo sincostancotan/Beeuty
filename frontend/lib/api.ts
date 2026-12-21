@@ -25,7 +25,7 @@ export type Compat = {
   data_kurang?: boolean;
   unknown_count: number;
   disclaimer: string;
-  ingredients: { raw: string; inci: string; match: string; cls: string | null }[];
+  ingredients: { raw: string; inci: string; match: string; cls: string | null; info?: { fn: string[]; warn: string[] } }[];
 };
 export const compatibility = (ingredients: string[], profile: Profile) =>
   post<Compat>("/analyses/compatibility", { ingredients, profile });
@@ -39,7 +39,16 @@ export type Conflict = {
 export const conflict = (shelf: Product[], candidate: Product) =>
   post<Conflict>("/analyses/conflict", { shelf, candidate });
 
-export type Example = { brand: string; name: string; price_usd: number; ingredients: string[] };
+export type SkinStat = { n: number; rec: number; rating: number };
+// Catalogue fields shared by examples, alternatives and catalogue items. Price is IDR for market ID, USD for US; absent = unknown.
+export type Priced = {
+  brand: string; name: string; market: "ID" | "US"; price?: number; currency: "IDR" | "USD"; ingredients: string[]; source: string;
+  bpom?: string; bpom_registry?: boolean; rating?: number; reviews?: number; url?: string; claims?: string[]; size?: string;
+  fd?: Partial<Record<"oily" | "dry" | "normal" | "combination", SkinStat>>; for_skin?: string; concern?: string;
+};
+export const formatPrice = (p: Pick<Priced, "price" | "currency">) =>
+  p.price == null ? "harga belum ada" : p.currency === "IDR" ? `Rp${p.price.toLocaleString("id-ID")}` : `US$${p.price}`;
+export type Example = Priced & { score: number };
 export type Step = { type: string; name: string; texture: string; look_for: string[]; avoid: string[]; examples?: Example[] };
 export type Starter = {
   status: "ok" | "dokter";
@@ -67,10 +76,11 @@ export type Week = {
 };
 export const schedule = (shelf: Product[]) => post<Week>("/schedule", { shelf });
 
-export type Alternative = { brand: string; name: string; price_usd: number; similarity: number; verdict: string; score: number | null; shared: string[]; ingredients: string[] };
+export type Alternative = Priced & { similarity: number; verdict: string; score: number | null; shared: string[] };
 export type Alternatives = { type: string | null; avoided?: string[]; items: Alternative[]; note?: string };
 export const alternatives = (ingredients: string[], profile: Profile, k = 5) => post<Alternatives>("/analyses/alternatives", { ingredients, profile, k });
 
-export type CatalogItem = { id: number; type: string; brand: string; name: string; price_usd: number; verdict: string; score: number | null; reasons: string[]; unknown_count: number; ingredients: string[] };
+export type CatalogItem = Priced & { id: number; type: string; verdict: string; score: number | null; reasons: string[]; unknown_count: number };
+export const NO_INCI = "Bahan belum tersedia";
 export type Catalog = { items: CatalogItem[]; next: number; done: boolean; matches: number; red_flag: boolean };
-export const catalog = (body: { q: string; type: string; budget: string; cursor: number; limit?: number; hide_unfit: boolean; profile: Profile }) => post<Catalog>("/products/search", { limit: 12, ...body });
+export const catalog = (body: { q: string; type: string; budget: string; market?: string; cursor: number; limit?: number; hide_unfit: boolean; profile: Profile }) => post<Catalog>("/products/search", { limit: 12, ...body });

@@ -19,7 +19,7 @@ Pengguna skincare di Indonesia membeli produk dengan daftar bahan (INCI) yang su
 Sistem hibrida: **mesin aturan deterministik** sebagai penentu verdict, dan **model AI** sebagai pembantu yang dievaluasi secara jujur.
 
 - **Mesin aturan** (Python, jalan di browser lewat Pyodide): bahan dilarang BPOM (Peraturan BPOM 25/2025, Lampiran V, 1.701 entri, pencocokan persis), alergen pewangi (Annex III Reg. (EC) 1223/2009, 81 entri), alergi dan kehamilan sebagai aturan keras, skor posisi INCI, matriks interaksi (hanya aturan bersumber yang menentukan status), pemula (F3), dan jadwal (F4). Normalisasi ejaan bahan memakai pencocokan fuzzy (RapidFuzz); pencocokan larangan tetap persis agar tidak menuduh bahan aman.
-- **Model C (tingkat jerawat dari foto):** ViT dan ConvNeXt dilatih pada ACNE04 dengan split resmi; model terpilih lewat validasi, dijalankan di browser (ONNX int8).
+- **Model C (tingkat jerawat dari foto):** ViT dan ConvNeXt dilatih pada ACNE04 (split resmi) dan dibandingkan; yang dipasang di situs adalah detektor lesi Faster R-CNN MobileNetV3-FPN (ONNX fp16, onnxruntime-web) yang menghitung lesi per area wajah lalu menurunkan tingkat Hayashi, karena ViT tidak punya kelas wajah bersih.
 - **Model B (jenis kulit dari foto):** dicoba, tidak mengalahkan baseline; diganti kuis.
 - **Model F (bahan ke jenis kulit):** TF-IDF + regresi logistik sebagai sinyal lemah.
 - **OCR label:** Tesseract.js di browser dengan prapemrosesan (normalisasi cahaya, pelurusan kemiringan, skala 3200 px, pemilihan polaritas teks).
@@ -31,11 +31,11 @@ Implementasi: Next.js 16 (ekspor statis) di Firebase Hosting gratis, https://bee
 
 | Komponen | Hasil | Catatan |
 | --- | --- | --- |
-| C: tingkat jerawat | macro-F1 0,740, akurasi 0,767 (n = 292, split resmi fold 0) | Lolos target F1 ≥ 0,70. Dilatih pada foto ACNE04; bukan foto selfie, belum divalidasi klinis |
+| C: tingkat jerawat (detektor di situs) | mAP@0,5 0,328, recall 0,417; tingkat 4 kelas dari hitungan lesi: akurasi 0,774, macro-F1 0,711 (CI 0,64–0,77), meleset ≤ 1 tingkat pada 99,7% (n = 292, split resmi fold 0). Pembanding ViT 4 kelas: F1 0,740, akurasi 0,767 | Lolos target F1 ≥ 0,70 tetapi ViT tidak dipasang. Foto klinis ACNE04, bukan selfie; belum divalidasi klinis |
 | B: jenis kulit dari foto | ConvNeXt-tiny + crop wajah: acc 0,487, F1 0,478 (CI 0,38–0,57; n = 117 setelah dedup) | Tidak mengalahkan baseline publik; baseline itu bocor (dilatih ulang dengan resep sama: 0,27). Hasil negatif terdokumentasi |
 | F: kecocokan bahan | ROC-AUC 0,694 ± 0,038, p = 0,02 (uji permutasi); DistilBERT 0,628 | Label lemah; bobot 0,3, tidak menentukan verdict |
 | OCR label | Recall bahan 0,22 → 0,41 setelah prapemrosesan baru (28 foto, 21 produk; CI 95% 0,27–0,54) | Kunci jawaban dari daftar tercetak; 4 foto kunci parsial; varian dipilih pada foto yang sama (optimistis) |
-| Rule engine | 46 tes otomatis lulus | Bukan evaluasi dengan label ahli |
+| Rule engine | 73 kasus berlabel dari sumber: akurasi 0,959, presisi Hindari 1,00, recall 0,94; 46 tes otomatis lulus | Label larangan berasal dari daftar yang sama dengan mesin (menguji normalisasi, bukan kebenaran daftar); bukan label ahli |
 
 Pengujian yang **belum** dilakukan: kesepakatan verdict dengan penasihat farmasi atau dermatologi (target PRD ≥ 80%, 50 kasus), kuis jenis kulit dengan penilaian ahli, 50 foto label lokal (baru 28), fairness warna kulit pada model C, pengujian pengguna, uji di HP, Safari, dan Firefox. [ISI bila sempat dilakukan.]
 

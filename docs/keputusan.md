@@ -9,6 +9,7 @@ Format: **Keputusan**, **Alternatif**, **Alasan**, **Konsekuensi / syarat tinjau
 - **Alasan:** B v1 (ConvNeXt-tiny acc 0,444) dan v2 (crop wajah, acc 0,487, CI 0,38 sampai 0,57) tidak mengalahkan baseline publik dima806 (0,538). Baseline itu sendiri bocor: dilatih ulang dengan resep yang sama hasilnya 0,27, dan sebagian data tumpang-tindih. Dataset pengganti dicari di Kaggle, HF, dan literatur: 60% tumpang-tindih, tertutup, atau tanpa lisensi.
 - **Cara menyajikannya di laporan:** sebagai hasil negatif terdokumentasi (kita mengukur, menemukan kebocoran pada baseline publik, lalu memilih kuis). Ini lebih kuat daripada memasang model yang skornya terlihat bagus tetapi tidak bisa dipertanggungjawabkan: penilai bisa menelusuri alasan keputusan, dan angka kita jujur.
 - **Konsekuensi:** model B dicatat sebagai hasil negatif di laporan. Foto hanya dipakai untuk kondisi harian (model C, indeks kilap). Tinjau ulang jika ada dataset jenis kulit berlisensi jelas dan tanpa duplikasi.
+- **Ditinjau ulang 21 Des 2026 (K2):** model B3 dengan 8 keluarga dataset tambahan juga tidak lolos gerbang. A1 tetap berlaku.
 
 ### A2. Model C memakai split resmi ACNE04 dan backbone yang dipilih lewat validasi (final)
 - **Alternatif:** memakai mirror HF `ManuelHettich/acne04`, atau memilih backbone berdasarkan skor test.
@@ -200,7 +201,7 @@ HTML di Firebase Hosting bawaannya `max-age=3600`. Setelah deploy desain baru, b
 Jadwal ditampilkan sebagai kalender bulanan (PRD F4: "kalender mingguan, slot AM dan PM per hari"). Pengguna mengatur jam pagi dan malam (bawaan 07:00 dan 21:00, tersimpan di perangkat). Hari yang isi slotnya identik digabung menjadi satu acara berulang, sehingga rak biasa menghasilkan 2 sampai 4 acara. Penyambungan memakai tautan template Google Calendar (`action=TEMPLATE` dengan `recur=RRULE:...`) dan unduhan .ics, **bukan** Google Calendar API. Alasannya: tanpa login atau OAuth, gratis, datanya hanya dikirim ke Google saat tombol ditekan. Konsekuensinya satu klik per acara dan tidak ada sinkronisasi otomatis. Perbaikan kecil: tanggal lokal (`localIso`) menggantikan `toISOString()` yang memakai UTC dan menampilkan tanggal kemarin di pagi hari WIB.
 
 ### I2. Katalog produk dan pemula yang terblokir tanda bahaya (26 Nov 2026)
-PRD memuat contoh produk di F3, pencarian database di F1, dan database produk sebagai P1. Sebelumnya contoh produk hanya muncul setelah rutinitas disusun, dan hilang bila profil menyimpan tanda bahaya. Sekarang ada halaman `/produk` (620 produk seed, pencarian, filter jenis dan anggaran, verdict per produk dari mesin aturan, tombol Ke rak dan Cek detail). Mesin hanya dijalankan pada produk yang tampil (penomoran berbasis kursor). **Aturan keselamatan PRD tetap berlaku:** bila tanda bahaya dicentang, rutinitas dan verdict tidak diberikan dan katalog hanya menjadi daftar produk tanpa verdict dengan peringatan dokter. Pengguna bisa menghapus tanda itu lewat tombol "Kondisi itu sudah tidak ada". Data tetap produk Sephora AS (USD, tanpa halal dan BPOM).
+PRD memuat contoh produk di F3, pencarian database di F1, dan database produk sebagai P1. Sebelumnya contoh produk hanya muncul setelah rutinitas disusun, dan hilang bila profil menyimpan tanda bahaya. Sekarang ada halaman `/produk` (620 produk seed, pencarian, filter jenis dan anggaran, verdict per produk dari mesin aturan, tombol Ke rak dan Cek detail). Mesin hanya dijalankan pada produk yang tampil (penomoran berbasis kursor). **Aturan keselamatan PRD tetap berlaku:** bila tanda bahaya dicentang, rutinitas dan verdict tidak diberikan dan katalog hanya menjadi daftar produk tanpa verdict dengan peringatan dokter. Pengguna bisa menghapus tanda itu lewat tombol "Kondisi itu sudah tidak ada". Data tetap produk Sephora AS (USD, tanpa halal dan BPOM). Diperbarui di K1: produk Indonesia ditambahkan.
 
 ### I3. Kamera menjadi pintu masuk utama (26 Nov 2026)
 Tab bar HP memiliki tombol kamera bulat di tengah menuju `/scan` (pilih Scan label produk atau Foto wajah). Di desktop ada tombol Scan berwarna di navigasi, dan tombol kedua di hero menjadi Scan label. `/cek?kamera=1` langsung membuka kamera.
@@ -217,3 +218,48 @@ Profil menampilkan daftar langkah awal dengan kemajuan, jadwal hari ini yang bis
 - **Hasil negatif:** deteksi blok teks (potong paragraf lalu baca terpisah) gagal menemukan paragraf bahan (kotak menutup tangan dan kemasan), tidak dipakai. Pemilihan varian otomatis berdasarkan jumlah bahan dikenal mendekati batas atas (0,45 vs 0,45) tetapi butuh pencocokan fuzzy yang terlalu lambat di browser, jadi produksi memakai ukuran keterbacaan tanpa kamus.
 - Kunci jawaban: foto 1 tidak berisi daftar (kontrol negatif), 4 foto daftar parsial.
 Skrip dan data: `eval/ocr/`.
+
+### K1. Data produk Indonesia ditambahkan ke katalog (21 Des 2026)
+- **Masuk katalog dengan daftar bahan (verdict mesin aturan berlaku):** Sephora 620 (tetap) dan Sociolla 91 (Kaggle rama87, CC0; harga Rp, nomor BPOM, rating, klaim). Token INCI Sociolla dikenali 94,9%. Pembuat dataset menormalisasi urutan dan nama bahan, jadi skor posisi untuk 91 produk ini bisa meleset.
+- **Masuk sebagai item jelajah tanpa verdict** (badge "Bahan belum tersedia, tidak bisa dicek"): katalog Sociolla 2.825 produk skincare (Kaggle, lisensi riset) dan Dataset_Skincare 185 baris (Kaggle muhammadrefki, lisensi tidak diketahui). Dataset_Skincare dimasukkan atas keputusan pengguna walau terlihat dikombinasikan acak (20 nama, 10 merek).
+- **Statistik ulasan, bukan teks:** Female Daily (GitHub, 92.986 ulasan) dan ulasan COSRX Sociolla diagregasi per produk dan jenis kulit. 11.132 ulasan cocok ke 133 produk (fuzzy brand+nama: token_set >= 90, token_sort >= 80, angka harus sama; 20 pasangan teratas dicek manual). Tampil sebagai "X% pengulas kulit {jenis} merekomendasikan (n=...)" bila n >= 10, dan dipakai hanya sebagai penentu urutan setelah skor aturan. Teks ulasan dan nama pengguna tidak pernah tampil, karena syarat Female Daily melarang penyalinan ulang.
+- **Info bahan:** fungsi dan peringatan 610 bahan dari dataset rama87 tampil di halaman Cek dengan catatan "dilabel AI oleh pembuat dataset". Info ini tidak mengubah verdict (B7 tetap).
+- **Nomor BPOM:** 40 nomor Sociolla ditemukan di registry BPOM pihak ketiga (Kaggle). Ditampilkan sebagai "tercatat di registry pihak ketiga, belum dicek ke cekbpom".
+- **Angka latar belakang:** satudata BPOM dataset 8 (152 kategori kosmetik; 98.268 produk di kategori skincare), diambil lewat tombol ekspor CSV situsnya.
+- **Tidak dipakai:** cekbpom.pom.go.id (robots.txt melarang agen AI dan tidak memuat daftar bahan), yosefppaskah (terbukti data buatan), HF shobrunjb (55-60% duplikat, tanpa lisensi).
+- **Kode:** anggaran dihitung per (jenis, pasar); produk Indonesia diurutkan lebih dulu; `find()` hanya memilih produk berdaftar bahan; `price_usd` diganti `price` + `currency`. Pemisah INCI memakai `kb.split_inci` sehingga "1,2-Hexanediol" tidak terpecah (bug lama di halaman Cek).
+- **Dampak terukur:** mesin aturan tetap 0,959 (73 kasus, hanya produk Sephora). Kemiripan produk p@5 0,513 (620 produk) menjadi 0,521 (711 produk); selisihnya kecil dan basis produknya berbeda, jadi bukan bukti peningkatan. Manfaat utamanya cakupan (produk lokal, Rp, BPOM, statistik pengulas), bukan akurasi.
+
+### K2. Model foto jenis kulit B3: hasil negatif kedua (21 Des 2026)
+- **Data:** 14 sumber (12 Kaggle + 2 HF), 25.197 gambar mentah. Setelah dedup global (dHash <= 6 atau cosine DINOv2 >= 0,95) dan pembatasan per sumber tersisa 10.127 gambar dari 8 keluarga. 306 gambar yang mirip test B2 dibuang dari data latih. Label diambil dari nama folder.
+- **Evaluasi:** (i) test B2 yang sudah dideduplikasi (n=117, pembanding 0,487); (ii) leave-one-source-out per keluarga; bootstrap CI 95%; temperature scaling dan ambang selektif dipilih di validasi. Gerbang ditetapkan sebelum melihat test.
+- **Hasil di test (i):**
+  - 3 kelas (ConvNeXt-tiny fine-tune): macro-F1 0,451 [0,36-0,54]. Probe DINOv2-small 0,476 [0,38-0,56]. Gerbang (batas bawah > 0,487) gagal.
+  - Berminyak vs tidak: macro-F1 0,634 [0,53-0,73], akurasi 0,72 [0,63-0,80]. Gerbang (batas bawah > 0,65) gagal tipis.
+  - 4 kelas: tidak bisa diuji di test (i) karena test itu tidak punya kelas kombinasi.
+  - LOSO: semua varian lebih baik dari tebakan kelas mayoritas di tiap keluarga (median +0,26 sampai +0,28).
+- **Temuan penting:** macro-F1 di test pool campuran 0,79 (3 kelas) dan 0,85 (biner), jauh di atas test (i). Model belajar ciri tiap dataset, bukan jenis kulit. Crop wajah hanya berhasil pada 37-54% gambar.
+- **Keputusan:** tidak dipasang. A1 tetap: jenis kulit dari kuis. Alur "foto lalu konfirmasi sekali ketuk" ditunda sampai ada test set lokal (selfie Indonesia dengan persetujuan) dan model lolos gerbang di sana. Kode: `training/kernels/model_b3/`, hasil: `training/out_b3/metrics.json`.
+
+### K3. OCR: PaddleOCR (RapidOCR) diuji, tidak menggantikan Tesseract (22 Des 2026)
+- **Diuji offline** pada 28 foto label J1, dengan kunci dan skor yang sama (`eval/ocr/run_rapidocr.py`, `eval/ocr/postfix.py`). Gerbang: batas bawah CI recall > 0,41, model <= 20 MB, <= 10 detik di HP.
+- **Hasil (recall / presisi / F1, foto berkunci lengkap n=23):**
+  - Tesseract produksi (J1): 0,41 / 0,44 / **0,42 [0,28-0,58]**.
+  - PP-OCRv4 bawaan (pengenal Cina): 0,15 / 0,22 / 0,18.
+  - PP-OCRv3 pengenal Inggris: 0,12 / 0,20 / 0,16.
+  - Detektor + pengenal Inggris dengan pascaproses: 0,20 / 0,23 / 0,23. Ini yang terbaik dari 9 varian RapidOCR, dan batas atas CI recall-nya (0,31) tetap di bawah 0,41.
+- **Penyebab:** huruf terbaca baik, tetapi koma antarbahan sering hilang ("WaterDibutyl"), paragraf dua kolom terbaca berselang-seling, dan foto gelap hampir tidak menghasilkan teks. Preprocessing J1 dan pengurutan per kolom tidak menutup selisihnya.
+- **Pascaproses** (gabung tanda hubung pemenggalan, sisipkan koma pada titik lekat huruf kecil-kapital atau huruf-angka, potong dari judul "Ingredients"): +0,03 untuk RapidOCR, tidak berpengaruh untuk Tesseract (0,40). Tidak dipasang.
+- **Keputusan:** produksi tetap Tesseract J1. Semua angka masih optimistis karena varian dipilih pada 28 foto yang sama dan kunci jawabannya belum dicek ulang anggota tim. Langkah berikutnya: 30+ foto label baru sebagai test terpisah sebelum OCR diubah lagi.
+
+
+### K4. Gerbang kualitas foto wajah: tolak hanya yang terbukti merusak hitungan (22 Des 2026)
+- **Pertanyaan:** seberapa jauh foto selfie yang buram, gelap, miring, atau jauh menurunkan detektor jerawat yang tayang (H4)? Eksperimen: `training/eval_quality_gate.py`, hasil per gambar di `eval/quality_gate.json`.
+- **Cara:** 120 foto uji ACNE04 fold 0 (acak, seed 42) dirusak secara sintetis dalam 5 cara dan 17 tingkat, lalu dijalankan lewat detektor fp16 yang tayang dengan ambang skor dan ambang tingkat Hayashi yang tayang. Aturan ditulis sebelum menjalankan: **peringatan** bila akurasi tingkat turun >= 0,07, **tolak** bila turun >= 0,15.
+- **Hasil (akurasi tingkat foto bersih 0,758):**
+  - Buram: sigma 0,3% sisi panjang turun 0,07; 0,6% turun 0,28; 1,2% dan 2% turun 0,47 (detektor menghitung 10 jerawat terlalu sedikit). **Satu-satunya faktor yang merusak.**
+  - Gelap (gain linear 0,6 sampai 0,15): turun 0,03 sampai 0,10. Cahaya sebelah (0,5 dan 0,25): turun <= 0,03. Miring sampai 30 derajat: turun <= 0,03. Wajah mengecil sampai 256 px: turun <= 0,04.
+  - Dibagi menurut ketajaman terukur (variansi Laplacian di 192 px): >= 35 akurasi 0,73-0,75; 25-35: 0,71; 18-25: 0,65; 12-18: 0,59; di bawah 8 sekitar 0,5; di bawah 5 sekitar 0,28.
+- **Keputusan (gerbang campuran):** tolak dan minta foto ulang bila ketajaman < 18 atau kecerahan rata-rata < 35; peringatan bila ketajaman < 25, kecerahan < 70, wajah < 256 px, atau silau. Analisis berhenti sebelum model 37 MB diunduh. Kode: `frontend/lib/face.ts` (`qualityGate`), tes: `frontend/lib/face.test.mjs`, termasuk pemeriksaan terhadap `eval/quality_gate.json`: foto yang diblok akurasinya 0,40, foto yang lolos tanpa peringatan 0,76.
+- **Yang tidak dibangun, karena datanya tidak mendukung:** pelurusan kemiringan, penyeragaman jarak antarmata, dan pemerataan cahaya sebelum detektor. Kemiringan dan cahaya tidak merusak hitungan jerawat, jadi koreksinya hanya menambah risiko.
+- **Batas:** (1) kerusakan sintetis, bukan selfie asli; ambang ketajaman dikalibrasi pada foto klinis ACNE04, jadi nilainya pada selfie HP belum terbukti sama. (2) n = 120 foto, selisih akurasi di bawah sekitar 0,08 tidak bisa dibedakan dari derau. (3) Kecerahan < 35 di luar rentang uji (terendah 40), jadi itu kehati-hatian, bukan pengukuran. (4) Menoleh ke samping (yaw) tidak disimulasikan; peringatan "tidak menghadap lurus" tetap. (5) Dampak ke kilap dan kemerahan (`skin.ts`) belum diukur. (6) Gerbang ini untuk detektor jerawat; model jenis kulit B3 tidak dipasang (K2), jadi augmentasi kerusakan foto untuk pelatihan belum dikerjakan.

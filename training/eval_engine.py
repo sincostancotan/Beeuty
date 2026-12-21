@@ -17,7 +17,8 @@ from beeuty import kb  # noqa: E402
 from beeuty.engine import Profile, analyze  # noqa: E402
 
 rng = random.Random(42)
-products = json.loads((ROOT / "data/products.json").read_text(encoding="utf8"))
+# Sephora rows only: keeps the 73 sampled cases identical across catalogue rebuilds (rules, not data, are under test)
+products = [p for p in json.loads((ROOT / "data/products.json").read_text(encoding="utf8")) if p.get("source", "kaggle-sephora") == "kaggle-sephora"]
 with open(ROOT / "knowledge/bpom_banned.csv", encoding="utf-8") as f:
     banned_rows = list(csv.DictReader(f))
 BANNED_FULL = {r["name"].strip().lower() for r in banned_rows}

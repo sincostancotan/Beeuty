@@ -14,6 +14,12 @@ FUZZY_MIN = 85  # PRD component E threshold
 _SUFFIX = re.compile(r"\s*(,|\bdan\b)\s*(dengan pengecualian|bila digunakan|kecuali|dan garam|dan senyawa|dan esternya).*$", re.I)
 
 
+def split_inci(text: str):
+    """Split an INCI list on commas that are not inside a number ('1,2-Hexanediol' and '1, 2-Hexanediol' stay whole)."""
+    text = re.sub(r"\b(\d),\s+(\d)-", r"\1,\2-", str(text))
+    return [t.strip(" .\n") for t in re.split(r",(?!\d)", text) if t.strip(" .\n")]
+
+
 def norm(s: str) -> str:
     s = re.sub(r"\s+", " ", str(s).lower().replace("\xa0", " "))
     s = re.sub(r"\(\s*\d+\s*\)|\(\*\d\)", "", s)
@@ -74,6 +80,18 @@ def restricted():
 def active_class():
     with open(KB / "active_classes.csv", encoding="utf-8") as f:
         return {norm(r["inci"]): r["active_class"] for r in csv.DictReader(f)}
+
+
+@lru_cache(maxsize=1)
+def ingredient_info():
+    """INCI -> {"fn": [...], "warn": [...]} from the Sociolla Kaggle set (CC0). The creator labelled these with AI:
+    shown as information only, never used by a rule or the score (decision B7)."""
+    path = KB / "ingredient_info.csv"
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {r["inci"]: {"fn": [x for x in r["fungsi"].split(";") if x], "warn": [x for x in r["peringatan"].split(";") if x]}
+                for r in csv.DictReader(f)}
 
 
 @lru_cache(maxsize=1)

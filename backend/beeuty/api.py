@@ -99,8 +99,9 @@ class AlternativesIn(BaseModel):
 
 class CatalogIn(BaseModel):
     q: str = Field("", max_length=80)
-    type: str = Field("all", pattern="^(all|cleanser|moisturizer|sunscreen|treatment)$")
+    type: str = Field("all", pattern="^(all|cleanser|toner|moisturizer|sunscreen|treatment|mask)$")
     budget: str = Field("bebas", pattern="^(bebas|sedang|hemat)$")
+    market: str = Field("all", pattern="^(all|ID|US)$")
     cursor: int = Field(0, ge=0)
     limit: int = Field(12, ge=1, le=30)
     hide_unfit: bool = True

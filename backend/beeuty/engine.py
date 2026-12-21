@@ -41,7 +41,8 @@ def analyze(raw_ingredients, profile: Profile, concentrations=None):
     for i, raw in enumerate(raw_ingredients):
         inci, how = kb.normalise(raw)
         unknown += how == "unknown"
-        items.append({"raw": raw, "inci": inci, "match": how, "pos": i, "cls": kb.active_class().get(inci)})
+        items.append({"raw": raw, "inci": inci, "match": how, "pos": i, "cls": kb.active_class().get(inci),
+                      **({"info": kb.ingredient_info()[inci]} if inci in kb.ingredient_info() else {})})
     out = {"rules_version": RULES_VERSION, "disclaimer": DISCLAIMER, "ingredients": items,
            "unknown_count": unknown, "reasons": [], "info": []}
 
