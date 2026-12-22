@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
 import { photoQuality } from "@/lib/face";
-import { DET_METRICS, type Lesion, detectLesions, gradeFromCount } from "@/lib/lesions";
-import { cropFace, detectFace } from "@/lib/landmarks";
+import { DET_METRICS, DET_URL, type Lesion, detectLesions, gradeFromCount } from "@/lib/lesions";
+import { cropFace, detectFace, loadLandmarker } from "@/lib/landmarks";
+import { isCached, loadSession } from "@/lib/ort";
 import type { Region } from "@/lib/landmarks";
 import { REGIONS, type SkinMetrics, skinMetrics } from "@/lib/skin";
 import { loadProfile, loadScans, loadSkinBase, saveProfile, saveScan, saveSkinBase, type Scan } from "@/lib/storage";
@@ -65,6 +66,11 @@ export default function Foto() {
   const [scans, setScans] = useState<Scan[]>([]);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only exists after mount
   useEffect(() => setScans(loadScans()), []);
+  // Warm up while the user reads the consent questions: the small face model always, the 37 MB detector only if it is already on this device (no surprise data use).
+  useEffect(() => {
+    loadLandmarker().catch(() => {});
+    isCached(DET_URL).then((hit) => { if (hit) return loadSession(DET_URL); }).catch(() => {});
+  }, []);
 
   async function analyse(file: Blob) {
     setBusy(true);

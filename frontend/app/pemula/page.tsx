@@ -135,7 +135,6 @@ export default function Pemula() {
             <h2>Tips</h2>
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
-          <p className="muted">Produk dipilih berdasarkan bahan: mengandung bahan yang disarankan, punya nomor BPOM, dan tidak bertanda Hindari oleh mesin aturan. Data produk, harga, dan nomor BPOM dari dataset Sociolla (Kaggle rama87, CC0); harga saat data diambil, bisa berbeda sekarang. Nomor BPOM belum dicek langsung ke cekbpom.pom.go.id. Bukan rekomendasi merek. Tidak ada data halal. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
           <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/produk", label: "Jelajahi katalog" }]} />
         </>
       )}
