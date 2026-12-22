@@ -3,7 +3,6 @@ import { Geist, Outfit } from "next/font/google";
 import "./globals.css";
 import Nav from "./nav";
 import Footer from "@/components/Footer";
-import PointerFx from "@/components/PointerFx";
 
 // Runs before first paint: light is the default, the saved choice wins.
 const THEME_INIT = `try{var t=localStorage.getItem("beeuty.theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}`;
@@ -23,8 +22,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <div className="bg-grid" aria-hidden />
-        <PointerFx />
         <Nav />
         {children}
         <Footer />

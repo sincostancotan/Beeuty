@@ -1,168 +1,67 @@
 import Link from "next/link";
-import HeroArt from "@/components/HeroArt";
-import { CameraIcon } from "@/components/Icons";
-import HeroPhoto from "@/components/HeroPhoto";
-import HeroStory from "@/components/HeroStory";
-import MagneticButton from "@/components/MagneticButton";
-import HeroScan from "@/components/HeroScan";
+import FaceHook from "@/components/FaceHook";
+import LabelDemo from "@/components/LabelDemo";
+import OrbitCards from "@/components/OrbitCards";
+import PersonaPicker from "@/components/PersonaPicker";
 import Reveal from "@/components/Reveal";
-import RuleTabs from "@/components/RuleTabs";
+import ShelfDemo from "@/components/ShelfDemo";
 import Summary from "@/components/Summary";
-
-const HEAD: [string, boolean][] = [["Kenali", false], ["bahan,", false], ["rawat", false], ["dengan", false], ["yakin.", true]];
-
-const HOW = [
-  ["Kenalan dulu", "Jawab dua pertanyaan tentang kulitmu dan catat alergimu. Semuanya tersimpan di perangkatmu saja."],
-  ["Masukkan bahan", "Foto label kemasan atau tempel daftar bahannya. Salah ketik dirapikan otomatis, bahan yang asing ditandai, bukan diabaikan."],
-  ["Baca hasilnya", "Kamu dapat verdict, alasan tiap bahan, dan sumbernya. Kalau cocok, simpan ke rak dan jadwalmu tersusun sendiri."],
-] as const;
-
-const STEPS = [
-  ["/kuis", "Kuis jenis kulit", "Dua pertanyaan, kurang dari satu menit."],
-  ["/pemula", "Rutinitas pemula", "Maksimal 4 produk, dikenalkan bertahap."],
-  ["/rak", "Rak skincare", "Simpan produkmu dan lihat mana yang bentrok."],
-  ["/jadwal", "Jadwal mingguan", "Pagi dan malam, lengkap dengan centang harian."],
-] as const;
-
-const TILES = [
-  ["/scan", "Scan label produk", "Arahkan kamera ke daftar bahan, dapat verdict dan alasannya dalam hitungan detik."],
-  ["/rak", "Rakku bentrok?", "Retinol dan vitamin C boleh satu rak? Cek di sini."],
-  ["/foto", "Kulitku hari ini", "Foto selfie, hitung jerawat, dan pantau perkembangannya."],
-] as const;
-
-function Arrow() {
-  return (
-    <span className="arrow" aria-hidden>
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-    </span>
-  );
-}
 
 export default function Home() {
   return (
     <main>
-      <HeroStory>
-        <div className="hero">
-          <HeroArt />
-          <div className="hero-inner">
-            <div>
-              <div className="intro">
-                <p className="eyebrow">Analisis kecocokan skincare</p>
-                <h1 id="hero-title" style={{ marginTop: "0.75rem" }}>
-                  {HEAD.map(([w, em], i) => (
-                    <span key={w}>
-                      <span className="w"><span className={em ? "em" : undefined} style={{ ["--i" as string]: i }}>{w}</span></span>{" "}
-                    </span>
-                  ))}
-                </h1>
-                <p className="lead">Foto label atau tempel daftar bahannya. Beeuty mencocokkan tiap bahan dengan kulitmu, alergimu, dan larangan BPOM, lalu menjelaskan alasannya.</p>
-                <div className="btn-row">
-                  <MagneticButton href="/profil">Mulai dari profil <span aria-hidden>→</span></MagneticButton>
-                  <Link href="/scan" className="btn"><CameraIcon size={18} /> Scan label</Link>
-                </div>
-              </div>
-            </div>
-            <HeroPhoto><HeroScan /></HeroPhoto>
-          </div>
-        </div>
-      </HeroStory>
+      <FaceHook />
 
       <div className="wrap">
-      <Summary />
+        <Summary />
 
-      <section className="section">
-        <Reveal>
-          <h2 style={{ maxWidth: "18ch" }}>Tiga langkah, <span className="em">tanpa tebakan.</span></h2>
-        </Reveal>
-        <ol className="flow">
-          {HOW.map(([t, d], i) => (
-            <li key={t}>
-              <Reveal delay={i * 90}>
-                <h3>{t}</h3>
-                <p className="muted" style={{ marginTop: "0.4rem" }}>{d}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
+        <section className="section">
+          <Reveal>
+            <h2 style={{ maxWidth: "18ch" }}>Kamu yang <span className="em">mana?</span></h2>
+            <p className="sub">Pilih yang paling mirip denganmu. Beeuty menunjukkan tiga langkah pertama yang paling berguna.</p>
+          </Reveal>
+          <PersonaPicker />
+        </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <Reveal>
-          <h2 style={{ maxWidth: "20ch" }}>Pilih <span className="em">jalurmu.</span></h2>
-          <p className="sub">Baru mulai? Ikuti urutan di kiri. Sudah punya produk? Langsung ke salah satu tujuan di kanan.</p>
-        </Reveal>
-        <div className="paths">
-          <Reveal className="p-big">
-            <div className="tile sage" style={{ height: "100%" }}>
+        <section className="section">
+          <Reveal>
+            <h2 style={{ maxWidth: "18ch" }}>Coba cek <span className="em">satu label.</span></h2>
+            <p className="sub">Ubah profil di kanan dan lihat hasilnya berubah. Hasil ini keluaran asli mesin aturan Beeuty.</p>
+          </Reveal>
+          <LabelDemo />
+        </section>
+
+        <section className="section">
+          <Reveal>
+            <h2 style={{ maxWidth: "18ch" }}>Satu rak, <span className="em">tanpa bentrok.</span></h2>
+            <p className="sub">Taruh produk ke rak. Yang bentrok ditandai beserta sumbernya, lalu jadwal pagi dan malam membagi sendiri.</p>
+          </Reveal>
+          <ShelfDemo />
+        </section>
+
+        <section className="section">
+          <Reveal>
+            <h2 style={{ maxWidth: "20ch" }}>Dasar yang bisa <span className="em">kamu periksa.</span></h2>
+            <div className="proof">
               <div>
-                <h3>Baru mulai skincare?</h3>
-                <p className="muted" style={{ marginTop: "0.4rem" }}>Ikuti empat langkah ini berurutan. Tiap langkah hanya butuh beberapa menit.</p>
-                <ol className="stepper">
-                  {STEPS.map(([h, t, d]) => (
-                    <li key={h}>
-                      <Link href={h} className="step-link">
-                        <span className="t"><b>{t}</b><span className="muted">{d}</span></span>
-                        <Arrow />
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
+                <p className="big">1.701</p>
+                <p className="muted">bahan dilarang pada Lampiran V Peraturan BPOM 25/2025, dicocokkan persis, bukan ditebak.</p>
+              </div>
+              <div>
+                <p className="big">81</p>
+                <p className="muted">alergen pewangi Uni Eropa (Annex III) ikut diperiksa di setiap produk.</p>
+              </div>
+              <div>
+                <p className="big">0</p>
+                <p className="muted">foto dikirim ke server. Analisis berjalan di browsermu sendiri.</p>
               </div>
             </div>
+            <p style={{ marginTop: "1.25rem" }}><Link href="/model" className="btn">Lihat cara kerja dan akurasi model</Link></p>
           </Reveal>
-          {TILES.map(([h, t, d], i) => (
-            <Reveal key={h} delay={(i + 1) * 90}>
-              <Link href={h} className="tile" style={{ height: "100%" }}>
-                <div>
-                  <h3>{t}</h3>
-                  <p className="muted" style={{ marginTop: "0.4rem" }}>{d}</p>
-                </div>
-                <Arrow />
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <Reveal>
-          <h2 style={{ maxWidth: "20ch" }}>Dasar yang bisa <span className="em">kamu periksa.</span></h2>
-          <div className="proof">
-            <div>
-              <p className="big">1.701</p>
-              <p className="muted">bahan dilarang pada Lampiran V Peraturan BPOM 25/2025, dicocokkan persis, bukan ditebak.</p>
-            </div>
-            <div>
-              <p className="big">81</p>
-              <p className="muted">alergen pewangi Uni Eropa (Annex III) ikut diperiksa di setiap produk.</p>
-            </div>
-            <div>
-              <p className="big">0</p>
-              <p className="muted">foto dikirim ke server. Analisis berjalan di browsermu sendiri.</p>
-            </div>
-          </div>
-          <p style={{ marginTop: "1.25rem" }}><Link href="/model" className="btn">Lihat cara kerja dan akurasi model</Link></p>
-        </Reveal>
-      </section>
-
-      <Reveal>
-        <section className="tile sage blobs" style={{ minHeight: "22rem", justifyContent: "flex-end" }}>
-          <h2 style={{ maxWidth: "16ch" }}>Hasil yang bisa <span className="em">ditelusuri.</span></h2>
-          <RuleTabs />
         </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="section" style={{ textAlign: "center" }}>
-          <h2 style={{ margin: "0 auto", maxWidth: "16ch" }}>Siap kenalan dengan <span className="em">kulitmu?</span></h2>
-          <p className="muted" style={{ margin: "1rem auto 1.5rem", maxWidth: "32rem" }}>
-            Informasi edukatif, bukan diagnosis medis. Untuk kondisi yang mengganggu, temui dokter spesialis kulit.
-          </p>
-          <Link href="/profil" className="btn btn-primary">Mulai dari profil</Link>
-        </section>
-      </Reveal>
-
       </div>
+
+      <OrbitCards />
     </main>
   );
 }

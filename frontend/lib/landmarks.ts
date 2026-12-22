@@ -7,7 +7,17 @@ export type Region = "dahi" | "hidung" | "pipi kiri" | "pipi kanan" | "dagu";
 const OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109];
 
 let lm: Promise<FaceLandmarker> | null = null;
+let quiet = false;
 export function loadLandmarker() {
+  if (!quiet) {
+    // MediaPipe prints this info line through console.error, which the Next dev overlay shows as an error; other errors still pass through.
+    quiet = true;
+    const err = console.error;
+    console.error = (...a: unknown[]) => {
+      if (typeof a[0] === "string" && a[0].startsWith("INFO: Created TensorFlow Lite XNNPACK delegate")) return;
+      err.apply(console, a);
+    };
+  }
   lm ??= (async () => {
     const { FaceLandmarker, FilesetResolver } = await import("@mediapipe/tasks-vision");
     const fileset = await FilesetResolver.forVisionTasks("/mediapipe");
