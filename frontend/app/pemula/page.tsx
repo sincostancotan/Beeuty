@@ -4,13 +4,7 @@ import NextStep from "@/components/NextStep";
 import ProfileBanner from "@/components/ProfileBanner";
 import { useEffect, useState } from "react";
 import { formatPrice, starter, type Example, type Starter, type Step } from "@/lib/api";
-import { loadProfile, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
-
-const CONCERNS = [
-  ["breakout", "Jerawat ringan"],
-  ["redness", "Kemerahan / mudah iritasi"],
-  ["dull", "Kusam / noda bekas jerawat"],
-] as const;
+import { loadProfile, loadScans, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
 
 const SLOT = { cleanser: "both", moisturizer: "both", sunscreen: "AM", treatment: "PM" } as const;
 
@@ -19,6 +13,13 @@ function addToShelf(step: Step, ex: Example) {
   const name = `${ex.brand} ${ex.name}`;
   if (shelf.some((p) => p.name === name)) return;
   saveShelf([...shelf, { name, ingredients: ex.ingredients, slot: SLOT[step.type as keyof typeof SLOT] ?? "both", has_sunscreen: step.type === "sunscreen" }]);
+}
+
+/** "Skincare yang mengandung bahan ..." line for a step: the ingredient families the routine asks for. */
+function wants(s: Step) {
+  if (s.type === "sunscreen") return `Sunscreen ${s.look_for.join(", ")}`;
+  if (s.type === "treatment") return "Skincare yang mengandung bahan salicylic acid (kadar tidak lebih dari 2%, BPOM Lampiran I no. 124)";
+  return `Skincare yang mengandung bahan ${s.look_for.join(", ")}`;
 }
 
 function Steps({ title, steps }: { title: string; steps: Step[] }) {
@@ -30,24 +31,34 @@ function Steps({ title, steps }: { title: string; steps: Step[] }) {
         {steps.map((s, i) => (
           <li key={i}>
             <b>{s.name}</b> <span className="muted">({s.texture})</span>
-            {s.look_for.length > 0 && <div>Cari: {s.look_for.join(", ")}</div>}
+            <div style={{ fontWeight: 600, marginTop: "0.25rem" }}>{wants(s)}</div>
             {s.avoid.length > 0 && <div className="muted">Hindari dulu: {s.avoid.join(", ")}</div>}
-            <div style={{ marginTop: "0.25rem" }}><Link href={`/produk?jenis=${s.type}`}>Lihat semua pilihan {s.name.toLowerCase()} di katalog</Link></div>
-            {s.examples && s.examples.length > 0 && (
-              <div className="muted" style={{ marginTop: "0.25rem" }}>
-                Contoh dari data seed:
+            {s.examples && s.examples.length > 0 ? (
+              <ul className="list" style={{ marginTop: "0.35rem" }}>
                 {s.examples.map((ex) => {
                   const id = `${ex.brand} ${ex.name}`;
                   return (
-                    <div key={id} style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center" }}>
-                      <span>{ex.brand} {ex.name} ({formatPrice(ex)})</span>
-                      <button className="btn" disabled={added.includes(id)} onClick={() => { addToShelf(s, ex); setAdded([...added, id]); }}>
-                        {added.includes(id) ? "Di rak" : "Ke rak"}
-                      </button>
-                    </div>
+                    <li key={id}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center" }}>
+                        <span><b>{ex.brand}</b> {ex.name} · {formatPrice(ex)}</span>
+                        <button className="btn" disabled={added.includes(id)} onClick={() => { addToShelf(s, ex); setAdded([...added, id]); }}>
+                          {added.includes(id) ? "Di rak" : "Ke rak"}
+                        </button>
+                      </div>
+                      <div className="muted">
+                        {ex.verdict} · mengandung {ex.contains.join(", ")} · BPOM {ex.bpom}
+                        {ex.bpom_registry ? " (tercatat di registry pihak ketiga)" : " (belum dicek ke cekbpom)"}
+                      </div>
+                      <details>
+                        <summary className="muted">Komposisi ({ex.ingredients.length} bahan)</summary>
+                        <p className="muted" style={{ fontSize: "0.85rem" }}>{ex.ingredients.join(", ")}</p>
+                      </details>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
+            ) : (
+              <p className="muted">Belum ada produk bernomor BPOM dengan bahan ini di database kami. Cari produk dengan bahan di atas, lalu cek labelnya di halaman <Link href="/cek">Cek</Link>.</p>
             )}
           </li>
         ))}
@@ -58,27 +69,25 @@ function Steps({ title, steps }: { title: string; steps: Step[] }) {
 
 export default function Pemula() {
   const [skin, setSkin] = useState<Skin | null>(null);
-  const [concerns, setConcerns] = useState<string[]>([]);
-  const [budget, setBudget] = useState("bebas");
+  const [scanned, setScanned] = useState(false);
   const [res, setRes] = useState<Starter | null>(null);
   const [err, setErr] = useState("");
-  const [busy, setBusy] = useState(false);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage only readable after mount
-  useEffect(() => setSkin(loadSkin()), []);
-
-  async function run() {
-    if (!skin) return;
-    setBusy(true);
-    setErr("");
-    try {
-      const p = loadProfile();
-      setRes(await starter({ skin_type: skin.type, concerns, sensitive: skin.sensitive, allergies: p.allergies, pregnancy: p.pregnancy, derm_treatment: p.derm_treatment, red_flag: p.red_flag, budget }));
-    } catch {
-      setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi.");
-    }
-    setBusy(false);
-  }
+  // No form: the routine comes from the skin quiz (type, sensitivity), the face scan (acne grade) and the profile (allergies, pregnancy).
+  useEffect(() => {
+    const sk = loadSkin();
+    const p = loadProfile();
+    /* eslint-disable react-hooks/set-state-in-effect -- localStorage only readable after mount */
+    setSkin(sk);
+    setScanned(loadScans().length > 0);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    if (!sk) return;
+    // acne_level: null = no lesions found, 0 = mild (a salicylic treatment is allowed), >= 1 = moderate or worse (doctor, no treatment)
+    starter({ skin_type: sk.type, concerns: p.acne_level === 0 ? ["breakout"] : [], sensitive: sk.sensitive, allergies: p.allergies, pregnancy: p.pregnancy,
+      derm_treatment: p.derm_treatment, red_flag: p.red_flag, acne_level: p.acne_level })
+      .then(setRes)
+      .catch(() => setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi."));
+  }, []);
 
   return (
     <main className="page">
@@ -91,25 +100,12 @@ export default function Pemula() {
         </div>
       ) : (
         <section className="card">
-          <h2>Apa yang ingin diatasi?</h2>
-          <div className="chips" role="group" aria-label="Keluhan">
-            {CONCERNS.map(([v, label]) => (
-              <button key={v} className="chip" aria-pressed={concerns.includes(v)} onClick={() => setConcerns(concerns.includes(v) ? concerns.filter((x) => x !== v) : [...concerns, v])}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <label className="field">
-            <span>Anggaran</span>
-            <select className="input" value={budget} onChange={(e) => setBudget(e.target.value)}>
-              <option value="bebas">Bebas</option>
-              <option value="sedang">Sedang</option>
-              <option value="hemat">Hemat</option>
-            </select>
-            <small className="muted">Relatif terhadap harga produk di data seed, bukan nilai rupiah.</small>
-          </label>
-          <p className="muted">Boleh kosong. Rutinitas inti selalu sama: cleanser lembut, pelembap, sunscreen.</p>
-          <button className="btn btn-primary" disabled={busy} onClick={run}>{busy ? "Menyusun..." : "Susun rutinitas"}</button>
+          <p>
+            Disusun dari hasil kuis (kulit {({ oily: "berminyak", dry: "kering", combination: "kombinasi", normal: "normal" } as const)[skin.type]}
+            {skin.sensitive ? ", sensitif" : ""}){scanned ? " dan foto wajah terakhirmu." : "."}
+          </p>
+          {!scanned && <p className="muted">Belum ada foto wajah, jadi jerawat belum ikut dihitung. <Link href="/foto">Foto wajah</Link></p>}
+          {!res && !err && <p className="muted" role="status">Menyusun rutinitas...</p>}
           {err && <p role="alert" style={{ color: "var(--bad-bd)" }}>{err}</p>}
         </section>
       )}
@@ -139,7 +135,7 @@ export default function Pemula() {
             <h2>Tips</h2>
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
-          <p className="muted">Contoh produk diambil dari dataset publik (Sociolla Indonesia lebih dulu, lalu Sephora AS) hanya untuk demo, bukan rekomendasi merek. Tidak ada data halal. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
+          <p className="muted">Produk dipilih berdasarkan bahan: mengandung bahan yang disarankan, punya nomor BPOM, dan tidak bertanda Hindari oleh mesin aturan. Data produk, harga, dan nomor BPOM dari dataset Sociolla (Kaggle rama87, CC0); harga saat data diambil, bisa berbeda sekarang. Nomor BPOM belum dicek langsung ke cekbpom.pom.go.id. Bukan rekomendasi merek. Tidak ada data halal. Hasil ini informasi edukatif, bukan diagnosis medis.</p>
           <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/produk", label: "Jelajahi katalog" }]} />
         </>
       )}

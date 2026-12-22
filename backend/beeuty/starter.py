@@ -51,7 +51,7 @@ def starter(skin_type, concerns=(), sensitive=False, allergies=(), pregnancy=Non
     if (acne_level or 0) >= 1:
         notes.append("Jerawat sedang-berat terdeteksi: temui dokter kulit, tidak ada treatment di rutinitas ini.")
 
-    cleanser = {"type": "cleanser", "name": "cleanser lembut", "texture": "gel/krim, tanpa sabun keras", "look_for": [], "avoid": avoid}
+    cleanser = {"type": "cleanser", "name": "cleanser lembut", "texture": "gel/krim, tanpa sabun keras", "look_for": support, "avoid": avoid}  # same supporting ingredients as the moisturiser
     moist = {"type": "moisturizer", "name": "pelembap", "texture": texture, "look_for": support, "avoid": avoid}
     sun = {"type": "sunscreen", "name": "sunscreen", "texture": "ringan, nyaman dipakai tiap hari", "look_for": ["SPF 30 atau lebih, broad spectrum"], "avoid": ["fragrance"] if wants_free else []}
     am = [cleanser, moist, sun]

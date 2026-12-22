@@ -30,16 +30,16 @@ def conflict(body):
 
 
 def starter_routine(body):
-    args = {k: v for k, v in body.items() if k != "budget"}
-    budget = body.get("budget", "bebas")
+    args = body
     out = starter.starter(**args)
     if out["status"] == "ok" and products.available():
         prof = Profile(allergies=args.get("allergies", []), pregnancy=args.get("pregnancy"), derm_treatment=args.get("derm_treatment", False), acne_level=args.get("acne_level"))
         cache = {}
         for step in out["steps"]["AM"] + out["steps"]["PM"]:
-            must = "salicylic acid" if step["type"] == "treatment" else None
+            # products are only proposed by ingredient: at least one ingredient the step asks for, a BPOM number, and not 'Hindari'
+            must = {"treatment": ["salicylic acid"], "sunscreen": []}.get(step["type"], step["look_for"])
             if step["type"] not in cache:
-                cache[step["type"]] = products.find(step["type"], prof, budget, 3, must, args.get("skin_type"))
+                cache[step["type"]] = products.find(step["type"], prof, 5, must, args.get("skin_type"), bpom_only=True) if must else []
             step["examples"] = cache[step["type"]]
     return out
 

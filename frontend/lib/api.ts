@@ -48,7 +48,7 @@ export type Priced = {
 };
 export const formatPrice = (p: Pick<Priced, "price" | "currency">) =>
   p.price == null ? "harga belum ada" : p.currency === "IDR" ? `Rp${p.price.toLocaleString("id-ID")}` : `US$${p.price}`;
-export type Example = Priced & { score: number };
+export type Example = Priced & { score: number; verdict: string; contains: string[] };
 export type Step = { type: string; name: string; texture: string; look_for: string[]; avoid: string[]; examples?: Example[] };
 export type Starter = {
   status: "ok" | "dokter";
@@ -65,7 +65,7 @@ export const starter = (body: {
   pregnancy: string | null;
   derm_treatment: boolean;
   red_flag: boolean;
-  budget: string;
+  acne_level: number | null;
 }) => post<Starter>("/analyses/starter", body);
 
 export type Slot = { name: string; classes: string[]; sunscreen: boolean };

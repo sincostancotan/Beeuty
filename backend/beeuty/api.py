@@ -54,7 +54,6 @@ class StarterIn(BaseModel):
     derm_treatment: bool = False
     acne_level: Optional[int] = Field(None, ge=0, le=3)
     red_flag: bool = False
-    budget: str = Field("bebas", pattern="^(hemat|sedang|bebas)$")
 
 
 class ScheduleIn(BaseModel):

@@ -76,26 +76,35 @@ def public(r):
     return {k: r[k] for k in keys if k in r}
 
 
-def find(step_type, profile: Profile, budget="bebas", k=3, must_contain=None, skin_type=None):
-    """Up to k products for a step, Indonesian first. must_contain: INCI name that has to be present (e.g. 'salicylic acid').
-    skin_type: tie-break by the share of reviewers with that skin type who recommend the product."""
-    cands = _all().get(step_type, [])
-    if must_contain:
-        cands = [c for c in cands if any(kb.normalise(i)[0] == must_contain for i in c["ingredients"])]
+# Starter guidance names an ingredient family; INCI lists spell it as one of these (e.g. hyaluronic acid -> sodium hyaluronate).
+TERMS = {"hyaluronic acid": ("hyaluron",), "ceramide": ("ceramide",), "zinc": ("zinc pca", "zinc gluconate"), "centella asiatica": ("centella",)}
+
+
+def contains(c, keys):
+    """The keys whose INCI spelling appears in the product's ingredient list."""
+    names = [kb.normalise(i)[0] for i in c["ingredients"]]
+    return [k for k in keys if any(t in n for n in names for t in TERMS.get(k, (k,)))]
+
+
+def find(step_type, profile: Profile, k=3, must_any=(), skin_type=None, bpom_only=False):
+    """Up to k products for a step, Indonesian first. must_any: ingredient families of which at least one has to be present.
+    bpom_only: only products that carry a BPOM notification number. skin_type: tie-break by the share of reviewers with that skin type
+    who recommend the product."""
+    cands = [c for c in _all().get(step_type, []) if not bpom_only or c.get("bpom")]
+    if must_any:
+        cands = [c for c in cands if contains(c, must_any)]
     ok = []
     for c in cands:
-        if not in_budget(c, budget):
-            continue
         r = analyze(c["ingredients"], profile)
         if r["verdict"] in ("Hindari", "Tidak ada verdict") or r.get("data_kurang"):
             continue
         cls = {i["cls"] for i in r["ingredients"] if i["cls"]}
-        allowed = {"bha", "niacinamide"} if must_contain else set()  # salicylic treatment: no other active besides niacinamide
+        allowed = {"bha", "niacinamide"} if step_type == "treatment" else set()  # salicylic treatment: no other active besides niacinamide
         if (cls - allowed) & (IRRITANT_CLASSES | {"vitamin_c", "copper_peptide"}):
             continue
-        ok.append(((c["market"] != "ID", -(r["score"] or 0), -fd_rec(c, skin_type), c["price"]), r["score"] or 0, c))
+        ok.append(((c["market"] != "ID", -(r["score"] or 0), -fd_rec(c, skin_type), c["price"] or 0), r, c))
     ok.sort(key=lambda x: x[0])
-    return [{**public(c), "score": s} for _, s, c in ok[:k]]
+    return [{**public(c), "score": r["score"] or 0, "verdict": r["verdict"], "contains": contains(c, must_any)} for _, r, c in ok[:k]]
 
 
 def search(q="", step_type="all", budget="bebas", profile=None, cursor=0, limit=12, hide_unfit=True, market="all"):

@@ -86,6 +86,7 @@ def test_examples_respect_allergy_and_never_contain_strong_actives():
             assert "parfum" not in text and "fragrance" not in text and "retinol" not in text and "benzoyl" not in text and "glycolic" not in text
             if step["type"] != "treatment":
                 assert "salicylic" not in text
+            assert ex["bpom"] and ex["contains"] and ex["verdict"] != "Hindari"  # by ingredient, BPOM-numbered, never 'Hindari'
     assert seen > 0
 
 
