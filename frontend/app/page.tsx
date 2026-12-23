@@ -11,13 +11,6 @@ import Reveal from "@/components/Reveal";
 // Common INCI names and what they do, for the "names look foreign" card.
 const WORDS = [["Aqua", "air"], ["Glycerin", "pelembap"], ["Parfum", "pewangi"], ["Phenoxyethanol", "pengawet"]];
 
-const STEPS = [
-  ["/kuis", "Jawab 2 pertanyaan", "Jenis kulitmu, dan apakah kulitmu sensitif."],
-  ["/foto", "Foto wajah", "Lihat jerawat di dahi, hidung, pipi, dan dagu."],
-  ["/scan", "Cek produkmu", "Foto atau ketik komposisinya."],
-  ["/pemula", "Susun rutinitas", "Saran bahan dan produk, dibagi pagi dan malam."],
-] as const;
-
 const SmallPeople = () => <PeopleArt small />;
 const TERMS = [
   [BarsArt, "Komposisi", "Daftar semua bahan di produk. Biasanya urut dari yang paling banyak."],
@@ -124,10 +117,8 @@ export default function Home() {
         <section className="section" aria-labelledby="tech-title">
           <Reveal>
             <h2 id="tech-title">Di balik <span className="em">layar.</span></h2>
-            <p className="sub">Untuk yang penasaran. Semua proses berjalan di HP atau laptopmu sendiri.</p>
           </Reveal>
           <div className="tf">
-            <p className="tf-frame-label">Di HP-mu</p>
             <div className="tf-node"><CameraIcon /><b>Fotomu</b><span>wajah atau komposisi</span></div>
             <i className="tf-wire" aria-hidden />
             <div className="tf-ai">
@@ -144,21 +135,6 @@ export default function Home() {
             <p>AI hanya membantu membaca. Keputusan Cocok atau Hindari selalu dari aturan yang sumbernya bisa kamu cek.</p>
             <Link href="/model" className="btn">Lihat cara kerja dan akurasi model</Link>
           </div>
-        </section>
-
-        {/* 4. Getting started: four linked steps, then an example of step 4 */}
-        <section className="section" aria-labelledby="start-title">
-          <Reveal>
-            <h2 id="start-title">Mulai dari <span className="em">sini.</span></h2>
-            <p className="sub">Empat langkah, tanpa daftar akun.</p>
-          </Reveal>
-          <ol className="st">
-            {STEPS.map(([href, t, d], i) => (
-              <li key={href}>
-                <Link href={href}><span className="st-n">{i + 1}</span><b>{t}</b><span>{d}</span><ArrowIcon /></Link>
-              </li>
-            ))}
-          </ol>
         </section>
 
         {/* 5. Glossary */}

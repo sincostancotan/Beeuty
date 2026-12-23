@@ -1,7 +1,9 @@
 import Link from "next/link";
+import BackToTop from "@/components/BackToTop";
 import DotWordmark from "@/components/DotWordmark";
 
-const LINKS = [["/", "Beranda"], ["/produk", "Katalog"], ["/scan", "Scan"], ["/cek", "Cek"], ["/pemula", "Pemula"], ["/rak", "Rak"], ["/jadwal", "Jadwal"], ["/profil", "Profil"], ["/model", "Model"]] as const;
+// Only pages the navbar does not already link.
+const LINKS = [["/produk", "Katalog"], ["/pemula", "Rutinitas pemula"], ["/model", "Cara kerja model"]] as const;
 
 /** Same footer on every page: hairline, tagline and links, a small meta row, then the dot wordmark cut off by the page edge. */
 export default function Footer() {
@@ -11,9 +13,12 @@ export default function Footer() {
         <div className="box">
           <div className="foot-top">
             <p className="foot-lead">Baca label. Cocokkan bahan. Rawat dengan yakin.</p>
-            <nav className="foot-links" aria-label="Pintasan">
-              {LINKS.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
-            </nav>
+            <div className="foot-right">
+              <nav className="foot-links" aria-label="Pintasan">
+                {LINKS.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
+              </nav>
+              <BackToTop />
+            </div>
           </div>
         </div>
       </div>

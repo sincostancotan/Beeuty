@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import FlowBar from "@/components/FlowBar";
 import NextStep from "@/components/NextStep";
 import ProfileBanner from "@/components/ProfileBanner";
 import { useEffect, useState } from "react";
 import { formatPrice, starter, type Example, type Starter, type Step } from "@/lib/api";
-import { loadProfile, loadScans, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
+import { clearFlow, loadProfile, loadScans, loadShelf, loadSkin, saveProfile, saveShelf, type Skin } from "@/lib/storage";
 
 const SLOT = { cleanser: "both", moisturizer: "both", sunscreen: "AM", treatment: "PM" } as const;
 
@@ -72,6 +74,7 @@ export default function Pemula() {
   const [scanned, setScanned] = useState(false);
   const [res, setRes] = useState<Starter | null>(null);
   const [err, setErr] = useState("");
+  const router = useRouter();
 
   // No form: the routine comes from the skin quiz (type, sensitivity), the face scan (acne grade) and the profile (allergies, pregnancy).
   useEffect(() => {
@@ -89,8 +92,12 @@ export default function Pemula() {
       .catch(() => setErr("Mesin analisis belum siap atau gagal dimuat. Muat ulang halaman dan coba lagi."));
   }, []);
 
+  // First product of every step that has one: what "save all" puts on the shelf.
+  const picks: [Step, Example][] = res?.status === "ok" ? [...res.steps.AM, ...res.steps.PM].flatMap((s): [Step, Example][] => (s.examples?.[0] ? [[s, s.examples[0]]] : [])) : [];
+
   return (
     <main className="page">
+      <FlowBar />
       <h1>Rutinitas pemula</h1>
       <ProfileBanner />
       {!skin ? (
@@ -135,7 +142,16 @@ export default function Pemula() {
             <h2>Tips</h2>
             <ul className="list">{res.education.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
-          <NextStep title="Simpan produknya ke rak" text="Tekan Ke rak pada produk yang kamu pilih. Di rak kamu bisa cek bentrok, lalu jadwal pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat rak" }, { href: "/produk", label: "Jelajahi katalog" }]} />
+          {picks.length > 0 && (
+            <section className="card" aria-label="Simpan rutinitas">
+              <h2>Simpan semuanya sekaligus</h2>
+              <p>{picks.length} produk pertama dari tiap langkah masuk ke Produkku, lalu kalendermu tersusun otomatis.</p>
+              <div className="btn-row">
+                <button className="btn btn-primary" onClick={() => { picks.forEach(([s, ex]) => addToShelf(s, ex)); clearFlow(); router.push("/jadwal"); }}>Simpan semua dan buat kalender</button>
+              </div>
+            </section>
+          )}
+          <NextStep title="Atau pilih produknya satu per satu" text="Tekan Ke rak pada produk yang kamu pilih. Di Produkku kamu bisa cek bentrok, lalu kalender pagi dan malam tersusun otomatis." actions={[{ href: "/rak", label: "Lihat Produkku" }, { href: "/produk", label: "Jelajahi katalog" }]} />
         </>
       )}
     </main>

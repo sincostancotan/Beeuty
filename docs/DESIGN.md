@@ -34,7 +34,7 @@ Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 Satu motif dipakai di seluruh landing page: **titik data**, yaitu titik landmark di wajah, titik penanda di demo, dan titik pada wordmark footer. Urutan section mengarahkan pengunjung dari melihat, ke mencoba, lalu ke halaman aplikasi.
 
 1. **Hook scan wajah** (`components/FaceHook.tsx`):
-   - Judul "Kenali kulitmu. Pilih skincare yang cocok." dengan kalimat pembuka untuk pemula "Belum paham skincare? Foto saja komposisi di kemasannya. …" (kata "label", "bentrok", "rak", dan nama bahan aktif dihindari di hero) dan tombol Foto wajah dan Scan label.
+   - Judul "Kenali kulitmu. Pilih skincare yang cocok." dengan kalimat pembuka untuk pemula "Belum paham skincare? Foto saja komposisi di kemasannya. …" (kata "label", "bentrok", "rak", dan nama bahan aktif dihindari di hero) dan tombol Foto wajah dan Scan kemasan.
    - Kepala tanpa kartu, melayang di latar halaman. Latarnya dibuang dari gambar asli, dan leher memudar ke bawah.
    - **Ukuran dan posisi (23 Des 2026):** saat mulai, wajah 25 % lebih besar dan puncak rambutnya tepat di bawah tombol. Saat scroll, wajah naik dan mengecil (`scale`) sampai komposisi akhir (puncak rambut sampai label fitur terbawah) pas di tengah ruang di bawah navbar, tidak tertutup navbar. Lebar akhir `--fw = min((100dvh − 13rem) / 1,154, 54vw)`. Semua posisi dihitung dari `--fw` dan angka wajah di `lib/landing_face.json`: puncak rambut 5,1 % tinggi gambar, mata 46,2 %.
    - Saat scroll, kepala naik, garis scan menyapu, lalu 478 titik landmark dan kilau pelangi muncul mengikuti garis. Garis scan dipotong mengikuti alpha gambar, jadi tidak tampil sebagai kotak.
@@ -51,7 +51,7 @@ Sejak 23 Des 2026, section setelah hero disusun untuk pemula, termasuk yang belu
    - Nama bahan seperti bahasa asing: Aqua, Glycerin, Parfum, Phenoxyethanol beserta artinya. Tiap baris menyala bergantian (8 s).
 3. **"Cara kerjanya sederhana."**: jalur bernomor 1 sampai 4 (foto wajah, foto komposisi, pencocokan bahan, hasil), ilustrasi dan teks berselang kiri-kanan di layar lebar. Garis jalur tergambar saat di-scroll (`animation-timeline: view()` di dalam `@supports`; tanpa dukungan, garis tampil penuh).
 4. **"Di balik layar."**: diagram alir dalam bingkai putus-putus "Di HP-mu": Fotomu, dua pembaca AI (penghitung jerawat, pembaca tulisan), pemeriksa bahan, hasil dan alasan. Penghubungnya garis putus-putus yang mengalir. Inti section angka lama pindah ke sini tanpa angka: foto tidak dikirim ke server, dan keputusan Cocok atau Hindari selalu dari aturan bersumber. Tombol ke halaman Model.
-5. **"Mulai dari sini."**: empat langkah bertautan (`/kuis`, `/foto`, `/scan`, `/pemula`). Demo label dan demo rak dihapus atas permintaan (23 Des 2026), beserta `lib/landing_demo.json` dan skrip pembuatnya.
+5. ~~"Mulai dari sini."~~: dihapus 23 Des 2026 (alur awal kini lewat tombol Scan wajah di navbar).
 6. **Kamus istilah**: enam kartu dengan visual mini (komposisi, alergen, zona T, nomor BPOM, retinol, dipakai bareng).
 7. **Batasan**: bukan dokter, jenis kulit belum dari foto, foto komposisi kadang salah baca, katalog produk Indonesia masih sedikit.
 8. **Tanya jawab**: enam `<details>` tanpa JS. Akurasi dijawab jujur dengan sedikit angka: aturan 96 %, OCR sekitar 4 dari 10 bahan, model jerawat dilatih dengan foto klinis.
@@ -94,3 +94,14 @@ Sejak 23 Des 2026, section setelah hero disusun untuk pemula, termasuk yang belu
 - Perangkat sungguhan (HP), Safari, dan Firefox.
 - Kelancaran animasi di HP kelas bawah.
 - Garis kiri pada `.verdict` di halaman lain (bukan landing) masih ada dan belum diganti.
+
+## Navigasi dan alur terpandu (23 Des 2026)
+- **Footer:** hanya Katalog, Rutinitas pemula, dan Cara kerja model (halaman yang tidak ada di navbar).
+- **Navbar:** Dashboard (`/profil`), Cek produk, Produkku (`/rak`), Kalender (`/jadwal`), lalu dua tombol: "Scan kemasan" (pill bergaris dengan ikon kamera, ke `/cek?kamera=1`, tampil mulai 900 px) dan "Scan wajah" (utama, mulai alur terpandu). Katalog, Rutinitas pemula, dan Model pindah ke footer; Katalog juga ditautkan dari halaman Cek. HP: Dashboard, Cek, tombol bulat Scan wajah, Produkku, Kalender.
+- **Alur terpandu** (`sm.flow` di localStorage, helper di `lib/storage.ts`): Foto wajah → 2 pertanyaan → Rutinitas. Dimulai dari tombol "Scan wajah" mana pun (`StartLink` di `components/FlowBar.tsx`). `FlowBar` menampilkan kemajuan di atas /foto, /kuis, dan /pemula, dengan tombol "Keluar". `FlowNext` menyimpan foto otomatis, lalu menuju kuis, atau langsung ke /pemula bila kuis sudah diisi. Di /pemula, "Simpan semua dan buat kalender" memasukkan produk pertama tiap langkah ke Produkku, menghapus `sm.flow`, dan membuka Kalender.
+- **Diuji:** dari localStorage kosong, foto wajah → kuis → pemula → simpan semua; rak terisi, `sm.flow` terhapus, halaman Kalender terbuka. Tidak ada scroll ke samping di 390, 800, dan 1024 px.
+
+## Gerbang profil (23 Des 2026)
+
+- `/foto` dan `/cek` dibungkus `ProfileGate`: bila profil kesehatan belum pernah disimpan (`sm.profileSaved`), pengunjung diarahkan ke `/profil/?next=<halaman asal>`. Halaman profil menampilkan catatan "Lengkapi profil dulu", dan setelah Simpan langsung kembali ke halaman asal. `next` hanya diterima bila berupa path di situs ini.
+- Section "Mulai dari sini" dihapus dari beranda; label "Di HP-mu" dan subjudul section "Di balik layar" juga dihapus. Semua "Scan label" diganti "Scan kemasan".

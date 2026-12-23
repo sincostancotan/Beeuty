@@ -1,4 +1,5 @@
 "use client";
+import ProfileGate from "@/components/ProfileGate";
 import { useEffect, useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
 import { photoQuality } from "@/lib/face";
@@ -7,7 +8,8 @@ import { cropFace, detectFace, loadLandmarker } from "@/lib/landmarks";
 import { isCached, loadSession } from "@/lib/ort";
 import type { Region } from "@/lib/landmarks";
 import { REGIONS, type SkinMetrics, skinMetrics } from "@/lib/skin";
-import { loadProfile, loadScans, loadSkinBase, saveProfile, saveScan, saveSkinBase, type Scan } from "@/lib/storage";
+import { loadProfile, loadScans, loadSkinBase, saveProfile, saveScan, saveSkinBase, loadSkin, type Scan } from "@/lib/storage";
+import FlowBar, { FlowNext } from "@/components/FlowBar";
 import NextStep from "@/components/NextStep";
 import ProfileBanner from "@/components/ProfileBanner";
 import Trend from "@/components/Trend";
@@ -52,7 +54,7 @@ function overlay(crop: HTMLCanvasElement, lesions: Lesion[]) {
 const delta = (v: number, base: number | undefined, unit: number) =>
   base === undefined ? "patokan pertamamu" : v - base > unit ? "lebih tinggi dari patokanmu" : v - base < -unit ? "lebih rendah dari patokanmu" : "mirip patokanmu";
 
-export default function Foto() {
+function Foto() {
   const [consent, setConsent] = useState(false);
   const [redFlag, setRedFlag] = useState<boolean | null>(null);
   // Context that confounds a shine reading: sweat/outdoor heat, products on the face, and a face washed too recently (skin is oiliest to read 30+ min after washing).
@@ -141,6 +143,7 @@ export default function Foto() {
   const few = res && res.total <= 3;
   return (
     <main className="page">
+      <FlowBar />
       <h1>Foto <span className="em">wajah</span></h1>
       <ProfileBanner />
       <p className="muted">Menghitung jerawat per area wajah dan membaca kilap serta kemerahan kulit. Semua diproses di perangkatmu: foto tidak diunggah dan tidak disimpan.</p>
@@ -251,9 +254,14 @@ export default function Foto() {
           <div className="btn-row">
             <button className="btn btn-primary" onClick={save} disabled={saved}>{saved ? "Tersimpan di profil" : "Simpan ke profil"}</button>
           </div>
-          <NextStep title="Pakai hasil ini" text="Susun rutinitas yang cocok dengan kondisi kulitmu hari ini, atau cek produk yang sedang kamu pertimbangkan." actions={[{ href: "/pemula", label: "Susun rutinitas" }, { href: "/cek", label: "Cek produk" }]} />
+          <FlowNext from={1} before={() => { if (!saved) save(); }} />
+          <NextStep title="Pakai hasil ini" text="Susun rutinitas yang cocok dengan kondisi kulitmu hari ini, atau cek produk yang sedang kamu pertimbangkan." actions={[loadSkin() ? { href: "/pemula", label: "Susun rutinitas" } : { href: "/kuis", label: "Jawab 2 pertanyaan dulu" }, { href: "/cek", label: "Cek produk" }]} />
         </>
       )}
     </main>
   );
+}
+
+export default function FotoPage() {
+  return <ProfileGate><Foto /></ProfileGate>;
 }

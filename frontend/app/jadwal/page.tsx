@@ -58,7 +58,7 @@ export default function Jadwal() {
   if (empty)
     return (
       <main className="page">
-        <h1>Jadwal</h1>
+        <h1>Kalender</h1>
         <div className="card">
           <p>Rak kamu masih kosong. Jadwal dibuat otomatis dari produk di rak.</p>
           <div className="btn-row">
@@ -72,7 +72,7 @@ export default function Jadwal() {
 
   return (
     <main className="page">
-      <h1>Jadwal <span className="em">skincare</span></h1>
+      <h1>Kalender <span className="em">skincare</span></h1>
       {err && <p role="alert" style={{ color: "var(--bad-bd)" }}>{err}</p>}
       {week && (
         <>

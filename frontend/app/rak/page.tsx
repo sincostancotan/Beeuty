@@ -122,7 +122,7 @@ export default function Rak() {
         </>
       )}
       {shelf.length > 0 ? (
-        <NextStep title="Lihat jadwal mingguan" text="Dari produk di rakmu, jadwal pagi dan malam disusun otomatis supaya bahan aktif yang bentrok tidak bertemu." actions={[{ href: "/jadwal", label: "Lihat jadwal" }, { href: "/cek", label: "Cek produk lain" }]} />
+        <NextStep title="Lihat kalender mingguan" text="Dari produk di rakmu, jadwal pagi dan malam disusun otomatis supaya bahan aktif yang bentrok tidak bertemu." actions={[{ href: "/jadwal", label: "Lihat kalender" }, { href: "/cek", label: "Cek produk lain" }]} />
       ) : (
         <NextStep title="Rakmu masih kosong" text="Cek produk yang kamu punya lalu simpan ke rak, atau mulai dari rutinitas pemula." actions={[{ href: "/cek", label: "Cek produk" }, { href: "/pemula", label: "Rutinitas pemula" }]} />
       )}

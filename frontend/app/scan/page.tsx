@@ -13,7 +13,7 @@ export default function Scan() {
       <div className="scan-choices">
         <Link href="/cek?kamera=1" className="scan-choice">
           <span className="scan-ic"><LabelIcon size={34} /></span>
-          <h2>Scan label produk</h2>
+          <h2>Scan kemasan produk</h2>
           <p className="muted">Foto daftar bahan di kemasan. Beeuty membacanya, kamu bisa mengoreksi, lalu dapat verdict beserta alasannya.</p>
           <span className="btn btn-primary">Buka kamera</span>
         </Link>

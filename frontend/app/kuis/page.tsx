@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import FlowBar, { FlowNext } from "@/components/FlowBar";
 import NextStep from "@/components/NextStep";
 import { saveSkin, type Skin } from "@/lib/storage";
 
@@ -25,6 +26,7 @@ export default function Kuis() {
   if (done && t !== null && s !== null)
     return (
       <main className="page">
+        <FlowBar />
         <h1>Hasil kuis</h1>
         <div className="card">
           <p>
@@ -35,12 +37,14 @@ export default function Kuis() {
             Ini penilaian mandiri dari pengamatan, bukan diagnosis. Jenis kulit bisa berubah menurut musim dan hormon.
           </p>
         </div>
+        <FlowNext from={2} />
         <NextStep title="Lengkapi alergimu" text="Catat alergi dan kondisi kesehatan di profil supaya setiap produk diperiksa dengan benar. Lalu susun rutinitas pertamamu." actions={[{ href: "/profil", label: "Lengkapi profil" }, { href: "/pemula", label: "Susun rutinitas pemula" }]} />
       </main>
     );
 
   return (
     <main className="page">
+      <FlowBar />
       <h1>Kuis jenis kulit</h1>
       <p className="muted">
         Cuci muka dengan pembersih lembut, jangan pakai produk apa pun, tunggu sekitar 30 menit, lalu amati kulitmu.

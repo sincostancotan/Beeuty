@@ -146,6 +146,11 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .foot-links a { padding: 0.25rem 0; min-height: 2rem; display: inline-flex; align-items: center; }
 .foot-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.foot-right { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; }
+.foot-up { flex: none; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.foot-up:hover { border-color: var(--accent); background: var(--sage); }
+.foot-up svg { rotate: -90deg; transition: translate 0.25s; }
+.foot-up:hover svg { translate: 0 -2px; }
 @media (max-width: 759px) { .site-foot { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
 
 /* cross-page guidance */
@@ -229,6 +234,17 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .topnav .scan-btn:hover { transform: translateY(-1px); }
 .topnav .scan-btn[aria-current="page"] { outline: 2px solid var(--ring); outline-offset: 2px; }
 @media (min-width: 760px) { .topnav .scan-btn { display: inline-flex; } }
+.topnav .scan-label { display: none; min-height: 0; gap: 0.4rem; padding: calc(0.5rem - 1px) 1rem; font-size: 0.9rem; white-space: nowrap; }
+@media (min-width: 900px) { .topnav .scan-label { display: inline-flex; } }
+/* Progress strip of the guided start (components/FlowBar.tsx) */
+.flowbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.55rem 0.75rem 0.55rem 1rem; margin-bottom: 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--sage); }
+.flowbar ol { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; list-style: none; margin: 0; padding: 0; font-size: 0.85rem; color: var(--muted); }
+.flowbar li { display: flex; align-items: center; gap: 0.4rem; }
+.flowbar li[aria-current="step"] { color: var(--text); font-weight: 600; }
+.flowbar .n { width: 1.4rem; height: 1.4rem; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--border); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.flowbar li[aria-current="step"] .n { background: var(--primary); border-color: var(--primary); color: var(--primary-fg); }
+.flowbar li[data-done] .n { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.flowbar .btn { min-height: 2.2rem; padding: 0.25rem 0.9rem; font-size: 0.82rem; }
 @media (max-width: 1000px) { .topnav a.l { padding: 0.45rem 0.55rem; font-size: 0.85rem; } }
 .tabbar a.fab { flex: 0 0 auto; width: 4.1rem; height: 4.1rem; margin-top: -1.7rem; padding: 0; display: grid; place-items: center; align-content: center; gap: 0; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 0.7rem; font-weight: 600; box-shadow: 0 10px 22px -8px var(--accent), 0 0 0 5px var(--bg); }
 .tabbar a.fab[aria-current="page"] { background: var(--accent); color: var(--bg); outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -414,8 +430,7 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 }
 @keyframes draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-.tf { position: relative; display: grid; margin-top: 2rem; padding: 2.75rem 1rem 1.1rem; border: 1.5px dashed var(--accent); border-radius: 1.75rem; }
-.tf-frame-label { position: absolute; left: 1.25rem; top: 0.85rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+.tf { position: relative; display: grid; margin-top: 2rem; padding: 1.1rem 1rem; border: 1.5px dashed var(--accent); border-radius: 1.75rem; }
 .tf-node { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: center; padding: 0.85rem 1rem; border-radius: 1.1rem; border: 1px solid var(--border); background: var(--surface); }
 .tf-node svg { grid-row: span 2; color: var(--accent); }
 .tf-node b { font-weight: 600; line-height: 1.25; }
@@ -435,21 +450,6 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 .tf-notes p:first-child { font-weight: 600; }
 .tf-notes svg { flex: none; color: var(--accent); }
 
-.st { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
-.st li { position: relative; }
-.st a { height: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "n t go" "n d go"; column-gap: 0.9rem; align-items: center; padding: 1rem 1.1rem; border-radius: 1.25rem; border: 1px solid var(--border); background: var(--surface); transition: border-color 0.25s, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.st a:hover { border-color: var(--accent); transform: translateY(-2px); }
-.st-n { grid-area: n; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--primary-fg); font-weight: 600; font-variant-numeric: tabular-nums; }
-.st b { grid-area: t; font-weight: 600; }
-.st a > span:not(.st-n) { grid-area: d; font-size: 0.86rem; color: var(--muted); }
-.st a > svg { grid-area: go; color: var(--accent); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.st a:hover > svg { transform: translateX(4px); }
-@media (min-width: 860px) {
-  .st { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
-  .st a { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n go" "t t" "d d"; row-gap: 0.45rem; align-content: start; }
-  /* connector between neighbouring steps, across the grid gap */
-  .st li:not(:last-child)::after { content: ""; position: absolute; top: 2.2rem; right: -0.9rem; width: 0.9rem; height: 2px; background: var(--accent); }
-}
 
 .gl { margin: 1.75rem 0 0; display: grid; gap: 0.75rem; }
 @media (min-width: 600px) { .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -542,6 +542,6 @@ td, th { padding: 0.35rem 0.5rem 0.35rem 0; border-top: 1px solid var(--border);
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle svg { transition: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
-  .btn, .fh-feats a, .st a, .st svg, .faq summary::after, .oc-card { transition: none !important; }
+  .btn, .fh-feats a, .faq summary::after, .oc-card { transition: none !important; }
   .fh-bands, .fh-dots g, .wash i, .why-words li, .art-scan, .tf-wire { animation: none !important; }
 }

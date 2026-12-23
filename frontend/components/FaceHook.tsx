@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { CameraIcon, FaceIcon } from "@/components/Icons";
 import FACE from "@/lib/landing_face.json";
+import { StartLink } from "@/components/FlowBar";
 import { useStage } from "@/lib/useStage";
 
 // Landmarks were computed once with MediaPipe Face Landmarker on the AI-generated portrait (lib/landing_face.json).
@@ -53,8 +54,8 @@ export default function FaceHook() {
           <h1 id="fh-title">Kenali kulitmu. <span className="em">Pilih skincare yang cocok.</span></h1>
           <p className="lead">Belum paham skincare? Foto saja komposisi di kemasannya. Beeuty kasih tahu bahan yang aman untuk kulitmu dan yang perlu dihindari.</p>
           <div className="fh-cta">
-            <Link href="/foto" className="btn btn-accent"><FaceIcon size={18} /> Foto wajah</Link>
-            <Link href="/scan" className="btn"><CameraIcon size={18} /> Scan label</Link>
+            <StartLink className="btn btn-accent"><FaceIcon size={18} /> Foto wajah</StartLink>
+            <Link href="/cek?kamera=1" className="btn"><CameraIcon size={18} /> Scan kemasan</Link>
           </div>
         </div>
 

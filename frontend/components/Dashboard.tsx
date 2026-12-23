@@ -164,11 +164,11 @@ export default function Dashboard({ onEdit }: { onEdit: () => void }) {
       </div>
 
       <section className="quick" aria-label="Pintasan">
-        <Link href="/scan" className="quick-item"><CameraIcon size={22} /><span>Scan</span></Link>
+        <Link href="/foto" className="quick-item"><CameraIcon size={22} /><span>Scan wajah</span></Link>
         <Link href="/cek" className="quick-item"><span>Cek produk</span></Link>
         <Link href="/pemula" className="quick-item"><span>Rutinitas pemula</span></Link>
         <Link href="/kuis" className="quick-item"><span>Kuis kulit</span></Link>
-        <Link href="/jadwal" className="quick-item"><span>Jadwal</span></Link>
+        <Link href="/jadwal" className="quick-item"><span>Kalender</span></Link>
       </section>
     </div>
   );

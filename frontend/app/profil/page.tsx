@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { nextPath } from "@/components/ProfileGate";
 import type { Profile } from "@/lib/api";
 import Dashboard from "@/components/Dashboard";
 import { clearAll, emptyProfile, hasConsent, isProfileSaved, loadProfile, loadSkin, markProfileSaved, saveConsent, saveProfile, type Skin } from "@/lib/storage";
@@ -17,6 +19,8 @@ export default function ProfilePage() {
   const [skin, setSkin] = useState<Skin | null>(null);
   const [saved, setSaved] = useState(false);
   const [editing, setEditing] = useState(false);
+  const router = useRouter();
+  const [next, setNext] = useState<string | null>(null);
   const [ver, setVer] = useState(0); // remounts the dashboard after saving so it re-reads storage
 
   /* eslint-disable react-hooks/set-state-in-effect -- localStorage only readable after mount */
@@ -26,6 +30,7 @@ export default function ProfilePage() {
     setP(prof);
     setAllergyText(prof.allergies.join(", "));
     setSkin(loadSkin());
+    setNext(isProfileSaved() ? null : nextPath());
     setEditing(!isProfileSaved()); // first visit: show the health form open
     setReady(true);
   }, []);
@@ -86,6 +91,7 @@ export default function ProfilePage() {
   return (
     <main className="page wide">
       <h1>Profil <span className="em">kamu</span></h1>
+      {next && <p className="card" role="status">Lengkapi profil dulu, supaya hasil scan menyesuaikan alergi dan kondisimu. Setelah disimpan, kamu langsung lanjut.</p>}
       <Dashboard key={ver} onEdit={edit} />
 
       <section className="card" id="ubah">
@@ -135,6 +141,7 @@ export default function ProfilePage() {
                 onClick={() => {
                   saveProfile({ ...p, allergies: allergyText.split(",").map((s) => s.trim()).filter(Boolean) });
                   markProfileSaved();
+                  if (next) return router.push(next);
                   setSaved(true);
                   setVer(ver + 1);
                 }}

@@ -1,4 +1,6 @@
 "use client";
+import ProfileGate from "@/components/ProfileGate";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { alternatives, compatibility, formatPrice, parseIngredients, type Alternatives, type Compat, type ParseResult, type Product } from "@/lib/api";
 import LabelScanner from "@/components/LabelScanner";
@@ -13,7 +15,7 @@ const CLASS: Record<string, string> = {
   Hindari: "v-bad",
 };
 
-export default function Cek() {
+function Cek() {
   const [text, setText] = useState("");
   const [bpom, setBpom] = useState<string | null>(null);
   const [tags, setTags] = useState<string[]>([]);
@@ -91,6 +93,7 @@ export default function Cek() {
   return (
     <main className="page">
       <h1>Cek produk</h1>
+      <p className="muted">Belum punya produknya? <Link href="/produk">Cari di katalog</Link>.</p>
       <ProfileBanner />
 
       <section className="card">
@@ -214,4 +217,8 @@ export default function Cek() {
       )}
     </main>
   );
+}
+
+export default function CekPage() {
+  return <ProfileGate><Cek /></ProfileGate>;
 }

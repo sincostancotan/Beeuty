@@ -75,3 +75,9 @@ export function clearAll() {
 // Set when the user presses Save on the health form, so an empty allergy list still counts as "filled in".
 export const isProfileSaved = () => read<boolean>("sm.profileSaved", false);
 export const markProfileSaved = () => write("sm.profileSaved", true);
+
+// Guided start (face photo, 2 questions, routine). Present only while the visitor is walking it; cleared at the end or on "Keluar".
+export type FlowStep = 1 | 2 | 3;
+export const loadFlow = () => read<FlowStep | null>("sm.flow", null);
+export const saveFlow = (s: FlowStep) => write("sm.flow", s);
+export const clearFlow = () => { try { localStorage.removeItem("sm.flow"); } catch {} };

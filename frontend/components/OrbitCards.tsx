@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { CameraIcon, FaceIcon } from "@/components/Icons";
 import { MoonIcon, SunIcon } from "@/components/LandingArt";
+import { StartLink } from "@/components/FlowBar";
 import { useStage } from "@/lib/useStage";
 
 // The orbit needs room for six cards around the headline, so it switches on later than the hero stage.
@@ -55,7 +56,6 @@ const CARDS = [
     <b>Boleh dipakai bareng?</b>
     <span className="vbadge v-bad">Jangan bersamaan</span>
     <ul className="oc-split"><li><SunIcon /> Benzoyl peroxide <em>pagi</em></li><li><MoonIcon /> Retinol <em>malam</em></li></ul>
-    <small>Martin dkk., Br J Dermatol 1998</small>
   </>,
 ];
 
@@ -73,8 +73,8 @@ export default function OrbitCards() {
         <div className="oc-copy">
           <h2 id="oc-title">Semua dimulai dari <span className="em">satu foto</span> atau <span className="em">satu label.</span></h2>
           <div className="fh-cta">
-            <Link href="/foto" className="btn btn-accent"><FaceIcon size={18} /> Foto wajah</Link>
-            <Link href="/scan" className="btn"><CameraIcon size={18} /> Scan label</Link>
+            <StartLink className="btn btn-accent"><FaceIcon size={18} /> Foto wajah</StartLink>
+            <Link href="/cek?kamera=1" className="btn"><CameraIcon size={18} /> Scan kemasan</Link>
           </div>
         </div>
       </div>
