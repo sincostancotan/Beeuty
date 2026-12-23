@@ -15,10 +15,6 @@ export default function Footer() {
               {LINKS.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}
             </nav>
           </div>
-          <div className="foot-meta">
-            <span>Analisis berjalan di perangkatmu. Bukan diagnosis medis.</span>
-            <span>Foto wajah beranda: StockSnap.io, CC0</span>
-          </div>
         </div>
       </div>
       <DotWordmark />

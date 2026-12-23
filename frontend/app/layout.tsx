@@ -22,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <div className="wash" aria-hidden><i /><i /><i /><i /></div>
         <Nav />
         {children}
         <Footer />

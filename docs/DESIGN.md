@@ -13,10 +13,10 @@ Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
 ## Keputusan
 - **Tanpa italic dan serif.** Judul memakai Outfit (tegak), isi memakai Geist. Kata penekanan hanya diberi warna `--accent`.
 - **Aksen `#5E6B4D`**, lebih gelap dari sage acuan agar teks putih dan teks di atas krem lolos kontras WCAG AA (≥ 4,5:1).
+- **Teks dan garis mode terang dipertegas (23 Des 2026):** `--text #3F3932` (9,5:1 di latar), `--muted #5F584E` (5,9:1 di latar, 4,9:1 di sage), `--border #76895F` (3,2:1 di latar, lolos 3:1 untuk batas kontrol). Elips orbit memakai `--accent` 75 %.
 - **Mode gelap** diturunkan dari palet yang sama (zaitun gelap `#1E201B`, sage `#36402F`). Warna status verdict tetap hijau, kuning, oranye, dan merah.
 - **Alur:**
   - kartu "Langkah berikutnya" (`components/NextStep.tsx`) di akhir tiap halaman;
-  - strip "Ringkasan kamu" untuk pengguna yang kembali (`components/Summary.tsx`);
   - banner profil (`components/ProfileBanner.tsx`);
   - tombol "Simpan ke rak" di hasil Cek.
 
@@ -25,41 +25,48 @@ Spesifikasi lengkap: [PRD-desain.md](PRD-desain.md).
   - Tombol di navigasi mengganti tema, dan pilihannya disimpan di `localStorage` (`beeuty.theme`).
   - Skrip kecil di `<head>` memasang tema sebelum cat pertama supaya tidak berkedip.
 - **Latar polos** di seluruh situs (22 Des 2026). Grid kotak dan cahaya yang mengikuti kursor dihapus karena membuat pusing.
+- **Latar putih dengan wash palet di semua halaman** (23 Des 2026): `--bg` terang `#FFFFFF`. `.wash` (di `app/layout.tsx`) berisi empat gradasi radial besar dari palet: sage green `#BFDBA3`, sage mint `#C2E3C9`, cream beige `#F1E1B8`, dan sage gray `#C6CFB8`. Keempatnya muncul dan memudar bergantian (siklus 16 detik, selang 4 detik) sambil bergeser, jadi warna yang dominan terlihat berganti. Mode gelap memakai versi zaitun gelapnya. Hanya `transform` dan `opacity` yang dianimasikan, dan animasi berhenti bila gerak dikurangi.
 - **Hover kartu tanpa cahaya:** kartu naik 3 px dan garisnya berganti ke `--accent`.
-- **Kartu vs latar:** kartu putih (`#FFFFFF`), garis `#9FBA86`, dan bayangan tipis (`--lift`) agar terpisah jelas dari latar hijau muda.
+- **Kartu vs latar:** kartu putih (`#FFFFFF`), garis `#76895F`, dan bayangan tipis (`--lift`) agar terpisah dari latar putih yang diwarnai wash.
 - **Mode gelap kartu:** latar `#151712`, kartu `#2F362A`, garis `#66735A`, ditambah sorotan atas.
 
 ## Landing page (22 Des 2026)
 Satu motif dipakai di seluruh landing page: **titik data**, yaitu titik landmark di wajah, titik penanda di demo, dan titik pada wordmark footer. Urutan section mengarahkan pengunjung dari melihat, ke mencoba, lalu ke halaman aplikasi.
 
 1. **Hook scan wajah** (`components/FaceHook.tsx`):
-   - Judul "Kenali kulitmu. Pilih bahan yang cocok." dengan tombol Foto wajah dan Scan label.
-   - Saat scroll, foto wajah naik, garis scan menyapu, dan 478 titik landmark muncul mengikuti garis.
-   - Elips tipis lalu membawa empat fitur: hitung jerawat per area, baca label, cek bentrok di rak, dan jadwal pagi dan malam.
-   - Pengunjung bisa menyentuh atau mengarahkan kursor ke satu area wajah (dahi, hidung, pipi kiri, pipi kanan, dagu). Titik area itu menyala, dan keterangan menjelaskan apa yang diukur Beeuty di sana.
+   - Judul "Kenali kulitmu. Pilih skincare yang cocok." dengan kalimat pembuka untuk pemula "Belum paham skincare? Foto saja komposisi di kemasannya. …" (kata "label", "bentrok", "rak", dan nama bahan aktif dihindari di hero) dan tombol Foto wajah dan Scan label.
+   - Kepala tanpa kartu, melayang di latar halaman. Latarnya dibuang dari gambar asli, dan leher memudar ke bawah.
+   - **Ukuran dan posisi (23 Des 2026):** saat mulai, wajah 25 % lebih besar dan puncak rambutnya tepat di bawah tombol. Saat scroll, wajah naik dan mengecil (`scale`) sampai komposisi akhir (puncak rambut sampai label fitur terbawah) pas di tengah ruang di bawah navbar, tidak tertutup navbar. Lebar akhir `--fw = min((100dvh − 13rem) / 1,154, 54vw)`. Semua posisi dihitung dari `--fw` dan angka wajah di `lib/landing_face.json`: puncak rambut 5,1 % tinggi gambar, mata 46,2 %.
+   - Saat scroll, kepala naik, garis scan menyapu, lalu 478 titik landmark dan kilau pelangi muncul mengikuti garis. Garis scan dipotong mengikuti alpha gambar, jadi tidak tampil sebagai kotak.
+   - **Kilau hijau:** pita gradasi mint, daun, dan toska (`--sheen`) yang terus turun di kulit (7 detik per tinggi wajah), blend `screen` 45 %. Mask-nya oval wajah dari 36 titik MediaPipe yang diburamkan, dibuat sebagai gambar SVG sehingga hanya dirender sekali dan pitanya cukup bergeser dengan `transform`. Berhenti bila gerak dikurangi. `soft-light` dan `overlay` dicoba lalu ditolak karena kulit tampak hijau zaitun dan kekuningan.
+   - Elips tipis di belakang kepala (div ber-border `border-radius: 50%` yang digambar dengan mask `conic-gradient`, supaya garis tetap rata dan tertutup penuh di rasio layar apa pun), berpusat sedikit di bawah mulut, lalu membawa empat fitur di busur bawah (sudut 143°, 105,6°, 74,4°, 37°): "Lihat jerawat di wajah", "Cek isi produk", "Boleh dipakai bareng?", dan "Pagi atau malam?". Label tergantung 2,4rem di bawah titiknya supaya busur lewat di atas label.
+   - **Titik wajah menyala bergantian tanpa interaksi:** titik dikelompokkan per area MediaPipe (dahi, hidung, pipi kiri, pipi kanan, dagu). Tiap area menyala hijau (`--scan`, titik membesar lewat `stroke-width`) selama sekitar 3 detik, berurutan dalam siklus 15 detik. Titik oval wajah yang tidak punya area di data diberi area titik berlabel terdekat, jadi semua titik ikut menyala. Titik di bibir (kontur luar bibir MediaPipe dan semua titik di dalamnya, 80 titik) tidak digambar. Label area dan garis penunjuknya dihapus (23 Des 2026). Berhenti bila gerak dikurangi.
    - Titiknya hasil nyata MediaPipe pada foto stok, dihitung sekali dan disimpan di `lib/landing_face.json`.
-   - Foto: StockSnap.io, lisensi CC0 (`public/landing/face.webp`). Nama fotografer tidak diketahui. Keterangan di bawah foto menyebut bahwa tidak ada jerawat yang dinilai.
-2. **"Kamu yang mana?"** (`components/PersonaPicker.tsx`): empat persona dari PRD (Rina, Dita, Bima, Sari) plus "Aku belum tahu". Tiap persona menampilkan keluhannya dan tiga langkah bertautan.
-3. **"Coba cek satu label."** (`components/LabelDemo.tsx`):
-   - Sembilan bahan contoh, ditambah chip profil: alergi pewangi, sedang hamil, dan kulit sedang iritasi.
-   - Verdict berubah langsung saat chip diketuk.
-   - Tombol menuju Cek dan Scan baru muncul setelah interaksi pertama.
-4. **"Satu rak, tanpa bentrok."** (`components/ShelfDemo.tsx`):
-   - Lima produk contoh bisa dimasukkan ke rak.
-   - Bentrok yang punya sumber (retinol + benzoyl peroxide, Martin dkk. 1998) tampil merah. Pasangan tanpa sumber primer hanya tampil sebagai catatan kuning.
-   - Jadwal Senin sampai Minggu membagi produk ke pagi dan malam.
-5. **Dasar yang bisa diperiksa:** angka 1.701 bahan dilarang, 81 alergen, 0 foto dikirim, dan tautan ke halaman Model.
-6. **Orbit kartu** (`components/OrbitCards.tsx`): enam kartu tiruan UI Beeuty (verdict Hindari, jerawat per area, rutinitas pemula, jadwal, pertanyaan kuis, bentrok) mengorbit judul "Semua dimulai dari satu foto atau satu label." Ring 3D memakai `sin()` dan `cos()` di CSS.
+   - Gambar: ilustrasi buatan AI dengan FLUX.1-schnell (lisensi Apache-2.0) lewat Hugging Face Space, prompt perempuan Asia Timur dengan mata terpejam dan latar putih (`public/landing/face.webp`, 760×950, latar transparan). Lingkar abu-abu sisa latar putih di sekitar sanggul dibuang: piksel abu-abu terang yang dekat rambut gelap dan dekat area transparan dijadikan transparan, lalu warna tepi diambil dari piksel padat terdekat. Keterangan ilustrasi AI ada di footer (catatan di bawah gambar dihapus atas permintaan, 23 Des 2026).
+Sejak 23 Des 2026, section setelah hero disusun untuk pemula, termasuk yang belum kenal skincare. Urutannya: kenapa perlu, cara kerja, teknis, langkah memulai, lalu kamus, batasan, dan tanya jawab. Ilustrasi garis meniru gaya Lokavest dan ada di `components/LandingArt.tsx` (garis `currentColor` 1,5 px, isian `--sage`, tanda bahaya `--bad-bd`, tanpa gambar raster). Kata "label", "bentrok", "rak", "INCI", dan "mesin aturan" tidak dipakai di teks utama.
 
-**Data demo:** label dan rak memakai keluaran asli mesin aturan, bukan teks karangan.
-- `frontend/scripts/bake_landing_demo.py` menjalankan `analyze`, `check_conflicts`, dan `build_week` untuk semua kombinasi, lalu menyimpannya ke `lib/landing_demo.json`.
+2. **"Kenapa perlu cek dulu?"**: tiga kartu, masing-masing dengan panel visual di atas, satu kalimat, dan sumber.
+   - Produk berbahaya masih beredar: grid botol, tiga ditandai merah (bertanda "ilustrasi"). Sumber: siaran pers BPOM Okt 2025 (23 produk) dan Jan 2026 (26 produk).
+   - Alergi kulit itu umum: lima orang, satu disorot. Sumber: Alinaghi dkk., Contact Dermatitis 2019, gabungan 28 studi, 20,1 %. Pewangi tidak disebut karena abstraknya tidak menyebutnya.
+   - Nama bahan seperti bahasa asing: Aqua, Glycerin, Parfum, Phenoxyethanol beserta artinya. Tiap baris menyala bergantian (8 s).
+3. **"Cara kerjanya sederhana."**: jalur bernomor 1 sampai 4 (foto wajah, foto komposisi, pencocokan bahan, hasil), ilustrasi dan teks berselang kiri-kanan di layar lebar. Garis jalur tergambar saat di-scroll (`animation-timeline: view()` di dalam `@supports`; tanpa dukungan, garis tampil penuh).
+4. **"Di balik layar."**: diagram alir dalam bingkai putus-putus "Di HP-mu": Fotomu, dua pembaca AI (penghitung jerawat, pembaca tulisan), pemeriksa bahan, hasil dan alasan. Penghubungnya garis putus-putus yang mengalir. Inti section angka lama pindah ke sini tanpa angka: foto tidak dikirim ke server, dan keputusan Cocok atau Hindari selalu dari aturan bersumber. Tombol ke halaman Model.
+5. **"Mulai dari sini."**: empat langkah bertautan (`/kuis`, `/foto`, `/scan`, `/pemula`). Demo label dan demo rak dihapus atas permintaan (23 Des 2026), beserta `lib/landing_demo.json` dan skrip pembuatnya.
+6. **Kamus istilah**: enam kartu dengan visual mini (komposisi, alergen, zona T, nomor BPOM, retinol, dipakai bareng).
+7. **Batasan**: bukan dokter, jenis kulit belum dari foto, foto komposisi kadang salah baca, katalog produk Indonesia masih sedikit.
+8. **Tanya jawab**: enam `<details>` tanpa JS. Akurasi dijawab jujur dengan sedikit angka: aturan 96 %, OCR sekitar 4 dari 10 bahan, model jerawat dilatih dengan foto klinis.
+9. **Orbit kartu** (`components/OrbitCards.tsx`), dirombak 23 Des 2026. Enam kartu tiruan layar Beeuty, ukuran sama (13 × 10 rem), masing-masing miring −7° sampai 8° dan tegak saat di-hover. Tiap kartu menunjukkan satu hal dengan visual sendiri: kata Parfum bergaris merah di komposisi lalu badge Hindari; wajah mini dengan titik jerawat per area (contoh); tiga langkah pagi bernomor; titik pagi/malam seminggu; pertanyaan kuis dengan pilihan radio; pasangan yang jangan dipakai bersamaan dengan ikon matahari/bulan dan sumber.
+   - Orbit hanya aktif di layar ≥ 1240 × 700 px dengan mouse dan gerak diizinkan (`useStage(ref, query)`). Tepi dalam kartu mengikuti elips `--rx`/`--ry` yang dihitung dari ruang bebas, dan pusat kartu didorong setengah kartu keluar searah sudutnya. Hasil ukur di 1240×700 sampai 1920×1080: tidak ada kartu yang menutupi judul, tombol, navbar, atau tepi layar.
+   - Di layar lebih kecil, kartu tampil 3 per baris (≥ 700 px) atau baris geser (HP).
+   - Kalimat "bukan diagnosis medis" dipindah dari section ini; tetap ada di footer dan di section Batasan.
+
 - Pyodide tidak dimuat di beranda.
 - Jalankan ulang skrip itu bila aturan berubah.
 
 **Gerak:**
 - Hook dan orbit memakai panggung `position: sticky` dengan progres scroll `--p` dari `lib/useStage.ts`. Fasenya diturunkan di CSS dengan `clamp(calc())`.
 - Saat scroll, hanya `transform` dan `opacity` yang berubah.
-- Hanya aktif bila layar ≥ 860 px, memakai mouse, dan pengguna tidak meminta gerak dikurangi. Selain itu semua section tampil statis, dan area wajah tetap bisa diketuk.
+- Hanya aktif bila layar ≥ 1024 px, memakai mouse, dan pengguna tidak meminta gerak dikurangi. Selain itu semua section tampil statis.
 
 ## Footer
 - `components/Footer.tsx` dipakai di semua halaman. Isinya:
@@ -77,7 +84,7 @@ Satu motif dipakai di seluruh landing page: **titik data**, yaitu titik landmark
 ## Yang diuji (22 Des 2026, build statis)
 - Tidak ada scroll horizontal di 360, 390, 768, 1024, dan 1440 px.
 - Mode terang dan gelap, serta `prefers-reduced-motion` (hook dan orbit tampil statis).
-- Interaksi: area wajah (hover dan tombol), persona, chip label (alergi pewangi menjadi Hindari), rak dan hari, hover dan klik wordmark.
+- Interaksi: hover dan klik wordmark, `<details>` tanya jawab buka-tutup, empat tautan langkah benar, semua animasi section baru berhenti saat gerak dikurangi.
 - Halaman Cek, Rak, Pemula, Foto, Scan, Profil, Produk, Jadwal, Kuis, dan Model tampil dengan latar polos tanpa error konsol.
 - `impeccable detect` tanpa temuan kontras. Tiga temuan sisa disengaja:
   - Geist adalah font merek;
