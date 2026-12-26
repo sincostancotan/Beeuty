@@ -1,0 +1,3034 @@
+{
+ "method": "ITA median over YCrCb skin mask minus lesion boxes; tertile groups; deployed fp16 ONNX, fold 0 test",
+ "published_fp32": {
+  "test_acc": 0.773972602739726,
+  "test_macro_f1": 0.7105666867954006,
+  "test_recall@0.5": 0.4174653887113951,
+  "test_precision@0.5": 0.41284886782517116
+ },
+ "n_test": 292,
+ "n_with_ita": 292,
+ "ita_range": [
+  -56.9697380065918,
+  92.76801300048828
+ ],
+ "ita_tertile_cuts": [
+  14.964562416076664,
+  25.887605667114258
+ ],
+ "ita_categories": {
+  "sangat terang": 10,
+  "terang": 10,
+  "sedang": 64,
+  "kecokelatan": 136,
+  "cokelat": 63,
+  "gelap": 9
+ },
+ "overall": {
+  "n": 292,
+  "acc": 0.7328767123287672,
+  "macro_f1": 0.619035797459034,
+  "within_one": 0.9897260273972602,
+  "recall@0.5": 0.3903088391906283,
+  "precision@0.5": 0.42653476869362816,
+  "count_mae": 5.6061643835616435,
+  "grade_dist": [
+   103,
+   127,
+   36,
+   26
+  ]
+ },
+ "groups": {
+  "terang (ITA tertinggi)": {
+   "n": 98,
+   "acc": 0.7142857142857143,
+   "macro_f1": 0.5652366305110356,
+   "within_one": 1.0,
+   "recall@0.5": 0.3701492537313433,
+   "precision@0.5": 0.45049954586739327,
+   "count_mae": 6.316326530612245,
+   "grade_dist": [
+    40,
+    37,
+    9,
+    12
+   ]
+  },
+  "sedang": {
+   "n": 96,
+   "acc": 0.8020833333333334,
+   "macro_f1": 0.7692583732057416,
+   "within_one": 1.0,
+   "recall@0.5": 0.5053763440860215,
+   "precision@0.5": 0.4192269573835481,
+   "count_mae": 3.6666666666666665,
+   "grade_dist": [
+    37,
+    47,
+    10,
+    2
+   ]
+  },
+  "gelap (ITA terendah)": {
+   "n": 98,
+   "acc": 0.6836734693877551,
+   "macro_f1": 0.596589619965967,
+   "within_one": 0.9693877551020408,
+   "recall@0.5": 0.34642178594046863,
+   "precision@0.5": 0.41220798794272795,
+   "count_mae": 6.795918367346939,
+   "grade_dist": [
+    26,
+    43,
+    17,
+    12
+   ]
+  }
+ },
+ "gap": {
+  "acc": {
+   "observed_pts": 11.840986394557829,
+   "ci95_pts": [
+    3.5172193877551003,
+    25.276892006802715
+   ]
+  },
+  "recall@0.5": {
+   "observed_pts": 15.895455814555287,
+   "ci95_pts": [
+    9.642662595178114,
+    23.79667138720058
+   ]
+  },
+  "macro_f1": {
+   "observed_pts": 20.402174269470606,
+   "ci95_pts": [
+    4.615933928202204,
+    37.55557540497128
+   ]
+  }
+ },
+ "rows": [
+  {
+   "name": "levle0_451.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 16.752704620361328,
+   "skin_px": 4261642
+  },
+  {
+   "name": "levle0_498.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 40.94585037231445,
+   "skin_px": 4602423
+  },
+  {
+   "name": "levle0_485.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 3,
+   "tp": 3,
+   "ita": 25.784221649169922,
+   "skin_px": 6793007
+  },
+  {
+   "name": "levle0_218.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 32.67073440551758,
+   "skin_px": 5473725
+  },
+  {
+   "name": "levle1_344.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 4,
+   "tp": 1,
+   "ita": 12.500622749328613,
+   "skin_px": 4942779
+  },
+  {
+   "name": "levle0_302.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 10.542312622070312,
+   "skin_px": 4829740
+  },
+  {
+   "name": "levle1_413.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 4,
+   "tp": 2,
+   "ita": 31.823923110961914,
+   "skin_px": 5502819
+  },
+  {
+   "name": "levle0_210.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 18.397144317626953,
+   "skin_px": 5925125
+  },
+  {
+   "name": "levle0_11.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 3,
+   "tp": 0,
+   "ita": 35.031368255615234,
+   "skin_px": 48538
+  },
+  {
+   "name": "levle0_83.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": -29.31162452697754,
+   "skin_px": 5823804
+  },
+  {
+   "name": "levle0_319.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 23.029193878173828,
+   "skin_px": 5990209
+  },
+  {
+   "name": "levle0_64.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": -21.610610961914062,
+   "skin_px": 7457959
+  },
+  {
+   "name": "levle0_103.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 28.243776321411133,
+   "skin_px": 5829899
+  },
+  {
+   "name": "levle0_213.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 21.485599517822266,
+   "skin_px": 4895142
+  },
+  {
+   "name": "levle0_504.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 4,
+   "tp": 3,
+   "ita": 29.47907829284668,
+   "skin_px": 6677458
+  },
+  {
+   "name": "levle0_432.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 28.021711349487305,
+   "skin_px": 6167927
+  },
+  {
+   "name": "levle0_178.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": -3.316573143005371,
+   "skin_px": 4577913
+  },
+  {
+   "name": "levle0_202.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 26.315717697143555,
+   "skin_px": 4840424
+  },
+  {
+   "name": "levle0_112.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 3.681765556335449,
+   "skin_px": 4959487
+  },
+  {
+   "name": "levle0_241.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 21.628952026367188,
+   "skin_px": 6029118
+  },
+  {
+   "name": "levle0_7.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 19.94701385498047,
+   "skin_px": 85652
+  },
+  {
+   "name": "levle0_446.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 32.42611312866211,
+   "skin_px": 5849011
+  },
+  {
+   "name": "levle0_72.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 8.261507034301758,
+   "skin_px": 9413811
+  },
+  {
+   "name": "levle0_289.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 10.407995223999023,
+   "skin_px": 5414048
+  },
+  {
+   "name": "levle0_346.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 3,
+   "tp": 1,
+   "ita": 31.08368682861328,
+   "skin_px": 6076247
+  },
+  {
+   "name": "levle0_410.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 19.9751033782959,
+   "skin_px": 6235750
+  },
+  {
+   "name": "levle0_68.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 3,
+   "tp": 3,
+   "ita": -5.8110270500183105,
+   "skin_px": 6518687
+  },
+  {
+   "name": "levle0_392.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 29.66681480407715,
+   "skin_px": 7143385
+  },
+  {
+   "name": "levle0_175.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 8.117836952209473,
+   "skin_px": 7184514
+  },
+  {
+   "name": "levle0_307.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 13.068710327148438,
+   "skin_px": 6403982
+  },
+  {
+   "name": "levle0_510.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 16.7724666595459,
+   "skin_px": 6069202
+  },
+  {
+   "name": "levle0_484.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 28.71886444091797,
+   "skin_px": 5934428
+  },
+  {
+   "name": "levle0_521.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 4,
+   "tp": 4,
+   "ita": 26.730541229248047,
+   "skin_px": 5581937
+  },
+  {
+   "name": "levle1_159.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 3,
+   "tp": 2,
+   "ita": 18.844438552856445,
+   "skin_px": 4884644
+  },
+  {
+   "name": "levle0_489.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 34.031856536865234,
+   "skin_px": 4809897
+  },
+  {
+   "name": "levle0_193.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 4.832300662994385,
+   "skin_px": 6416966
+  },
+  {
+   "name": "levle0_520.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 3,
+   "tp": 1,
+   "ita": 14.827064514160156,
+   "skin_px": 5924725
+  },
+  {
+   "name": "levle0_509.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 3,
+   "tp": 1,
+   "ita": 16.9604549407959,
+   "skin_px": 4766774
+  },
+  {
+   "name": "levle0_107.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 22.602596282958984,
+   "skin_px": 6625785
+  },
+  {
+   "name": "levle0_122.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 2.6173508167266846,
+   "skin_px": 5091005
+  },
+  {
+   "name": "levle0_439.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 32.41189193725586,
+   "skin_px": 7465547
+  },
+  {
+   "name": "levle0_282.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 20.312366485595703,
+   "skin_px": 5766356
+  },
+  {
+   "name": "levle0_363.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 32.89596176147461,
+   "skin_px": 5649703
+  },
+  {
+   "name": "levle0_491.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 21.734586715698242,
+   "skin_px": 4940261
+  },
+  {
+   "name": "levle0_143.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 36.55088424682617,
+   "skin_px": 6985137
+  },
+  {
+   "name": "levle0_288.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 7.9109578132629395,
+   "skin_px": 5546920
+  },
+  {
+   "name": "levle0_18.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 28.17325210571289,
+   "skin_px": 117082
+  },
+  {
+   "name": "levle0_388.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 35.219078063964844,
+   "skin_px": 5505868
+  },
+  {
+   "name": "levle0_226.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 17.35402488708496,
+   "skin_px": 3047474
+  },
+  {
+   "name": "levle0_295.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 3,
+   "tp": 0,
+   "ita": 17.258821487426758,
+   "skin_px": 6556398
+  },
+  {
+   "name": "levle0_132.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 21.449159622192383,
+   "skin_px": 8061972
+  },
+  {
+   "name": "levle0_14.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 39.6494026184082,
+   "skin_px": 208447
+  },
+  {
+   "name": "levle0_33.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 28.893171310424805,
+   "skin_px": 4650977
+  },
+  {
+   "name": "levle0_486.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 24.747188568115234,
+   "skin_px": 5443434
+  },
+  {
+   "name": "levle0_417.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 4,
+   "tp": 3,
+   "ita": 25.73787498474121,
+   "skin_px": 6050729
+  },
+  {
+   "name": "levle0_215.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": -3.0635128021240234,
+   "skin_px": 4966559
+  },
+  {
+   "name": "levle0_284.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 32.76735305786133,
+   "skin_px": 6545749
+  },
+  {
+   "name": "levle0_317.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 12.2584810256958,
+   "skin_px": 5663533
+  },
+  {
+   "name": "levle0_292.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 3,
+   "tp": 2,
+   "ita": 15.686066627502441,
+   "skin_px": 6335705
+  },
+  {
+   "name": "levle0_131.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 27.134170532226562,
+   "skin_px": 6057441
+  },
+  {
+   "name": "levle0_371.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 3,
+   "tp": 2,
+   "ita": 26.139280319213867,
+   "skin_px": 5854257
+  },
+  {
+   "name": "levle0_512.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 20.630691528320312,
+   "skin_px": 5761589
+  },
+  {
+   "name": "levle0_522.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 20.07269287109375,
+   "skin_px": 5258251
+  },
+  {
+   "name": "levle0_275.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 32.17732620239258,
+   "skin_px": 6036682
+  },
+  {
+   "name": "levle0_203.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 3,
+   "tp": 3,
+   "ita": 21.699459075927734,
+   "skin_px": 5381426
+  },
+  {
+   "name": "levle0_159.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 22.257787704467773,
+   "skin_px": 5802711
+  },
+  {
+   "name": "levle0_133.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 21.474092483520508,
+   "skin_px": 8072855
+  },
+  {
+   "name": "levle0_3.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 3,
+   "tp": 2,
+   "ita": 45.87081527709961,
+   "skin_px": 158452
+  },
+  {
+   "name": "levle0_342.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 29.44658660888672,
+   "skin_px": 5916328
+  },
+  {
+   "name": "levle0_380.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 37.93881607055664,
+   "skin_px": 4706622
+  },
+  {
+   "name": "levle0_59.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 4,
+   "tp": 4,
+   "ita": -13.842370986938477,
+   "skin_px": 10393919
+  },
+  {
+   "name": "levle0_286.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 35.08035659790039,
+   "skin_px": 7002514
+  },
+  {
+   "name": "levle0_384.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 19.05397605895996,
+   "skin_px": 6056843
+  },
+  {
+   "name": "levle0_487.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 3,
+   "tp": 1,
+   "ita": 23.42453384399414,
+   "skin_px": 4873459
+  },
+  {
+   "name": "levle0_235.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 2,
+   "tp": 1,
+   "ita": 20.3609561920166,
+   "skin_px": 5831619
+  },
+  {
+   "name": "levle0_360.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 31.226041793823242,
+   "skin_px": 5568489
+  },
+  {
+   "name": "levle0_242.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 20.0150146484375,
+   "skin_px": 5109825
+  },
+  {
+   "name": "levle0_34.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 24.96816635131836,
+   "skin_px": 6325602
+  },
+  {
+   "name": "levle0_294.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 2,
+   "tp": 0,
+   "ita": 12.88207721710205,
+   "skin_px": 6513008
+  },
+  {
+   "name": "levle0_222.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 25.840993881225586,
+   "skin_px": 6022018
+  },
+  {
+   "name": "levle0_156.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 19.656322479248047,
+   "skin_px": 6212812
+  },
+  {
+   "name": "levle0_57.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 5,
+   "tp": 2,
+   "ita": -52.06184005737305,
+   "skin_px": 9312304
+  },
+  {
+   "name": "levle0_78.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": -12.230693817138672,
+   "skin_px": 5837640
+  },
+  {
+   "name": "levle1_360.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 4,
+   "tp": 3,
+   "ita": 7.982217311859131,
+   "skin_px": 5390686
+  },
+  {
+   "name": "levle0_6.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 3,
+   "tp": 1,
+   "ita": 92.76801300048828,
+   "skin_px": 3186
+  },
+  {
+   "name": "levle0_271.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 3,
+   "tp": 3,
+   "ita": 15.918885231018066,
+   "skin_px": 5093978
+  },
+  {
+   "name": "levle0_476.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 5,
+   "tp": 4,
+   "ita": 18.712268829345703,
+   "skin_px": 5610055
+  },
+  {
+   "name": "levle0_151.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 21.668773651123047,
+   "skin_px": 6480640
+  },
+  {
+   "name": "levle0_114.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 3,
+   "tp": 2,
+   "ita": 14.307183265686035,
+   "skin_px": 6522373
+  },
+  {
+   "name": "levle0_126.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 3,
+   "tp": 2,
+   "ita": -7.8497490882873535,
+   "skin_px": 4087589
+  },
+  {
+   "name": "levle0_192.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 20.915481567382812,
+   "skin_px": 5413389
+  },
+  {
+   "name": "levle0_62.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 5,
+   "tp": 4,
+   "ita": -27.673410415649414,
+   "skin_px": 11909217
+  },
+  {
+   "name": "levle0_354.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 34.20489501953125,
+   "skin_px": 6277373
+  },
+  {
+   "name": "levle0_142.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 9.927660942077637,
+   "skin_px": 5196204
+  },
+  {
+   "name": "levle0_16.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 26.045854568481445,
+   "skin_px": 6933440
+  },
+  {
+   "name": "levle0_449.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 5,
+   "tp": 3,
+   "ita": 27.844282150268555,
+   "skin_px": 5230334
+  },
+  {
+   "name": "levle0_335.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 32.833839416503906,
+   "skin_px": 5266050
+  },
+  {
+   "name": "levle0_377.jpg",
+   "grade": 0,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 3,
+   "tp": 3,
+   "ita": 31.235679626464844,
+   "skin_px": 4607411
+  },
+  {
+   "name": "levle0_389.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 32.25650405883789,
+   "skin_px": 5316877
+  },
+  {
+   "name": "levle0_240.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 4,
+   "tp": 2,
+   "ita": 19.920141220092773,
+   "skin_px": 5666345
+  },
+  {
+   "name": "levle0_467.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 2,
+   "tp": 2,
+   "ita": 36.003501892089844,
+   "skin_px": 6330140
+  },
+  {
+   "name": "levle0_436.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 1,
+   "tp": 0,
+   "ita": 31.29154396057129,
+   "skin_px": 6361641
+  },
+  {
+   "name": "levle0_144.jpg",
+   "grade": 0,
+   "pred_grade": 0,
+   "n_pred": 1,
+   "n_gt": 1,
+   "tp": 1,
+   "ita": 27.846893310546875,
+   "skin_px": 6911416
+  },
+  {
+   "name": "levle1_503.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 8,
+   "tp": 7,
+   "ita": 19.15670394897461,
+   "skin_px": 4979013
+  },
+  {
+   "name": "levle1_224.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 7,
+   "tp": 5,
+   "ita": 36.06428527832031,
+   "skin_px": 6458301
+  },
+  {
+   "name": "levle1_358.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 19,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 4.864686489105225,
+   "skin_px": 4070316
+  },
+  {
+   "name": "levle1_363.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 6,
+   "tp": 5,
+   "ita": 9.19231128692627,
+   "skin_px": 5238559
+  },
+  {
+   "name": "levle1_399.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 9,
+   "tp": 6,
+   "ita": 25.95252227783203,
+   "skin_px": 8681229
+  },
+  {
+   "name": "levle1_630.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 11,
+   "tp": 6,
+   "ita": 39.00400924682617,
+   "skin_px": 5782498
+  },
+  {
+   "name": "levle1_247.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 11,
+   "tp": 8,
+   "ita": 22.784107208251953,
+   "skin_px": 5591648
+  },
+  {
+   "name": "levle1_234.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 6,
+   "tp": 1,
+   "ita": -5.370656490325928,
+   "skin_px": 5421256
+  },
+  {
+   "name": "levle1_76.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 14,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 17.591745376586914,
+   "skin_px": 7100969
+  },
+  {
+   "name": "levle1_308.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 23.489805221557617,
+   "skin_px": 5051195
+  },
+  {
+   "name": "levle1_255.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 60.597782135009766,
+   "skin_px": 17190
+  },
+  {
+   "name": "levle1_392.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 32.814876556396484,
+   "skin_px": 5280842
+  },
+  {
+   "name": "levle1_216.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 8,
+   "tp": 6,
+   "ita": 11.093865394592285,
+   "skin_px": 5309550
+  },
+  {
+   "name": "levle1_528.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 29.009700775146484,
+   "skin_px": 5674774
+  },
+  {
+   "name": "levle1_223.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 9,
+   "tp": 4,
+   "ita": 1.1417449712753296,
+   "skin_px": 6058998
+  },
+  {
+   "name": "levle1_386.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 8,
+   "tp": 2,
+   "ita": 8.809710502624512,
+   "skin_px": 7192068
+  },
+  {
+   "name": "levle1_20.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 8,
+   "tp": 6,
+   "ita": 17.929025650024414,
+   "skin_px": 5718957
+  },
+  {
+   "name": "levle1_164.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 9,
+   "n_gt": 7,
+   "tp": 3,
+   "ita": 29.33407974243164,
+   "skin_px": 7161804
+  },
+  {
+   "name": "levle1_586.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 12,
+   "tp": 7,
+   "ita": 36.575992584228516,
+   "skin_px": 5069272
+  },
+  {
+   "name": "levle1_77.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 20,
+   "n_gt": 19,
+   "tp": 9,
+   "ita": -36.440765380859375,
+   "skin_px": 6587881
+  },
+  {
+   "name": "levle1_371.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 8,
+   "tp": 2,
+   "ita": 22.567758560180664,
+   "skin_px": 5848771
+  },
+  {
+   "name": "levle1_300.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 2,
+   "ita": 35.97883224487305,
+   "skin_px": 5488956
+  },
+  {
+   "name": "levle1_191.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 16,
+   "n_gt": 7,
+   "tp": 6,
+   "ita": 29.843809127807617,
+   "skin_px": 5949505
+  },
+  {
+   "name": "levle1_88.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 7,
+   "tp": 6,
+   "ita": 9.401640892028809,
+   "skin_px": 7465757
+  },
+  {
+   "name": "levle1_194.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 10,
+   "tp": 5,
+   "ita": 24.438823699951172,
+   "skin_px": 6133306
+  },
+  {
+   "name": "levle1_354.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 20.862348556518555,
+   "skin_px": 6079536
+  },
+  {
+   "name": "levle1_165.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 9.844476699829102,
+   "skin_px": 5140726
+  },
+  {
+   "name": "levle1_435.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 10,
+   "tp": 4,
+   "ita": 14.072942733764648,
+   "skin_px": 4550186
+  },
+  {
+   "name": "levle1_471.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 2,
+   "ita": 28.245452880859375,
+   "skin_px": 5623783
+  },
+  {
+   "name": "levle1_268.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 8,
+   "tp": 5,
+   "ita": 16.263208389282227,
+   "skin_px": 5289422
+  },
+  {
+   "name": "levle1_78.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 10,
+   "tp": 8,
+   "ita": 26.27883529663086,
+   "skin_px": 6936447
+  },
+  {
+   "name": "levle1_468.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 10,
+   "tp": 4,
+   "ita": 32.60581588745117,
+   "skin_px": 4943628
+  },
+  {
+   "name": "levle1_394.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 20,
+   "n_gt": 13,
+   "tp": 8,
+   "ita": 8.384967803955078,
+   "skin_px": 5466535
+  },
+  {
+   "name": "levle1_126.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 7,
+   "tp": 3,
+   "ita": 15.742441177368164,
+   "skin_px": 6849935
+  },
+  {
+   "name": "levle1_537.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 19,
+   "tp": 13,
+   "ita": 22.361652374267578,
+   "skin_px": 5235284
+  },
+  {
+   "name": "levle1_541.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 13,
+   "tp": 9,
+   "ita": 28.997037887573242,
+   "skin_px": 5806846
+  },
+  {
+   "name": "levle1_461.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 18,
+   "n_gt": 13,
+   "tp": 10,
+   "ita": 23.258745193481445,
+   "skin_px": 6040598
+  },
+  {
+   "name": "levle1_609.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 11,
+   "tp": 9,
+   "ita": 18.07004737854004,
+   "skin_px": 4446354
+  },
+  {
+   "name": "levle1_37.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 14,
+   "tp": 9,
+   "ita": 16.546611785888672,
+   "skin_px": 5972851
+  },
+  {
+   "name": "levle1_74.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 12,
+   "tp": 6,
+   "ita": -49.73514938354492,
+   "skin_px": 11621439
+  },
+  {
+   "name": "levle1_162.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 10,
+   "tp": 3,
+   "ita": 22.02155876159668,
+   "skin_px": 7029367
+  },
+  {
+   "name": "levle1_604.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 8,
+   "tp": 3,
+   "ita": 28.07272720336914,
+   "skin_px": 6615291
+  },
+  {
+   "name": "levle1_611.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 11,
+   "tp": 7,
+   "ita": 19.825876235961914,
+   "skin_px": 3277149
+  },
+  {
+   "name": "levle1_96.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 6,
+   "tp": 0,
+   "ita": -8.504189491271973,
+   "skin_px": 5444387
+  },
+  {
+   "name": "levle1_610.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 9,
+   "tp": 5,
+   "ita": 20.232316970825195,
+   "skin_px": 3219787
+  },
+  {
+   "name": "levle1_470.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 29.982568740844727,
+   "skin_px": 5547955
+  },
+  {
+   "name": "levle1_115.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 13,
+   "tp": 6,
+   "ita": -22.291135787963867,
+   "skin_px": 5015342
+  },
+  {
+   "name": "levle1_50.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 13,
+   "tp": 5,
+   "ita": 19.473480224609375,
+   "skin_px": 5409530
+  },
+  {
+   "name": "levle1_69.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 9,
+   "tp": 1,
+   "ita": 15.252738952636719,
+   "skin_px": 5617849
+  },
+  {
+   "name": "levle1_244.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 3,
+   "n_gt": 7,
+   "tp": 1,
+   "ita": -5.451749801635742,
+   "skin_px": 4925598
+  },
+  {
+   "name": "levle1_9.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 9,
+   "tp": 8,
+   "ita": 22.83378028869629,
+   "skin_px": 92459
+  },
+  {
+   "name": "levle1_511.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 27.87051773071289,
+   "skin_px": 6675752
+  },
+  {
+   "name": "levle1_129.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 27.853973388671875,
+   "skin_px": 5721108
+  },
+  {
+   "name": "levle1_381.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 8,
+   "tp": 5,
+   "ita": 11.645661354064941,
+   "skin_px": 5515852
+  },
+  {
+   "name": "levle1_310.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 7,
+   "tp": 5,
+   "ita": 22.025569915771484,
+   "skin_px": 5287238
+  },
+  {
+   "name": "levle1_583.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 14,
+   "n_gt": 11,
+   "tp": 6,
+   "ita": 34.05451202392578,
+   "skin_px": 5204634
+  },
+  {
+   "name": "levle1_524.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 10,
+   "tp": 7,
+   "ita": 34.005252838134766,
+   "skin_px": 6157270
+  },
+  {
+   "name": "levle1_353.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 16,
+   "n_gt": 11,
+   "tp": 7,
+   "ita": 18.569129943847656,
+   "skin_px": 6123238
+  },
+  {
+   "name": "levle1_33.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 11,
+   "tp": 6,
+   "ita": 19.751148223876953,
+   "skin_px": 5739648
+  },
+  {
+   "name": "levle1_486.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 8,
+   "tp": 3,
+   "ita": 30.546865463256836,
+   "skin_px": 5089292
+  },
+  {
+   "name": "levle1_617.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 8,
+   "tp": 4,
+   "ita": 6.4381022453308105,
+   "skin_px": 5143562
+  },
+  {
+   "name": "levle1_16.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 9,
+   "tp": 5,
+   "ita": 9.843799591064453,
+   "skin_px": 5882388
+  },
+  {
+   "name": "levle1_133.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 9,
+   "tp": 5,
+   "ita": 18.94770622253418,
+   "skin_px": 4969375
+  },
+  {
+   "name": "levle1_622.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 10,
+   "tp": 6,
+   "ita": 14.375378608703613,
+   "skin_px": 5587795
+  },
+  {
+   "name": "levle1_215.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 10,
+   "tp": 5,
+   "ita": 11.748074531555176,
+   "skin_px": 5201325
+  },
+  {
+   "name": "levle1_536.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 9,
+   "n_gt": 7,
+   "tp": 3,
+   "ita": 25.28042221069336,
+   "skin_px": 4547251
+  },
+  {
+   "name": "levle1_173.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 6,
+   "tp": 2,
+   "ita": 18.777944564819336,
+   "skin_px": 7604435
+  },
+  {
+   "name": "levle1_152.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 16,
+   "n_gt": 10,
+   "tp": 7,
+   "ita": 24.54861068725586,
+   "skin_px": 6141631
+  },
+  {
+   "name": "levle1_87.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 10,
+   "tp": 6,
+   "ita": -8.90624713897705,
+   "skin_px": 5887274
+  },
+  {
+   "name": "levle1_40.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 10,
+   "tp": 7,
+   "ita": 23.734508514404297,
+   "skin_px": 5611936
+  },
+  {
+   "name": "levle1_640.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 7,
+   "tp": 4,
+   "ita": 2.4584412574768066,
+   "skin_px": 18559
+  },
+  {
+   "name": "levle1_373.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 8,
+   "tp": 6,
+   "ita": 8.99400520324707,
+   "skin_px": 5333132
+  },
+  {
+   "name": "levle1_336.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 32.6899528503418,
+   "skin_px": 6122213
+  },
+  {
+   "name": "levle1_167.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 16,
+   "n_gt": 7,
+   "tp": 6,
+   "ita": 21.702831268310547,
+   "skin_px": 6947352
+  },
+  {
+   "name": "levle1_496.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 10,
+   "tp": 6,
+   "ita": 34.080528259277344,
+   "skin_px": 4969843
+  },
+  {
+   "name": "levle1_99.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 8,
+   "tp": 4,
+   "ita": 46.465980529785156,
+   "skin_px": 4164421
+  },
+  {
+   "name": "levle1_91.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": -13.073439598083496,
+   "skin_px": 4449282
+  },
+  {
+   "name": "levle1_82.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 15,
+   "n_gt": 11,
+   "tp": 7,
+   "ita": -52.51552200317383,
+   "skin_px": 6916153
+  },
+  {
+   "name": "levle1_576.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 9,
+   "tp": 2,
+   "ita": 17.628293991088867,
+   "skin_px": 5497528
+  },
+  {
+   "name": "levle1_515.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 16,
+   "n_gt": 14,
+   "tp": 8,
+   "ita": 25.89127540588379,
+   "skin_px": 4947002
+  },
+  {
+   "name": "levle1_452.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 7,
+   "tp": 1,
+   "ita": 40.25202560424805,
+   "skin_px": 21580
+  },
+  {
+   "name": "levle1_472.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 9,
+   "tp": 3,
+   "ita": 12.17259693145752,
+   "skin_px": 6536258
+  },
+  {
+   "name": "levle1_615.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 10,
+   "tp": 3,
+   "ita": 0.5682530999183655,
+   "skin_px": 5313920
+  },
+  {
+   "name": "levle1_192.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 8,
+   "tp": 5,
+   "ita": 25.86771011352539,
+   "skin_px": 5924972
+  },
+  {
+   "name": "levle1_21.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 9,
+   "n_gt": 9,
+   "tp": 5,
+   "ita": 10.449163436889648,
+   "skin_px": 597091
+  },
+  {
+   "name": "levle2_86.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 11,
+   "tp": 3,
+   "ita": -9.85810375213623,
+   "skin_px": 4986432
+  },
+  {
+   "name": "levle1_385.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 8,
+   "tp": 5,
+   "ita": 7.311528205871582,
+   "skin_px": 6699236
+  },
+  {
+   "name": "levle1_63.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 8,
+   "tp": 7,
+   "ita": 22.55382537841797,
+   "skin_px": 5336375
+  },
+  {
+   "name": "levle1_25.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 12,
+   "tp": 8,
+   "ita": 40.58506393432617,
+   "skin_px": 33884
+  },
+  {
+   "name": "levle1_320.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 8,
+   "tp": 6,
+   "ita": 9.92242431640625,
+   "skin_px": 6589673
+  },
+  {
+   "name": "levle1_501.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 20.922306060791016,
+   "skin_px": 5659696
+  },
+  {
+   "name": "levle1_97.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 2,
+   "n_gt": 6,
+   "tp": 2,
+   "ita": 6.445333003997803,
+   "skin_px": 4572783
+  },
+  {
+   "name": "levle1_572.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 10,
+   "n_gt": 11,
+   "tp": 6,
+   "ita": 12.587218284606934,
+   "skin_px": 6830963
+  },
+  {
+   "name": "levle1_437.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 25.6784610748291,
+   "skin_px": 4923966
+  },
+  {
+   "name": "levle1_18.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 12,
+   "tp": 7,
+   "ita": 37.03974151611328,
+   "skin_px": 44691
+  },
+  {
+   "name": "levle1_547.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 6,
+   "tp": 5,
+   "ita": 17.0318546295166,
+   "skin_px": 5093713
+  },
+  {
+   "name": "levle1_2.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 13,
+   "tp": 6,
+   "ita": 28.658964157104492,
+   "skin_px": 155949
+  },
+  {
+   "name": "levle1_182.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 21.709793090820312,
+   "skin_px": 5194015
+  },
+  {
+   "name": "levle1_516.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 14,
+   "n_gt": 12,
+   "tp": 9,
+   "ita": 21.512718200683594,
+   "skin_px": 6021390
+  },
+  {
+   "name": "levle1_380.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 4,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 16.85655403137207,
+   "skin_px": 5864293
+  },
+  {
+   "name": "levle1_188.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 10,
+   "tp": 8,
+   "ita": 19.35850715637207,
+   "skin_px": 6155004
+  },
+  {
+   "name": "levle1_548.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 8,
+   "tp": 5,
+   "ita": 9.269515991210938,
+   "skin_px": 4966571
+  },
+  {
+   "name": "levle1_448.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 9,
+   "n_gt": 13,
+   "tp": 4,
+   "ita": 16.393415451049805,
+   "skin_px": 6640406
+  },
+  {
+   "name": "levle1_375.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 11,
+   "tp": 6,
+   "ita": 14.13988971710205,
+   "skin_px": 6200647
+  },
+  {
+   "name": "levle1_459.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 7,
+   "tp": 4,
+   "ita": 34.19062042236328,
+   "skin_px": 5220927
+  },
+  {
+   "name": "levle1_178.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 7,
+   "tp": 2,
+   "ita": 23.00748634338379,
+   "skin_px": 5588491
+  },
+  {
+   "name": "levle1_445.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": 24.399118423461914,
+   "skin_px": 5021691
+  },
+  {
+   "name": "levle1_122.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 16.2756404876709,
+   "skin_px": 5286393
+  },
+  {
+   "name": "levle1_293.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 6,
+   "n_gt": 6,
+   "tp": 5,
+   "ita": 9.013272285461426,
+   "skin_px": 5337163
+  },
+  {
+   "name": "levle1_316.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 8,
+   "tp": 5,
+   "ita": 10.112439155578613,
+   "skin_px": 7075085
+  },
+  {
+   "name": "levle1_304.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 6,
+   "tp": 4,
+   "ita": 18.2342529296875,
+   "skin_px": 4852601
+  },
+  {
+   "name": "levle1_388.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 7,
+   "tp": 2,
+   "ita": 10.579594612121582,
+   "skin_px": 8086352
+  },
+  {
+   "name": "levle1_106.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 0,
+   "n_gt": 7,
+   "tp": 0,
+   "ita": 50.78291702270508,
+   "skin_px": 6668108
+  },
+  {
+   "name": "levle1_233.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 3,
+   "ita": -8.098267555236816,
+   "skin_px": 4960872
+  },
+  {
+   "name": "levle1_614.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 7,
+   "tp": 4,
+   "ita": 32.41454315185547,
+   "skin_px": 6047966
+  },
+  {
+   "name": "levle1_539.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 10,
+   "tp": 6,
+   "ita": 24.689281463623047,
+   "skin_px": 5832068
+  },
+  {
+   "name": "levle1_460.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 9,
+   "tp": 5,
+   "ita": 18.520048141479492,
+   "skin_px": 4398972
+  },
+  {
+   "name": "levle1_13.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 14,
+   "n_gt": 9,
+   "tp": 8,
+   "ita": 74.17420959472656,
+   "skin_px": 83064
+  },
+  {
+   "name": "levle1_606.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 19,
+   "n_gt": 14,
+   "tp": 5,
+   "ita": 25.640167236328125,
+   "skin_px": 5941144
+  },
+  {
+   "name": "levle1_618.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 8,
+   "tp": 4,
+   "ita": 8.749652862548828,
+   "skin_px": 5435696
+  },
+  {
+   "name": "levle1_417.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 6,
+   "tp": 5,
+   "ita": 13.491779327392578,
+   "skin_px": 4524451
+  },
+  {
+   "name": "levle1_265.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 7,
+   "n_gt": 6,
+   "tp": 0,
+   "ita": 30.89859962463379,
+   "skin_px": 2713903
+  },
+  {
+   "name": "levle1_208.jpg",
+   "grade": 1,
+   "pred_grade": 0,
+   "n_pred": 5,
+   "n_gt": 6,
+   "tp": 5,
+   "ita": 25.887605667114258,
+   "skin_px": 5372800
+  },
+  {
+   "name": "levle1_34.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 26,
+   "n_gt": 17,
+   "tp": 12,
+   "ita": 28.337703704833984,
+   "skin_px": 5943798
+  },
+  {
+   "name": "levle1_109.jpg",
+   "grade": 1,
+   "pred_grade": 1,
+   "n_pred": 8,
+   "n_gt": 12,
+   "tp": 7,
+   "ita": 44.794097900390625,
+   "skin_px": 6460198
+  },
+  {
+   "name": "levle1_489.jpg",
+   "grade": 1,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 13,
+   "tp": 5,
+   "ita": 8.362615585327148,
+   "skin_px": 6469674
+  },
+  {
+   "name": "levle1_23.jpg",
+   "grade": 1,
+   "pred_grade": 3,
+   "n_pred": 33,
+   "n_gt": 9,
+   "tp": 2,
+   "ita": 13.948541641235352,
+   "skin_px": 5634901
+  },
+  {
+   "name": "levle2_19.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 35,
+   "tp": 12,
+   "ita": 60.92405319213867,
+   "skin_px": 7757
+  },
+  {
+   "name": "levle2_84.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 21,
+   "tp": 8,
+   "ita": 24.81698989868164,
+   "skin_px": 5238336
+  },
+  {
+   "name": "levle2_52.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 19,
+   "n_gt": 21,
+   "tp": 9,
+   "ita": -7.938706398010254,
+   "skin_px": 4250610
+  },
+  {
+   "name": "levle2_140.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 26,
+   "n_gt": 33,
+   "tp": 7,
+   "ita": 6.228577136993408,
+   "skin_px": 5330738
+  },
+  {
+   "name": "levle2_57.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 12,
+   "n_gt": 21,
+   "tp": 10,
+   "ita": 51.05870819091797,
+   "skin_px": 4153063
+  },
+  {
+   "name": "levle2_85.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 26,
+   "tp": 8,
+   "ita": -9.682713508605957,
+   "skin_px": 4905783
+  },
+  {
+   "name": "levle2_189.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 21,
+   "tp": 10,
+   "ita": 3.9060235023498535,
+   "skin_px": 5325269
+  },
+  {
+   "name": "levle2_181.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 29,
+   "n_gt": 21,
+   "tp": 7,
+   "ita": 21.09322166442871,
+   "skin_px": 3085975
+  },
+  {
+   "name": "levle2_146.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 26,
+   "n_gt": 21,
+   "tp": 10,
+   "ita": 15.449798583984375,
+   "skin_px": 4131641
+  },
+  {
+   "name": "levle2_13.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 27,
+   "n_gt": 26,
+   "tp": 13,
+   "ita": 12.422935485839844,
+   "skin_px": 110684
+  },
+  {
+   "name": "levle2_93.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 30,
+   "n_gt": 32,
+   "tp": 18,
+   "ita": 70.69491577148438,
+   "skin_px": 640
+  },
+  {
+   "name": "levle2_27.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 26,
+   "tp": 7,
+   "ita": -34.8427734375,
+   "skin_px": 1334005
+  },
+  {
+   "name": "levle2_46.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 30,
+   "tp": 11,
+   "ita": -8.625593185424805,
+   "skin_px": 8474865
+  },
+  {
+   "name": "levle2_75.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 21,
+   "tp": 10,
+   "ita": 2.0308685302734375,
+   "skin_px": 5197837
+  },
+  {
+   "name": "levle2_139.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 25,
+   "n_gt": 25,
+   "tp": 11,
+   "ita": -2.207064151763916,
+   "skin_px": 6045991
+  },
+  {
+   "name": "levle2_184.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 21,
+   "tp": 5,
+   "ita": 21.938098907470703,
+   "skin_px": 5229528
+  },
+  {
+   "name": "levle2_120.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 28,
+   "n_gt": 21,
+   "tp": 10,
+   "ita": 19.399934768676758,
+   "skin_px": 4946081
+  },
+  {
+   "name": "levle2_126.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 23,
+   "tp": 9,
+   "ita": 13.4775972366333,
+   "skin_px": 5454953
+  },
+  {
+   "name": "levle2_169.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 25,
+   "tp": 13,
+   "ita": 21.452281951904297,
+   "skin_px": 5673718
+  },
+  {
+   "name": "levle2_152.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 29,
+   "n_gt": 22,
+   "tp": 10,
+   "ita": 3.624534845352173,
+   "skin_px": 5023524
+  },
+  {
+   "name": "levle2_55.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 17,
+   "n_gt": 24,
+   "tp": 8,
+   "ita": 39.14661407470703,
+   "skin_px": 5261299
+  },
+  {
+   "name": "levle3_38.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 13,
+   "n_gt": 26,
+   "tp": 2,
+   "ita": 37.12470245361328,
+   "skin_px": 401583
+  },
+  {
+   "name": "levle3_21.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 29,
+   "n_gt": 26,
+   "tp": 12,
+   "ita": 41.370487213134766,
+   "skin_px": 85533
+  },
+  {
+   "name": "levle2_130.jpg",
+   "grade": 2,
+   "pred_grade": 3,
+   "n_pred": 34,
+   "n_gt": 22,
+   "tp": 11,
+   "ita": 29.05810546875,
+   "skin_px": 5753054
+  },
+  {
+   "name": "levle2_179.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 18,
+   "n_gt": 21,
+   "tp": 12,
+   "ita": 20.679550170898438,
+   "skin_px": 6312249
+  },
+  {
+   "name": "levle1_30.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 21,
+   "tp": 4,
+   "ita": -11.083953857421875,
+   "skin_px": 1316541
+  },
+  {
+   "name": "levle2_111.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 32,
+   "n_gt": 29,
+   "tp": 20,
+   "ita": 14.962092399597168,
+   "skin_px": 6290566
+  },
+  {
+   "name": "levle3_39.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 27,
+   "n_gt": 26,
+   "tp": 10,
+   "ita": 14.96456241607666,
+   "skin_px": 224166
+  },
+  {
+   "name": "levle2_8.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 27,
+   "n_gt": 21,
+   "tp": 12,
+   "ita": 15.8834228515625,
+   "skin_px": 250577
+  },
+  {
+   "name": "levle2_66.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 22,
+   "n_gt": 21,
+   "tp": 13,
+   "ita": -34.8966064453125,
+   "skin_px": 3502885
+  },
+  {
+   "name": "levle2_18.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 23,
+   "tp": 6,
+   "ita": 68.75089263916016,
+   "skin_px": 48097
+  },
+  {
+   "name": "levle2_71.jpg",
+   "grade": 2,
+   "pred_grade": 3,
+   "n_pred": 43,
+   "n_gt": 26,
+   "tp": 12,
+   "ita": 17.94622802734375,
+   "skin_px": 4886391
+  },
+  {
+   "name": "levle2_41.jpg",
+   "grade": 2,
+   "pred_grade": 3,
+   "n_pred": 41,
+   "n_gt": 27,
+   "tp": 12,
+   "ita": 5.053805351257324,
+   "skin_px": 3992740
+  },
+  {
+   "name": "levle2_158.jpg",
+   "grade": 2,
+   "pred_grade": 1,
+   "n_pred": 18,
+   "n_gt": 29,
+   "tp": 9,
+   "ita": 17.87759780883789,
+   "skin_px": 4816393
+  },
+  {
+   "name": "levle2_132.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 30,
+   "n_gt": 24,
+   "tp": 14,
+   "ita": 32.41813278198242,
+   "skin_px": 5106315
+  },
+  {
+   "name": "levle2_69.jpg",
+   "grade": 2,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 32,
+   "tp": 12,
+   "ita": -16.125938415527344,
+   "skin_px": 5142073
+  },
+  {
+   "name": "levle3_33.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 29,
+   "n_gt": 56,
+   "tp": 17,
+   "ita": 26.173974990844727,
+   "skin_px": 30813
+  },
+  {
+   "name": "levle3_80.jpg",
+   "grade": 3,
+   "pred_grade": 3,
+   "n_pred": 42,
+   "n_gt": 57,
+   "tp": 16,
+   "ita": -2.9087812900543213,
+   "skin_px": 4376136
+  },
+  {
+   "name": "levle3_124.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 21,
+   "n_gt": 57,
+   "tp": 12,
+   "ita": -46.55912780761719,
+   "skin_px": 153270
+  },
+  {
+   "name": "levle3_36.jpg",
+   "grade": 3,
+   "pred_grade": 3,
+   "n_pred": 34,
+   "n_gt": 52,
+   "tp": 15,
+   "ita": 19.258628845214844,
+   "skin_px": 2768064
+  },
+  {
+   "name": "levle3_60.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 26,
+   "n_gt": 65,
+   "tp": 13,
+   "ita": 40.45005416870117,
+   "skin_px": 86625
+  },
+  {
+   "name": "levle3_57.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 23,
+   "n_gt": 59,
+   "tp": 10,
+   "ita": 76.99185180664062,
+   "skin_px": 34261
+  },
+  {
+   "name": "levle3_11.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 26,
+   "n_gt": 57,
+   "tp": 15,
+   "ita": 28.141077041625977,
+   "skin_px": 280750
+  },
+  {
+   "name": "levle3_10.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 32,
+   "n_gt": 65,
+   "tp": 12,
+   "ita": 2.278658151626587,
+   "skin_px": 326682
+  },
+  {
+   "name": "levle3_111.jpg",
+   "grade": 3,
+   "pred_grade": 1,
+   "n_pred": 11,
+   "n_gt": 62,
+   "tp": 5,
+   "ita": -13.117219924926758,
+   "skin_px": 3389476
+  },
+  {
+   "name": "levle3_27.jpg",
+   "grade": 3,
+   "pred_grade": 3,
+   "n_pred": 37,
+   "n_gt": 58,
+   "tp": 13,
+   "ita": 47.19297790527344,
+   "skin_px": 22355
+  },
+  {
+   "name": "levle3_53.jpg",
+   "grade": 3,
+   "pred_grade": 3,
+   "n_pred": 33,
+   "n_gt": 59,
+   "tp": 17,
+   "ita": 25.23236083984375,
+   "skin_px": 274402
+  },
+  {
+   "name": "levle3_46.jpg",
+   "grade": 3,
+   "pred_grade": 3,
+   "n_pred": 37,
+   "n_gt": 58,
+   "tp": 10,
+   "ita": 14.752588272094727,
+   "skin_px": 305534
+  },
+  {
+   "name": "levle3_28.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 28,
+   "n_gt": 62,
+   "tp": 14,
+   "ita": -24.45108985900879,
+   "skin_px": 13751
+  },
+  {
+   "name": "levle3_85.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 59,
+   "tp": 15,
+   "ita": 60.64963912963867,
+   "skin_px": 29551
+  },
+  {
+   "name": "levle3_24.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 31,
+   "n_gt": 52,
+   "tp": 12,
+   "ita": -5.2699713706970215,
+   "skin_px": 208922
+  },
+  {
+   "name": "levle3_137.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 28,
+   "n_gt": 58,
+   "tp": 10,
+   "ita": 86.04205322265625,
+   "skin_px": 8328
+  },
+  {
+   "name": "levle3_44.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 24,
+   "n_gt": 53,
+   "tp": 8,
+   "ita": 37.151493072509766,
+   "skin_px": 113731
+  },
+  {
+   "name": "levle3_144.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 25,
+   "n_gt": 58,
+   "tp": 6,
+   "ita": -38.45869064331055,
+   "skin_px": 4043039
+  },
+  {
+   "name": "levle3_104.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 31,
+   "n_gt": 53,
+   "tp": 22,
+   "ita": 45.15445327758789,
+   "skin_px": 30120
+  },
+  {
+   "name": "levle3_14.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 27,
+   "n_gt": 55,
+   "tp": 14,
+   "ita": -18.66217041015625,
+   "skin_px": 123841
+  },
+  {
+   "name": "levle3_97.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 32,
+   "n_gt": 64,
+   "tp": 17,
+   "ita": -8.728217124938965,
+   "skin_px": 3320179
+  },
+  {
+   "name": "levle3_88.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 26,
+   "n_gt": 64,
+   "tp": 13,
+   "ita": -56.9697380065918,
+   "skin_px": 23000
+  },
+  {
+   "name": "levle3_1.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 30,
+   "n_gt": 60,
+   "tp": 13,
+   "ita": 68.18378448486328,
+   "skin_px": 73299
+  },
+  {
+   "name": "levle3_68.jpg",
+   "grade": 3,
+   "pred_grade": 3,
+   "n_pred": 40,
+   "n_gt": 56,
+   "tp": 20,
+   "ita": 44.77986526489258,
+   "skin_px": 66294
+  },
+  {
+   "name": "levle3_16.jpg",
+   "grade": 3,
+   "pred_grade": 2,
+   "n_pred": 30,
+   "n_gt": 65,
+   "tp": 19,
+   "ita": 45.013214111328125,
+   "skin_px": 149879
+  },
+  {
+   "name": "levle3_100.jpg",
+   "grade": 3,
+   "pred_grade": 1,
+   "n_pred": 18,
+   "n_gt": 58,
+   "tp": 7,
+   "ita": -2.5225601196289062,
+   "skin_px": 105054
+  }
+ ]
+}
