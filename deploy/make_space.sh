@@ -7,5 +7,5 @@ cp deploy/Dockerfile "$OUT/Dockerfile"
 cp deploy/space_README.md "$OUT/README.md"
 cp -r backend "$OUT/backend" && rm -rf "$OUT/backend/tests" "$OUT/backend/.pytest_cache" && find "$OUT" -name __pycache__ -prune -exec rm -rf {} +
 cp -r knowledge "$OUT/knowledge"
-cp data/products.json "$OUT/data/products.sqlite"
+cp data/products.json "$OUT/data/products.json"
 echo "Space bundle ready: $OUT"

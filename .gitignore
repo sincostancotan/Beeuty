@@ -17,3 +17,24 @@ hf_stage/
 data/products.json
 frontend/public/py/
 design.mp4
+
+# not part of the application: submission files, tool folders, references, raw notes
+Pengumpulan_AOL_Beeuty/
+Proposal/
+*.docx
+*.pptx
+data/archive_*.zip
+data/products.sqlite
+.agents/
+.claude/
+.impeccable/
+.vscode/
+.github/modernize/
+frontend/AGENTS.md
+referensiDesign*.jpeg
+Analisis_Proyek_AI_SDG.md
+research_notes/
+reports/
+eval/ocr/preview/
+*.log
+!eval/ocr/run_*.log

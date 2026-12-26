@@ -5,7 +5,7 @@ RUN pip install --no-cache-dir fastapi uvicorn rapidfuzz "pydantic>=2"
 # Layout must match the repo: beeuty/kb.py resolves ROOT = /app, so knowledge/ and data/ sit beside backend/.
 COPY backend /app/backend
 COPY knowledge /app/knowledge
-COPY data/products.json /app/data/products.sqlite
+COPY data/products.json /app/data/products.json
 USER app
 WORKDIR /app/backend
 ENV PORT=7860
